@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Website:  www.openfoam.com                      |
+|   \\  /    A nd           | Version:  2112                                  |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      decomposeParDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Number of processes / subdomains for the "scaling-simulation" workflow.
+// Bound to the parameters JSON `parallel.nProcs`. A value of 1 (the default)
+// means no domain decomposition is applied and the solver runs serially.
+numberOfSubdomains  {{ parallel.nProcs }};
+
+// balanced / scotch partitioning: the graph is split into the
+// `numberOfSubdomains` domains with no manual decomposition needed.
+method              scotch;
+
+coeffs
+{
+    // For the scotch method OpenFOAM only needs the total number of
+    // subdomains (numberOfSubdomains above); this block is parsed for
+    // completeness and left with the scotch defaults.
+}
+
+// ************************************************************************* //

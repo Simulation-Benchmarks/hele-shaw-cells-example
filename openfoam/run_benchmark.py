@@ -17,6 +17,7 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -50,6 +51,10 @@ def parse_args() -> argparse.Namespace:
                     help="Subset of configurations to run (default: all)")
     ap.add_argument("--workdir", type=Path, default=None,
                     help="Where to extract the benchmark zip (default: a temp dir)")
+    ap.add_argument("--n-processes", type=int, default=None,
+                    help="Run each configuration's solver across this many processes "
+                         "(scaling-simulation workflow). Defaults to the "
+                         "parallel.nProcs value in workflow_config.json (1 = serial).")
     return ap.parse_args()
 
 
@@ -74,6 +79,7 @@ def run_one(
     config: str,
     args: argparse.Namespace,
     extracted_dir: Path | None,
+    n_processes: int,
 ) -> int:
     params_file = REPO_ROOT / f"parameters_{config}.json"
     mesh_file = REPO_ROOT / f"mesh_{config}.tar.gz"
@@ -107,6 +113,7 @@ def run_one(
             "--workdir", str(workdir),
             "--docker-image", args.docker_image,
             "--runtime", args.runtime,
+            "--n-processes", str(n_processes),
         ]
     else:
         # Use the openfoam sub-Snakefile with --config configuration=<id>
@@ -189,9 +196,25 @@ def main() -> int:
         return 1
     print(f"[run_benchmark] running {len(configs)} configuration(s): {configs}")
 
+    # Resolve the solver process count for the scaling-simulation workflow:
+    # an explicit --n-processes wins; otherwise read parallel.nProcs from
+    # workflow_config.json (1 = serial). run_simulation.py also defaults to 1
+    # when neither source provides a count.
+    n_processes = args.n_processes
+    if n_processes is None:
+        wf_config = REPO_ROOT / "workflow_config.json"
+        try:
+            n_processes = int(json.loads(wf_config.read_text())
+                              .get("parallel", {}).get("nProcs", 1))
+        except (OSError, ValueError):
+            n_processes = 1
+    if n_processes < 1:
+        n_processes = 1
+    print(f"[run_benchmark] n_processes = {n_processes}")
+
     failed = []
     for cfg in configs:
-        rc = run_one(cfg, args, extracted_dir)
+        rc = run_one(cfg, args, extracted_dir, n_processes)
         if rc != 0:
             print(f"[run_benchmark] configuration {cfg} FAILED (rc={rc})",
                   file=sys.stderr)

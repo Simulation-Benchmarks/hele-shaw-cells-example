@@ -124,6 +124,42 @@ difference is the container runtime used to launch it. See
 [`docs/getting_started.md`](docs/getting_started.md) for the full
 Apptainer install + usage notes.
 
+### Scaling the simulation across cores (parallel execution)
+
+The `scaling-simulation` workflow runs the solver across multiple processes
+using OpenFOAM's domain decomposition. Set the number of processes in
+`workflow_config.json` under `parallel.nProcs` (or pass `--n-processes`), and
+the runner chains `decomposePar` → `mpirun -np N heleShawFoam -parallel` →
+`reconstructPar` for every configuration:
+
+```bash
+# Set the process count once, then run the sweep in parallel
+python generate_config.py --n-processes 4
+cd openfoam
+python run_benchmark.py --n-processes 4
+cd ..
+```
+
+Equivalent with Snakemake:
+
+```bash
+python generate_config.py --n-processes 4
+snakemake --cores 4
+```
+
+Notes:
+
+- A process count of `1` (the default) keeps the original serial behaviour;
+  the `decomposePar`/`mpirun`/`reconstructPar` chain is only invoked when
+  `nProcs > 1`.
+- `system/decomposeParDict` is rendered from
+  `openfoam/case_template/system/decomposeParDict.template` using the `scotch`
+  decomposition method. The reconstructed case is written back into the
+  top-level `Timesteps/` time directories, so post-processing and metrics are
+  unchanged.
+- The resolved process count is recorded in each
+  `results/<config>/solution_metrics.json` under `n_processes` for provenance.
+
 ## What's in this repo
 
 ```

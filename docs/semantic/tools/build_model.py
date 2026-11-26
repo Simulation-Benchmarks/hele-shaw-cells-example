@@ -191,6 +191,7 @@ paths = [
     'parameters_1.json', 'parameters_2.json', 'parameters_3.json', 'Snakefile', 'generate_config.py', 'create_mesh.py',
     'openfoam/Snakefile', 'openfoam/Dockerfile', 'openfoam/run_benchmark.py', 'openfoam/run_simulation.py',
     'openfoam/_render_templates.py', 'openfoam/solver/heleShawFoam.C', 'openfoam/solver/UEqn.H',
+    'openfoam/case_template/Allrun', 'openfoam/case_template/system/decomposeParDict.template',
     'openfoam/case_template/constant/transportProperties.template', 'openfoam/case_template/constant/turbulenceProperties.template',
     'openfoam/case_template/0/U.template', 'openfoam/case_template/system/controlDict.template',
     'openfoam/metrics.py', 'openfoam/finger_pipeline.py', 'openfoam/finger_binarise.py', 'openfoam/finger_count_tips.py',
@@ -232,7 +233,7 @@ IDS = {
 NORMALIZE = {'OpenFoam':'OpenFOAM', 'Hele Shaw Cell':'Hele-Shaw cell', 'm4i:onfiguration':'Configuration (diagram legend)', 'turbulanceProperties':'turbulenceProperties', 'exp. metrics':'Experimental metrics', 'sim. metrics':'Simulation metrics', 'exp. images':'Experimental images', 'sim. images':'Simulation images', 'validation metrics':'Validation metrics', 'testcase.foam':'OpenFOAM case file', 'hele-shaw.md':'Model documentation', 'time series data':'Simulation field time series'}
 COLORS = {'#d5e8d4':('Process', HS.ProcessConcept), '#dae8fc':('Artifact', HS.Artifact), '#fff2cc':('Tool', M4I.Tool), '#ffe6cc':('Method', M4I.Method), '#d0cee2':('Software', SCHEMA.SoftwareApplication), '#f5f5f5':('Material', HS.Material), '#bac8d3':('Formula', HS.Formula), '#e1d5e7':('Binding', HS.FileBinding), '#b1ddf0':('Model', HS.Model), '#fad9d5':('Task', HS.Task), '#ffff88':('Configuration', HS.Configuration), '#f9f7ed':('Variable set', HS.VariableSet), '#008a00':('Dataset', SCHEMA.Dataset), 'none':('Note', HS.DiagramNote)}
 MAPPED = {
-    'step/simulation': ('Implemented', 'Simulation of radial viscous fingering using the repository runner and heleShawFoam.', ['openfoam/run_simulation.py']),
+    'step/simulation': ('Implemented', 'Simulation of radial viscous fingering using the repository runner and heleShawFoam. When a process count > 1 is configured, the runner chains decomposePar, mpirun heleShawFoam -parallel and reconstructPar for the parallel scaling workflow.', ['openfoam/run_simulation.py', 'openfoam/case_template/Allrun', 'openfoam/case_template/system/decomposeParDict.template']),
     'step/simulation-postprocessing': ('Implemented', 'Finger counts, critical radii and the interface proxy are extracted from alpha.air fields; phase fraction, continuity error and execution time are parsed from solver logs. Image processing is a separate presentation path.', ['openfoam/finger_pipeline.py', 'openfoam/metrics.py']),
     'step/visualisation': ('Implemented', 'Python renders saved fields into Cartesian plots and tip overlays. ParaView is represented in the diagram but is not required by the automated path.', ['openfoam/plot_fingers.py']),
     'step/preparation': ('Implemented', 'Prepare parameter configurations, meshes, and rendered OpenFOAM dictionaries.', ['generate_config.py', 'create_mesh.py', 'openfoam/_render_templates.py']),
@@ -594,6 +595,13 @@ workflows = [
         stage('simulate','Run the simulation','The runner invokes the custom solver.',['step/simulation']),
         stage('fields','Inspect field output','Saved notebook evidence records the produced fields.',['artifact/simulation-fields','artifact/saved-run']),
     ], 'run-simulation'),
+    workflow('scaling-simulation', 'Scale and simulate', 'Extend the simulation to parallel execution, following the same reference, refined-mesh and doubled-flow configurations after setting up parallelization.', 'Parallel scaling (e.g. domain decomposition across cores) is set up by the "Setup Parallelization" step in case preparation. The runner configures decomposePar, runs heleShawFoam across N processes with mpirun, and reconstructs the case with reconstructPar. The solver itself is not executed by the static site.', [
+        stage('configure','Choose parameters','Reference, refined mesh, or doubled flow rate.',['configuration/1','configuration/2','configuration/3']),
+        stage('prepare','Prepare the case and set up parallelization','Generate meshes and bind templates, then run "Setup Parallelization" to configure domain decomposition for scaling.',['step/preparation','artifact/mesh','artifact/rendered-case']),
+        stage('model','Use the model','Connect equations to the OpenFOAM implementation.',['model','software/openfoam','software/solver']),
+        stage('simulate','Run the simulation','The runner invokes the custom solver across the configured number of processes.',['step/simulation']),
+        stage('fields','Inspect field output','Saved notebook evidence records the produced fields.',['artifact/simulation-fields','artifact/saved-run']),
+    ], 'run-simulation'),
     workflow('inspect-results', 'Inspect saved results with NFDI4Ing Jupyter',
         'Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.',
         'Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.',
@@ -618,6 +626,7 @@ workflows = [
 ]
 use_case_actions = {
     'prepare-simulate':'prepare and run the three Hele-Shaw parameter configurations',
+    'scaling-simulation':'set up parallelization and run the three Hele-Shaw parameter configurations at scale',
     'inspect-results':'compare saved Hele-Shaw results across mesh and flow-rate configurations',
     'check-reproducibility':'check simulation results against the committed reference',
     'package-share':'share a packaged simulation run and query its provenance',

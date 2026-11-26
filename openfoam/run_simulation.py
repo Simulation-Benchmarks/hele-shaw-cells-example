@@ -71,6 +71,10 @@ def parse_args() -> argparse.Namespace:
                          "(Run Allrun without a container, requires OF v2112 on PATH)")
     ap.add_argument("--workdir", type=Path, default=None,
                     help="Working case directory; default = ./results/<configuration>/")
+    ap.add_argument("--n-processes", type=int, default=None,
+                    help="Run the solver across this many processes (domain "
+                         "decomposition via decomposePar/mpirun/reconstructPar). "
+                         "Defaults to 1 (serial) unless set by the workflow config.")
     return ap.parse_args()
 
 
@@ -144,14 +148,21 @@ def _resolve_runtime(args) -> str:
     return "native"
 
 
-def run_simulation(workdir: Path, docker_image: str, runtime: str) -> int:
+def run_simulation(workdir: Path, docker_image: str, runtime: str,
+                   n_processes: int = 1) -> int:
     """Run Allrun in workdir, via Apptainer/Singularity, Docker, or natively.
 
     Allrun lives at workdir/Allrun and does ``cd Timesteps`` to enter
     the OF case before running blockMesh / setFields / heleShawFoam.
     The container entrypoint cd's to the workdir root (the default
     ``WORKDIR=/case``); Allrun then cd's into Timesteps/.
+
+    If ``n_processes > 1``, HELE_SHAW_NPROCS is exported so Allrun runs
+    the solver in parallel (decomposePar -> mpirun -> reconstructPar).
     """
+    env = os.environ.copy()
+    if n_processes > 1:
+        env["HELE_SHAW_NPROCS"] = str(n_processes)
     if runtime in ("apptainer", "singularity"):
         # Apptainer/Singularity: use `run` so the image's %runscript sources
         # the OpenFOAM env and (with no args) defaults to ./Allrun. We mount
@@ -171,18 +182,18 @@ def run_simulation(workdir: Path, docker_image: str, runtime: str) -> int:
                 file=sys.stderr,
             )
             return 127
-        return subprocess.call(cmd)
+        return subprocess.call(cmd, env=env)
     if runtime == "native":
-        env = os.environ.copy()
         return subprocess.call([str(workdir / "Allrun")], cwd=workdir, env=env)
     # Docker mode
     cmd = [
         "docker", "run", "--rm",
         "-v", f"{workdir}:/case",
+        "-e", f"HELE_SHAW_NPROCS={n_processes}",
         docker_image,
     ]
     print(f"[run_simulation] {' '.join(cmd)}", flush=True)
-    return subprocess.call(cmd)
+    return subprocess.call(cmd, env=env)
 
 
 def make_solution_zip(
@@ -260,6 +271,18 @@ def main() -> int:
     print(f"[run_simulation] case_template = {args.case_template_dir}")
     print(f"[run_simulation] workdir        = {workdir}")
 
+    # The "scaling-simulation" workflow decomposes the domain across cores.
+    # Prefer an explicit --n-processes; otherwise honour parallel.nProcs from
+    # the parameter file / workflow config (default 1 = serial). We inject the
+    # resolved count into the parameters so the rendered case_template (which
+    # binds {{ parallel.nProcs }} into decomposeParDict) stays valid even for
+    # parameter files that do not declare a parallel block. Values <= 1 mean
+    # no domain decomposition.
+    n_processes = args.n_processes or int(parameters.get("parallel", {}).get("nProcs", 1))
+    if n_processes < 1:
+        n_processes = 1
+    parameters.setdefault("parallel", {})["nProcs"] = n_processes
+
     # 1. Render templates
     written = render_case(parameters, args.case_template_dir, workdir)
     print(f"[run_simulation] rendered {len(written)} files")
@@ -276,8 +299,9 @@ def main() -> int:
     # --native flag, --runtime was already coerced to 'native' by _resolve_runtime.
     print(f"[run_simulation] runtime         = {runtime}")
     print(f"[run_simulation] docker_image    = {args.docker_image}")
+    print(f"[run_simulation] n_processes     = {n_processes}")
     t0 = time.monotonic()
-    rc = run_simulation(workdir, args.docker_image, runtime)
+    rc = run_simulation(workdir, args.docker_image, runtime, n_processes)
     wall_time = time.monotonic() - t0
     if rc != 0:
         print(f"ERROR: simulation exited with code {rc}", file=sys.stderr)
@@ -317,6 +341,7 @@ def main() -> int:
         "tool": "openfoam",
         "tool_version": f"OF v2112 + heleShawFoam (image: {args.docker_image})",
         "runtime": runtime,
+        "n_processes": n_processes,
         "docker_image": args.docker_image,
         "docker_image_sha": tool_image_sha,
         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
