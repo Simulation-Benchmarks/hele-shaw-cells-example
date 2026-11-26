@@ -20,7 +20,7 @@
     "Diagram-to-repository mappings connect each physical role to all three verified parameter configurations",
     "Negative test: a parameter binding without its source file fails SHACL",
     "Negative test: a proposal cannot be marked as an asserted fact",
-    "All four intended workflows exist with stable unique section anchors",
+    "All five intended workflows exist with stable unique section anchors",
     "Overview and workflow arrows reuse the canonical semantic relationships",
     "Every workflow uses five stages and assigns each visible entity to exactly one stage",
     "Every visible workflow entity has a semantic connection in its diagram",

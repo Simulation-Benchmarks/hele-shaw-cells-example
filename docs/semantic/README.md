@@ -38,13 +38,15 @@ descriptive prose; `source/` records the evidence and diagram mappings. The grap
 uses verified Metadata4Ing terms and explicitly declared local `hs:` extensions.
 Vocabulary normalization is not a claim of scientific certification.
 
-Four workflows have five illustrated stages each:
+Five workflows have five illustrated stages each:
 
 1. Prepare and simulate the reference, mesh-refinement and doubled-flow cases.
-2. Inspect committed configurations, saved metrics, missing values, regression
+2. Scale and simulate the same configurations after setting up parallelization
+   ("Setup Parallelization" in case preparation).
+3. Inspect committed configurations, saved metrics, missing values, regression
    outcomes and figures in NFDI4Ing JupyterLab.
-3. Check reproducibility against the configuration-1 baseline and tolerances.
-4. Package results as a research object and explore optional ROHub sharing.
+4. Check reproducibility against the configuration-1 baseline and tolerances.
+5. Package results as a research object and explore optional ROHub sharing.
 
 The notebook reading view preserves all 15 code cells, 47 outputs, nine saved
 figures and two tables. It renders equations as offline MathML and does not start

@@ -39,8 +39,13 @@ git clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example.git
 cd hele-shaw-cells-example
 
 # 2. Set up the workflow Python env (one-time)
+# Option A — conda/mamba:
 mamba env create -n hs-workflow -f environment.yml
 conda activate hs-workflow
+# Option B — plain Python venv (no conda; requires Python >= 3.10):
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
 
 # 3. Open the walkthrough notebook and run the cells
 jupyter lab notebooks/Simulation_Walkthrough.ipynb
@@ -81,6 +86,44 @@ ls results/{1,2,3}/solution_metrics.json
 ls results/{1,2,3}/fingers.png
 ```
 
+### Running without Docker (Apptainer / Singularity)
+
+The whole benchmark can also run with **Apptainer** (or the older
+**Singularity**) instead of Docker — useful on HPC clusters and other
+machines where Docker is not available. The repo ships an
+[`openfoam/apptainer.def`](openfoam/apptainer.def) definition file plus a
+build helper, and the workflow scripts auto-detect the runtime:
+
+```bash
+# 1. Install Apptainer (HPC clusters usually already have it):
+# Debian/Ubuntu: sudo apt-get install -y apptainer
+#   or the official installer: https://apptainer.org/docs/admin/latest/installation.html
+
+# 2. Clone + set up the Python env (same as above)
+
+git clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example.git
+cd hele-shaw-cells-example
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# 3. Build the Apptainer SIF (pulls the same opencfd/openfoam-default:2112
+#    base from Docker Hub natively — no Docker daemon required):
+openfoam/build_apptainer.sh openfoam/hele-shaw.sif
+
+# 4. Run the sweep. The scripts pick `apptainer` over `docker` automatically,
+#    or you can pass --runtime apptainer explicitly.
+python generate_config.py
+python create_mesh.py 1 --runtime apptainer --docker-image openfoam/hele-shaw.sif
+cd openfoam
+python run_benchmark.py --runtime apptainer --docker-image hele-shaw.sif
+cd ..
+```
+
+The image behaves identically to the Docker one: same OpenFOAM-v2112, same
+`heleShawFoam` solver, same mesh, fluid properties, and numerics. The only
+difference is the container runtime used to launch it. See
+[`docs/getting_started.md`](docs/getting_started.md) for the full
+Apptainer install + usage notes.
+
 ## What's in this repo
 
 ```
@@ -105,6 +148,7 @@ hele-shaw-cells-example/
 │
 ├── openfoam/                         # the one simulation tool
 │   ├── Dockerfile, docker-compose.yml, docker-entrypoint.sh
+│   ├── apptainer.def, build_apptainer.sh   # Apptainer/Singularity image (no Docker)
 │   ├── Snakefile                     # sub-workflow
 │   ├── run_simulation.py             # the tool's arg contract
 │   ├── run_benchmark.py              # the direct runner (mirrors fenics/run_benchmark.py)

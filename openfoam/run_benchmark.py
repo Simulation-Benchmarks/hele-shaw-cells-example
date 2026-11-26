@@ -42,6 +42,10 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--snakemake-args", default="--cores 1",
                     help="Extra args to pass to snakemake (default: --cores 1)")
     ap.add_argument("--docker-image", default=DEFAULT_DOCKER_IMAGE)
+    ap.add_argument("--runtime", default="auto",
+                    choices=["auto", "docker", "apptainer", "singularity", "native"],
+                    help="Container runtime. auto detects apptainer/singularity "
+                         "when docker is unavailable (default: auto)")
     ap.add_argument("--configurations", nargs="*", default=None,
                     help="Subset of configurations to run (default: all)")
     ap.add_argument("--workdir", type=Path, default=None,
@@ -83,7 +87,8 @@ def run_one(
         print(f"[run_benchmark] generating mesh for configuration {config}...")
         rc = subprocess.call(
             [sys.executable, str(REPO_ROOT / "create_mesh.py"), config,
-             "--docker-image", args.docker_image],
+             "--docker-image", args.docker_image,
+             "--runtime", args.runtime],
             cwd=str(REPO_ROOT),
         )
         if rc != 0:
@@ -101,6 +106,7 @@ def run_one(
             "--output-metrics-file", str(metrics_file),
             "--workdir", str(workdir),
             "--docker-image", args.docker_image,
+            "--runtime", args.runtime,
         ]
     else:
         # Use the openfoam sub-Snakefile with --config configuration=<id>

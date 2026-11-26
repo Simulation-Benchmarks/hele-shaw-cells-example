@@ -61,8 +61,14 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--output-metrics-file", required=True, type=Path)
     ap.add_argument("--case-template-dir", type=Path, default=DEFAULT_CASE_TEMPLATE)
     ap.add_argument("--docker-image", default=DEFAULT_DOCKER_IMAGE)
+    ap.add_argument("--runtime", default="auto",
+                    choices=["auto", "docker", "apptainer", "singularity", "native"],
+                    help="Container runtime. auto detects apptainer/singularity "
+                         "when docker is unavailable; native runs Allrun directly "
+                         "without a container (requires OF v2112 on PATH)")
     ap.add_argument("--native", action="store_true",
-                    help="Run Allrun natively (requires OF v2112 on PATH)")
+                    help="Deprecated shorthand for --runtime native "
+                         "(Run Allrun without a container, requires OF v2112 on PATH)")
     ap.add_argument("--workdir", type=Path, default=None,
                     help="Working case directory; default = ./results/<configuration>/")
     return ap.parse_args()
@@ -113,15 +119,60 @@ def extract_mesh(mesh_tarball: Path, workdir: Path) -> None:
             tf.extract(member, timesteps_dir)
 
 
-def run_simulation(workdir: Path, docker_image: str, native: bool) -> int:
-    """Run Allrun in workdir, either via docker or natively. Returns exit code.
+def _resolve_runtime(args) -> str:
+    """Pick the container runtime from the parsed args / environment.
+
+    - `--runtime native` (or the deprecated `--native`) -> 'native'
+    - `--runtime docker|apptainer|singularity` -> that runtime
+    - `--runtime auto` (default): prefer docker if present, else fall back
+      to apptainer then singularity. This lets the same command line work
+      on machines with or without Docker.
+    """
+    if getattr(args, "native", False) and args.runtime == "auto":
+        return "native"
+    if args.runtime != "auto":
+        return args.runtime
+
+    if shutil.which("docker"):
+        return "docker"
+    if shutil.which("apptainer"):
+        return "apptainer"
+    if shutil.which("singularity"):
+        return "singularity"
+    # No container runtime at all; fall back to native OF (may fail, but we
+    # surface a clear message in run_simulation).
+    return "native"
+
+
+def run_simulation(workdir: Path, docker_image: str, runtime: str) -> int:
+    """Run Allrun in workdir, via Apptainer/Singularity, Docker, or natively.
 
     Allrun lives at workdir/Allrun and does ``cd Timesteps`` to enter
     the OF case before running blockMesh / setFields / heleShawFoam.
-    The docker entrypoint cd's to the workdir root (the default
+    The container entrypoint cd's to the workdir root (the default
     ``WORKDIR=/case``); Allrun then cd's into Timesteps/.
     """
-    if native:
+    if runtime in ("apptainer", "singularity"):
+        # Apptainer/Singularity: use `run` so the image's %runscript sources
+        # the OpenFOAM env and (with no args) defaults to ./Allrun. We mount
+        # the workdir at /case and set the working directory to /case, which
+        # mirrors `docker run -v <workdir>:/case`.
+        cmd = [
+            runtime, "run",
+            "--bind", f"{workdir}:/case",
+            "--pwd", "/case",
+            docker_image,
+        ]
+        print(f"[run_simulation] {' '.join(cmd)}", flush=True)
+        if shutil.which(runtime) is None:
+            print(
+                f"[run_simulation] ERROR: '{runtime}' not found on PATH. "
+                f"Install it or use --runtime docker / --native.",
+                file=sys.stderr,
+            )
+            return 127
+        return subprocess.call(cmd)
+    if runtime == "native":
         env = os.environ.copy()
         return subprocess.call([str(workdir / "Allrun")], cwd=workdir, env=env)
     # Docker mode
@@ -218,8 +269,15 @@ def main() -> int:
     print(f"[run_simulation] extracted mesh from {mesh_file}")
 
     # 3. Run
+    # Resolve the container runtime (auto-detect docker/apptainer/singularity)
+    # so the same CLI works with or without Docker.
+    runtime = _resolve_runtime(args)
+    # If the user didn't pass an explicit --runtime but passed the deprecated
+    # --native flag, --runtime was already coerced to 'native' by _resolve_runtime.
+    print(f"[run_simulation] runtime         = {runtime}")
+    print(f"[run_simulation] docker_image    = {args.docker_image}")
     t0 = time.monotonic()
-    rc = run_simulation(workdir, args.docker_image, args.native)
+    rc = run_simulation(workdir, args.docker_image, runtime)
     wall_time = time.monotonic() - t0
     if rc != 0:
         print(f"ERROR: simulation exited with code {rc}", file=sys.stderr)
@@ -253,11 +311,12 @@ def main() -> int:
         )
 
     # 5. Build metrics JSON
-    tool_image_sha = _docker_image_sha(args.docker_image)
+    tool_image_sha = _docker_image_sha(args.docker_image, runtime)
     metrics_doc = {
         "configuration": configuration,
         "tool": "openfoam",
         "tool_version": f"OF v2112 + heleShawFoam (image: {args.docker_image})",
+        "runtime": runtime,
         "docker_image": args.docker_image,
         "docker_image_sha": tool_image_sha,
         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -331,7 +390,22 @@ def main() -> int:
     return 0
 
 
-def _docker_image_sha(image: str) -> str | None:
+def _docker_image_sha(image: str, runtime: str = "docker") -> str | None:
+    """Return a stable identifier for the container image under the runtime.
+
+    For Docker this is the image's digest/ID; for Apptainer/Singularity it
+    is the SIF's sha256 of the file (a reasonable provenance fingerprint).
+    Returns None if we cannot determine one (e.g. runtime=native).
+    """
+    if runtime in ("apptainer", "singularity"):
+        # Apptainer/Singularity: report the SIF file's sha256 as a
+        # reproducible provenance fingerprint.
+        try:
+            import hashlib
+            with open(image, "rb") as fh:
+                return "sha256:" + hashlib.sha256(fh.read()).hexdigest()
+        except (OSError, ValueError, TypeError):
+            return None
     try:
         out = subprocess.run(
             ["docker", "inspect", "--format={{index .Id}}", image],

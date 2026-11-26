@@ -19,5 +19,12 @@ workflow_config.json
 .vscode/
 *.swp
 
-# Docker
+# Python virtual environment
+.venv/
+
+# Snakemake runtime metadata (regenerated on every run)
+.snakemake/
+
+# Docker / Apptainer / Singularity
 *.log
+*.sif

@@ -89,9 +89,9 @@ cell ID. Source links open evidence; conceptual nodes open related entities;
 arrows open bookmarkable relationship details. Original and linked `.drawio`
 downloads are available. Search reaches every semantic entity.
 
-Workflows is a naturally scrolling document with contents and four sections:
-prepare/simulate, inspect saved results in NFDI4Ing Jupyter, check reproducibility,
-package/share. Each
+Workflows is a naturally scrolling document with contents and five sections:
+prepare/simulate, scale/simulate in parallel, inspect saved results in NFDI4Ing
+Jupyter, check reproducibility, package/share. Each
 has an action-sentence title, evidence note, artifact links and five numbered
 stages. Stage numbers encode reading order; arrows retain relationship direction.
 Inline diagrams scroll horizontally at narrow widths. Explore diagram opens
