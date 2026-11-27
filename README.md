@@ -126,39 +126,66 @@ Apptainer install + usage notes.
 
 ### Scaling the simulation across cores (parallel execution)
 
-The `scaling-simulation` workflow runs the solver across multiple processes
-using OpenFOAM's domain decomposition. Set the number of processes in
-`workflow_config.json` under `parallel.nProcs` (or pass `--n-processes`), and
-the runner chains `decomposePar` → `mpirun -np N heleShawFoam -parallel` →
-`reconstructPar` for every configuration:
+The `scaling-simulation` workflow measures how the solver scales with the
+number of processes. It runs the **reference configuration (1)** across a
+set of process counts — default `1, 2 and 4` — for a **short solve up to a
+small end time**, times each process count, and writes a scaling summary.
 
 ```bash
-# Set the process count once, then run the sweep in parallel
-python generate_config.py --n-processes 4
+# Run the 1/2/4-process scaling sweep for configuration 1, up to 0.2 s each
 cd openfoam
-python run_benchmark.py --n-processes 4
+python run_benchmark.py --no-snakemake \
+    --n-processes 1 2 4 --endtime 2
+# for apptainer: python run_benchmark.py --no-snakemake --runtime apptainer --n-processes 1 2 4 --endtime 3 --docker-image hele-shaw.sif
 cd ..
 ```
 
-Equivalent with Snakemake:
+This launches three independent short runs into isolate per-procedss
+directories (`results/1/scale_p1/`, `results/1/scale_p2/`,
+`results/1/scale_p4/`) so their logs and metrics never overwrite each
+other. After the sweep it writes:
+
+- `results/scaling_summary.json` — one row per process count with the
+  wall-clock time of the whole invocation (`wall_time_seconds_total`),
+  the OpenFOAM solver's own `ExecutionTime`
+  (`solver_execution_time_seconds`), and the computed
+  `speedup_vs_serial` relative to the single-process baseline.
+- `results/scaling_summary.csv` — the same table for spreadsheets/plotting.
+
+And prints a compact timing table showing wall time, solver time and
+speedup for `n_procs ∈ {1, 2, 4}`.
+
+To pick a different process set or a different configuration:
 
 ```bash
-python generate_config.py --n-processes 4
-snakemake --cores 4
+python run_benchmark.py --no-snakemake \
+    --configurations 1 --n-processes 1 2 4 --endtime 0.2 \
+    --scaling-config 1
 ```
+
+Timing is measured twice per run for confidence: the runner's own
+`wall_time_seconds_total` (wall clock around the whole solve) and the OF
+log's `ExecutionTime` (`metrics.wall_time_seconds`). Both are recorded in
+each `results/1/scale_pN/solution_metrics.json` and carried into the
+scaling summary.
 
 Notes:
 
-- A process count of `1` (the default) keeps the original serial behaviour;
-  the `decomposePar`/`mpirun`/`reconstructPar` chain is only invoked when
-  `nProcs > 1`.
+- A process count of `1` (the default, and the serial baseline of the
+  sweep) keeps the original serial behaviour; the
+  `decomposePar`/`mpirun`/`reconstructPar` chain is only invoked when an
+  `nProcs > 1` run is requested.
 - `system/decomposeParDict` is rendered from
   `openfoam/case_template/system/decomposeParDict.template` using the `scotch`
   decomposition method. The reconstructed case is written back into the
   top-level `Timesteps/` time directories, so post-processing and metrics are
   unchanged.
-- The resolved process count is recorded in each
-  `results/<config>/solution_metrics.json` under `n_processes` for provenance.
+- The resolved process count is recorded in each per-process
+  `solution_metrics.json` under `n_processes`, and `endtime` records
+  the short-run end time in seconds (`null` for full-duration runs) for provenance.
+- For a plain single run at a fixed process count (`--n-processes 4`
+  without `--endtime`), the runner falls back to the full duration from
+  the parameter JSON, exactly as before.
 
 ## What's in this repo
 
@@ -205,6 +232,7 @@ hele-shaw-cells-example/
 │   │   ├── 0/{alpha.air, U, p_rgh}.template
 │   │   ├── constant/{g, transportProperties, turbulenceProperties}.template
 │   │   ├── system/{controlDict, setFieldsDict}.template
+│   │   ├── system/decomposeParDict.template   # parallel scaling config (scotch)
 │   │   ├── system/{fvSchemes, fvSolution}      # verbatim (no parameters)
 │   │   ├── Allrun, Allclean, case2D.foam
 │   │   └── Results/sim_*.avi          # the original reference AVI
@@ -225,6 +253,7 @@ hele-shaw-cells-example/
 ├── tests/
 │   ├── compare.py                    # alpha-field diff AND metrics smoke test (7 metrics)
 │   ├── test_finger_pipeline.py       # unit test for the finger pipeline
+│   ├── test_scaling_summary.py       # unit test for the scaling timing/speedup summary
 │   ├── baseline/                     # captured from a verified run
 │   │   ├── alpha.air_t0.05, alpha.air_t15, log.heleShawFoam
 │   │   ├── metrics_baseline.json     # the 5 reference values

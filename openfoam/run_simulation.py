@@ -75,6 +75,11 @@ def parse_args() -> argparse.Namespace:
                     help="Run the solver across this many processes (domain "
                          "decomposition via decomposePar/mpirun/reconstructPar). "
                          "Defaults to 1 (serial) unless set by the workflow config.")
+    ap.add_argument("--endtime", type=float, default=None,
+                    help="Run a short solve and stop at this simulation end "
+                         "time in seconds (overrides solver.endTime). Only used "
+                         "for quick scaling runs; the full simulation uses the "
+                         "parameter JSON duration.")
     return ap.parse_args()
 
 
@@ -283,6 +288,26 @@ def main() -> int:
         n_processes = 1
     parameters.setdefault("parallel", {})["nProcs"] = n_processes
 
+    # The scaling-simulation short run solves only until a given end time so
+    # the 1/2/4-process comparison is quick. Override solver.endTime here so
+    # the parameter files stay pristine (their pinned hashes are unchanged).
+    # When --endtime is not given the parameter JSON values are used unchanged.
+    endtime = args.endtime
+    if endtime is not None:
+        if endtime <= 0:
+            print(f"ERROR: --endtime must be > 0 (got {endtime})",
+                  file=sys.stderr)
+            return 2
+        parameters.setdefault("solver", {})["endTime"] = endtime
+        print(f"[run_simulation] short run: endTime={parameters['solver']['endTime']} s")
+    else:
+        # Ensure the template always has bindings for the parameterised controlDict
+        # entries, using the parameter JSON values (or OpenFOAM defaults).
+        parameters.setdefault("solver", {}).update({
+            "writeControl": parameters.get("solver", {}).get("writeControl", "adjustableRunTime"),
+            "adjustTimeStep": parameters.get("solver", {}).get("adjustTimeStep", "yes"),
+        })
+
     # 1. Render templates
     written = render_case(parameters, args.case_template_dir, workdir)
     print(f"[run_simulation] rendered {len(written)} files")
@@ -342,6 +367,7 @@ def main() -> int:
         "tool_version": f"OF v2112 + heleShawFoam (image: {args.docker_image})",
         "runtime": runtime,
         "n_processes": n_processes,
+        "endtime": endtime,
         "docker_image": args.docker_image,
         "docker_image_sha": tool_image_sha,
         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),

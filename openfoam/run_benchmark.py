@@ -9,14 +9,23 @@ Mirrors the plate benchmark's fenics/run_benchmark.py:
   3. For each, run Snakemake (or invoke run_simulation.py directly with
      --no-snakemake).
 
+The scaling-simulation workflow sweeps a single reference configuration
+across several solver process counts (e.g. 1, 2 and 4) for a short
+2-timestep solve, times each process count, and writes a scaling summary.
+Run it with, e.g.:
+
+  python openfoam/run_benchmark.py --no-snakemake \\
+      --configurations 1 --n-processes 1 2 4 --endtime 0.2
+
 CLI:
   python openfoam/run_benchmark.py [--skip-extract] [--no-snakemake]
        [--snakemake-args "..."] [--docker-image hele-shaw:latest]
-       [--configurations 1 2 3]
+       [--configurations 1 2 3] [--n-processes 1 2 4] [--endtime SECONDS]
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import shutil
@@ -51,10 +60,21 @@ def parse_args() -> argparse.Namespace:
                     help="Subset of configurations to run (default: all)")
     ap.add_argument("--workdir", type=Path, default=None,
                     help="Where to extract the benchmark zip (default: a temp dir)")
-    ap.add_argument("--n-processes", type=int, default=None,
-                    help="Run each configuration's solver across this many processes "
-                         "(scaling-simulation workflow). Defaults to the "
-                         "parallel.nProcs value in workflow_config.json (1 = serial).")
+    ap.add_argument("--n-processes", nargs="*", type=int, default=None,
+                    help="Solver process counts for the scaling-simulation "
+                         "workflow. May be repeated (e.g. '--n-processes 1 2 4'); "
+                         "each process count is run independently and timed. "
+                         "Defaults to [1] (serial).")
+    ap.add_argument("--endtime", type=float, default=None,
+                    help="Run a short solve and stop at this simulation end "
+                         "time in seconds (forwarded to run_simulation.py). "
+                         "Use a small value (e.g. 0.2) for a quick scaling "
+                         "run. Defaults to the full duration from the "
+                         "parameter JSON.")
+    ap.add_argument("--scaling-config", type=str, default=None,
+                    help="Reference configuration used for the scaling-simulation "
+                         "sweep (defaults to the first configuration, typically "
+                         "'1' — the reference).")
     return ap.parse_args()
 
 
@@ -80,11 +100,21 @@ def run_one(
     args: argparse.Namespace,
     extracted_dir: Path | None,
     n_processes: int,
+    results_root: Path,
 ) -> int:
+    """Run the solver for one (configuration, process-count) pair.
+
+    Each pair writes into its own subdirectory under ``results_root``
+    (e.g. results/<config>/scale/p4/) so the serial, 2-proc and 4-proc
+    runs keep independent artifacts, logs and metrics. The metrics of
+    each run are returned via the written solution_metrics.json file.
+    """
     params_file = REPO_ROOT / f"parameters_{config}.json"
     mesh_file = REPO_ROOT / f"mesh_{config}.tar.gz"
-    metrics_file = REPO_ROOT / "results" / config / "solution_metrics.json"
-    zip_file = REPO_ROOT / "results" / config / "solution_field_data.zip"
+    run_dir = results_root / config / f"scale_p{n_processes}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    metrics_file = run_dir / "solution_metrics.json"
+    zip_file = run_dir / "solution_field_data.zip"
 
     if not params_file.exists():
         print(f"ERROR: {params_file} not found", file=sys.stderr)
@@ -100,9 +130,6 @@ def run_one(
         if rc != 0:
             return rc
 
-    workdir = REPO_ROOT / "results" / config
-    workdir.mkdir(parents=True, exist_ok=True)
-
     if args.no_snakemake:
         cmd = [
             sys.executable, str(HERE / "run_simulation.py"),
@@ -110,21 +137,26 @@ def run_one(
             "--input-mesh-file", str(mesh_file),
             "--output-solution-file-zip", str(zip_file),
             "--output-metrics-file", str(metrics_file),
-            "--workdir", str(workdir),
+            "--workdir", str(run_dir),
             "--docker-image", args.docker_image,
             "--runtime", args.runtime,
             "--n-processes", str(n_processes),
         ]
+        if args.endtime is not None:
+            cmd += ["--endtime", str(args.endtime)]
     else:
         # Use the openfoam sub-Snakefile with --config configuration=<id>
         cmd = [
             "snakemake",
             "--snakefile", str(HERE / "Snakefile"),
             "--directory", str(HERE),
-            "--config", f"configuration={config}",
-        ] + args.snakemake_args.split()
+            "--config", f"configuration={config} nProcs={n_processes}",
+        ]
+        if args.endtime is not None:
+            cmd += ["--config", f"endTime={args.endtime}"]
+        cmd += args.snakemake_args.split()
 
-    print(f"[run_benchmark] configuration {config}: {' '.join(cmd)}")
+    print(f"[run_benchmark] config {config} p{n_processes}: {' '.join(cmd)}")
     rc = subprocess.call(cmd, cwd=str(REPO_ROOT))
     if rc != 0:
         return rc
@@ -133,7 +165,7 @@ def run_one(
     # cartesian.png is on disk after the above step). Best-effort: a
     # failure in either step prints a warning and the runner
     # continues.
-    cartesian_png = workdir / "cartesian.png"
+    cartesian_png = run_dir / "cartesian.png"
     if not cartesian_png.exists():
         print(
             f"[run_benchmark] rendering cartesian.png for configuration {config}..."
@@ -141,7 +173,7 @@ def run_one(
         cartesian_rc = subprocess.call(
             [
                 sys.executable, str(HERE / "plot_fingers.py"),
-                "--results-dir", str(workdir),
+                "--results-dir", str(run_dir),
                 "--times", "0.05", "1", "5", "10", "15",
                 "--output", str(cartesian_png),
                 "--cartesian",
@@ -160,9 +192,9 @@ def run_one(
     if cartesian_png.exists():
         try:
             from finger_pipeline import BinariseParams, render_fingers_png
-            fingers_png = workdir / "fingers.png"
+            fingers_png = run_dir / "fingers.png"
             render_fingers_png(
-                case_dir=workdir,
+                case_dir=run_dir,
                 cartesian_png=cartesian_png,
                 output_png=fingers_png,
                 params=BinariseParams(),
@@ -174,6 +206,88 @@ def run_one(
             )
 
     return rc
+
+
+def _read_metrics(path: Path) -> dict | None:
+    """Return the parsed solution_metrics.json, or None if unreadable."""
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _summarize_scaling(
+    config: str,
+    n_processes: int,
+    metrics_doc: dict | None,
+) -> dict:
+    """Build one row of the scaling summary for a (config, nProc) run.
+
+    Timing sources:
+      - the OF solver's own ExecutionTime parsed from the log
+        (metrics_doc['metrics']['wall_time_seconds']), and
+      - the wall-clock time of the whole run_simulation invocation
+        (metrics_doc['wall_time_seconds_total']).
+    Both are recorded so a user can compare solver CPU time vs wall time.
+    """
+    solver_time = None
+    wall_time = None
+    if metrics_doc:
+        solver_time = metrics_doc.get("metrics", {}).get("wall_time_seconds")
+        wall_time = metrics_doc.get("wall_time_seconds_total")
+    return {
+        "configuration": config,
+        "n_processes": n_processes,
+        "endtime": (metrics_doc or {}).get("endtime"),
+        "wall_time_seconds_total": wall_time,
+        "solver_execution_time_seconds": solver_time,
+        "metrics_file": f"results/{config}/scale_p{n_processes}/solution_metrics.json",
+    }
+
+
+def _write_scaling_summary(rows: list[dict], results_root: Path) -> None:
+    """Write results/scaling_summary.{json,csv} and print a timing table."""
+    results_root.mkdir(parents=True, exist_ok=True)
+
+    # Speedup relative to the serial baseline (n_processes == 1).
+    serial_wall = next((r["wall_time_seconds_total"] for r in rows
+                        if r["n_processes"] == 1), None)
+    for row in rows:
+        wall = row["wall_time_seconds_total"]
+        row["speedup_vs_serial"] = round(serial_wall / wall, 3) if (serial_wall and wall) else None
+
+    summary_file = results_root / "scaling_summary.json"
+    summary_file.write_text(json.dumps(
+        {"configurations": [r["configuration"] for r in rows],
+         "processes": sorted({r["n_processes"] for r in rows}),
+         "rows": rows}, indent=2) + "\n")
+    print(f"[run_benchmark] wrote {summary_file}")
+
+    csv_file = results_root / "scaling_summary.csv"
+    fields = ["configuration", "n_processes", "endtime",
+              "wall_time_seconds_total", "solver_execution_time_seconds",
+              "speedup_vs_serial"]
+    with csv_file.open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"[run_benchmark] wrote {csv_file}")
+
+    # Human-readable timing table.
+    print("\n[run_benchmark] scaling summary (configuration %s):"
+          % (rows[0]["configuration"] if rows else "?"))
+    print("  n_procs | endtime_s | wall_time_s | solver_time_s | speedup")
+    print("  --------|-----------|-------------|---------------|--------")
+    for r in sorted(rows, key=lambda x: x["n_processes"]):
+        wall = r["wall_time_seconds_total"]
+        sol = r["solver_execution_time_seconds"]
+        print("  %7d | %9s | %11s | %13s | %s"
+              % (r["n_processes"],
+                 r["endtime"] if r["endtime"] is not None else "full",
+                 f"{wall:.2f}" if wall is not None else "n/a",
+                 f"{sol:.2f}" if sol is not None else "n/a",
+                 f"{r['speedup_vs_serial']:.2f}" if r.get("speedup_vs_serial") else "-"))
+
 
 
 def main() -> int:
@@ -190,41 +304,63 @@ def main() -> int:
                 shutil.rmtree(extracted_dir, ignore_errors=True)
             extract_zip(args.benchmark_zip, extracted_dir)
 
+    results_root = REPO_ROOT / "results"
     configs = discover_configurations(args.configurations)
     if not configs:
         print("ERROR: no configurations found", file=sys.stderr)
         return 1
-    print(f"[run_benchmark] running {len(configs)} configuration(s): {configs}")
 
-    # Resolve the solver process count for the scaling-simulation workflow:
-    # an explicit --n-processes wins; otherwise read parallel.nProcs from
-    # workflow_config.json (1 = serial). run_simulation.py also defaults to 1
-    # when neither source provides a count.
-    n_processes = args.n_processes
-    if n_processes is None:
-        wf_config = REPO_ROOT / "workflow_config.json"
+    # Resolve the solver process-count sweep for the scaling-simulation workflow.
+    # An explicit --n-processes list wins; otherwise read parallel.nProcs from
+    # workflow_config.json (default [1] = serial).
+    if args.n_processes:
+        n_processes_list: list[int] = list(dict.fromkeys(args.n_processes))  # de-dup, order
+    else:
         try:
-            n_processes = int(json.loads(wf_config.read_text())
-                              .get("parallel", {}).get("nProcs", 1))
+            wf_nprocs = int(json.loads((REPO_ROOT / "workflow_config.json").read_text())
+                            .get("parallel", {}).get("nProcs", 1))
         except (OSError, ValueError):
-            n_processes = 1
-    if n_processes < 1:
-        n_processes = 1
-    print(f"[run_benchmark] n_processes = {n_processes}")
-
-    failed = []
-    for cfg in configs:
-        rc = run_one(cfg, args, extracted_dir, n_processes)
-        if rc != 0:
-            print(f"[run_benchmark] configuration {cfg} FAILED (rc={rc})",
-                  file=sys.stderr)
-            failed.append((cfg, rc))
-
-    if failed:
-        print(f"[run_benchmark] {len(failed)} of {len(configs)} failed: {failed}",
+            wf_nprocs = 1
+        n_processes_list = [wf_nprocs]
+    n_processes_list = [int(p) for p in n_processes_list if int(p) >= 1]
+    if not n_processes_list:
+        print("ERROR: --n-processes must contain at least one value >= 1",
               file=sys.stderr)
         return 1
-    print(f"[run_benchmark] all {len(configs)} configurations OK")
+
+    # The scaling sweep targets a single reference configuration (the classic
+    # pure-scaling comparison). Default to the first discovered configuration.
+    scaling_config = args.scaling_config or configs[0]
+    if scaling_config not in configs:
+        scaling_config = configs[0]
+
+    print(f"[run_benchmark] configs={configs}  "
+          f"scaling_config={scaling_config}  n_processes={n_processes_list}  "
+          f"endtime={args.endtime}")
+
+    failed = []
+    scaling_rows: list[dict] = []
+    for n_procs in n_processes_list:
+        rc = run_one(scaling_config, args, extracted_dir, n_procs, results_root)
+        if rc != 0:
+            print(f"[run_benchmark] config {scaling_config} p{n_procs} FAILED "
+                  f"(rc={rc})", file=sys.stderr)
+            failed.append((scaling_config, n_procs, rc))
+            continue
+        metrics_file = (results_root / scaling_config
+                        / f"scale_p{n_procs}" / "solution_metrics.json")
+        scaling_rows.append(
+            _summarize_scaling(scaling_config, n_procs, _read_metrics(metrics_file)))
+
+    if scaling_rows:
+        _write_scaling_summary(scaling_rows, results_root)
+
+    if failed:
+        print(f"[run_benchmark] {len(failed)} run(s) failed: {failed}",
+              file=sys.stderr)
+        return 1
+    print(f"[run_benchmark] scaling sweep OK: {len(n_processes_list)} process "
+          f"count(s)")
     return 0
 
 
