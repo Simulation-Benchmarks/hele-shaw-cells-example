@@ -134,6 +134,7 @@ def build():
     with zipfile.ZipFile(OUT / 'hele-shaw-recorded-results.zip', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(payload.items()):
             info = zipfile.ZipInfo(name, (2026, 11, 29, 0, 0, 0))
+            info.create_system = 3  # Stable Unix header on Windows and Linux.
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
