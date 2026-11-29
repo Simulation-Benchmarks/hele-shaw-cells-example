@@ -86,7 +86,7 @@ def integrate(c, inspection, jupyter):
 
     # All storage/publication steps below are plans, never prov:Activity instances.
     definitions = [
-        ('coscine/project', 'Set up collaboration', 'Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource.'),
+        ('coscine/project', 'Set up collaboration', 'Create a project, obtain storage quota and check access before adding a resource.'),
         ('coscine/describe', 'Choose a metadata profile', 'Review the supplied profile; describe configuration, software revision, file role and units.'),
         ('coscine/upload', 'Upload files and metadata', 'Upload the snapshot to an authorised resource and attach matching metadata.'),
         ('coscine/check', 'Verify the handover', 'Download a sample, verify checksums and check collaborator access.'),

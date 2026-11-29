@@ -26268,7 +26268,7 @@
     ],
     "http://purl.org/dc/terms/description": [
       {
-        "@value": "Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource."
+        "@value": "Create a project, obtain storage quota and check access before adding a resource."
       }
     ],
     "http://purl.org/dc/terms/source": [

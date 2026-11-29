@@ -9924,7 +9924,7 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/describe"
     },
     {
-      "definition": "Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource.",
+      "definition": "Create a project, obtain storage quota and check access before adding a resource.",
       "id": "step/coscine/project",
       "kind": "Process",
       "label": "Set up collaboration",
@@ -11021,7 +11021,7 @@
             "step/coscine/project"
           ],
           "id": "coscine/project",
-          "summary": "Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource.",
+          "summary": "Create a project, obtain storage quota and check access before adding a resource.",
           "title": "Set up collaboration"
         },
         {

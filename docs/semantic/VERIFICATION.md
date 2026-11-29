@@ -15,6 +15,9 @@
   catalog check, JavaScript syntax and strict authored-UI audit pass.
 - Live deployment exposed stale browser-cached model/style assets. Published
   atlas and guide HTML now version local CSS/JS URLs by their content hashes.
+- The deployed workflow was inspected in the browser: the full blocker is
+  visible in red beneath the Coscine workflow context. The first diagram-stage
+  caption is kept concise to fit its existing three-line layout.
 
 ## Betty service workflows — 29 November 2026
 
