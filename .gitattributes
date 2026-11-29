@@ -1,6 +1,7 @@
 # Scientific evidence hashes must be identical on Windows and Linux checkouts.
 *.ipynb text eol=lf
 *.json text eol=lf
+docs/semantic/data/lifecycle/radar-metadata.xml text eol=lf
 *.csv text eol=lf
 *.txt text eol=lf
 *.py text eol=lf
