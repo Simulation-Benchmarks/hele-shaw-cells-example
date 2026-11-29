@@ -1,5 +1,34 @@
 # Verification
 
+## RADAR XML import preparation — 29 November 2026
+
+- The user-supplied `Metadata-Example.xml` is a RADAR 9.3 example containing
+  illustrative identities, DOI, licence and funding. None of those values was
+  copied into the Hele-Shaw metadata. `build_radar_xml.py` generates the separate
+  XML import from the agreed publication metadata.
+- Checked using lxml 6.1.1 and the official RADAR 9.3 XSD dependencies. The full
+  schema reports the absent primary identifier. A second, explicitly modified
+  in-memory schema makes only that requirement optional; all remaining fields,
+  ordering, namespaces and controlled values pass. The report records schema
+  hashes and the exact XML hash in `data/lifecycle/radar-xml-validation.json`.
+  This is a draft check, not full schema conformance or server acceptance.
+- RADAR's official API demo documents the missing-identifier validation result
+  before DOI reservation or publication. The RDMO RADAR exporter also omits an
+  unassigned identifier. Primary identifier and publication year remain omitted;
+  no sample DOI or browser object ID is substituted. The software DOI is a
+  related identifier only.
+- The XML download and import guidance are published separately from the ZIP.
+  The prepared 35-member archive is byte-identical to the frozen upload copy:
+  SHA-256 `8033f8befb2e6304ba970e7ea9031dd955fee82d538261d124fd649bcec352ef`.
+  Its enclosed worksheet reflects the earlier packaging state; the current
+  workflow guide supersedes its statement that no XML is supplied.
+- Live import, data upload and publication remain unverified. Browser assistant
+  access remains blocked by the saved site permission; no alternate access
+  mechanism was used.
+- The complete site build passes 41 semantic checks; all 53 Python tests and
+  the Node workflow/use-case rendering check pass. The original drawing and
+  scientific archive checksums remain unchanged.
+
 ## RADAR publication metadata preparation — 29 November 2026
 
 - Publication metadata is maintained in `radar-publication.json` and included

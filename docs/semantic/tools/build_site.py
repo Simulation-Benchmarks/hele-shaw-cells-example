@@ -28,7 +28,7 @@ def main() -> None:
     marker = output / ".hele-shaw-site-build"
     if output.exists() and any(output.iterdir()) and not marker.exists():
         parser.error("Refusing to replace a nonempty directory without the site build marker.")
-    for name in ("notebook_view.py", "build_inspection.py", "build_tokens.py", "build_lifecycle_package.py", "build_model.py", "build_graphs.py", "build_drawio.py", "validate_model.py", "validate_drawio.py", "export_drawio_package.py"):
+    for name in ("notebook_view.py", "build_inspection.py", "build_tokens.py", "build_lifecycle_package.py", "build_radar_xml.py", "build_model.py", "build_graphs.py", "build_drawio.py", "validate_model.py", "validate_drawio.py", "export_drawio_package.py"):
         subprocess.run([sys.executable, str(SITE / "tools" / name)], cwd=REPO, check=True)
     if output.exists():
         shutil.rmtree(output)

@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<radar:radarDataset xmlns="http://radar-service.eu/schemas/descriptive/radar/v09/radar-elements" xmlns:radar="http://radar-service.eu/schemas/descriptive/radar/v09/radar-dataset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://radar-service.eu/schemas/descriptive/radar/v09/radar-dataset https://www.radar-service.eu/schemas/descriptive/radar/v9.3/RadarDataset.xsd http://radar-service.eu/schemas/descriptive/radar/v09/radar-elements https://www.radar-service.eu/schemas/descriptive/radar/v9.3/RadarElements.xsd">
+  <!-- Draft import: RADAR assigns the primary identifier and publication year. -->
+  <relatedIdentifiers>
+    <relatedIdentifier relatedIdentifierType="DOI" relationType="IsSupplementTo">10.5281/zenodo.20728190</relatedIdentifier>
+    <relatedIdentifier relatedIdentifierType="URL" relationType="IsDerivedFrom">https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/tree/8ec1b34f0a8fdbc103f35f88cba20e12b465800b</relatedIdentifier>
+  </relatedIdentifiers>
+  <creators>
+    <creator>
+      <creatorName>Zhang, Yao</creatorName>
+      <givenName>Yao</givenName>
+      <familyName>Zhang</familyName>
+    </creator>
+    <creator>
+      <creatorName>Seibert, Vasiliy</creatorName>
+      <givenName>Vasiliy</givenName>
+      <familyName>Seibert</familyName>
+      <nameIdentifier nameIdentifierScheme="ORCID" schemeURI="https://orcid.org/">0000-0002-7121-6816</nameIdentifier>
+      <creatorAffiliation>TU Clausthal</creatorAffiliation>
+    </creator>
+  </creators>
+  <title>Hele-Shaw benchmark: recorded results and reproducible analysis for three parameter configurations</title>
+  <descriptions>
+    <description descriptionType="Abstract">Recorded numerical evidence for a radial Hele-Shaw viscous-fingering benchmark using OpenFOAM v2112. Three configurations cover a reference case, mesh refinement and doubled injection flow rate. The package contains configuration parameters, saved metrics and figures, baseline criteria, an inspection notebook, an evaluation report and a SHA-256 file inventory. Nine missing measurements remain explicitly missing. Baseline comparisons are regression and sensitivity checks; no experimental validation, new solver execution or complete raw-field archive is claimed.</description>
+    <description descriptionType="Other">2026 is the year of compilation of this documented dataset. The date of the original saved solver execution is not established by this package.</description>
+  </descriptions>
+  <keywords>
+    <keyword keywordScheme="Other">Hele-Shaw</keyword>
+    <keyword keywordScheme="Other">viscous fingering</keyword>
+    <keyword keywordScheme="Other">OpenFOAM</keyword>
+    <keyword keywordScheme="Other">computational fluid dynamics</keyword>
+    <keyword keywordScheme="Other">benchmark</keyword>
+    <keyword keywordScheme="Other">reproducibility</keyword>
+    <keyword keywordScheme="Other">NFDI4ING</keyword>
+    <keyword keywordScheme="Other">Betty</keyword>
+  </keywords>
+  <publishers>
+    <publisher>TU Clausthal</publisher>
+  </publishers>
+  <productionYear>2026</productionYear>
+  <language>eng</language>
+  <subjectAreas>
+    <subjectArea>
+      <controlledSubjectAreaName>Engineering</controlledSubjectAreaName>
+      <additionalSubjectAreaName>Computational fluid dynamics; Hele-Shaw flow; viscous fingering; numerical verification and sensitivity analysis</additionalSubjectAreaName>
+    </subjectArea>
+  </subjectAreas>
+  <resource resourceType="Dataset">Recorded simulation metrics, figures and reproducible benchmark analysis</resource>
+  <software>
+    <softwareType type="Resource Production">
+      <softwareName softwareVersion="v2112">OpenFOAM</softwareName>
+    </softwareType>
+    <softwareType type="Resource Processing">
+      <softwareName softwareVersion="3.13.11">Python</softwareName>
+    </softwareType>
+  </software>
+  <processing>
+    <dataProcessing>Extract committed saved metrics and figures, preserve missing values, compare with the recorded baseline criteria, and package the evidence with configuration and checksum provenance. Follow the Jupyter workflow in the source repository to repeat the analysis; the ZIP is not a standalone solver environment.</dataProcessing>
+  </processing>
+  <rights>
+    <controlledRights>CC BY 4.0 Attribution</controlledRights>
+    <additionalRights>CC BY 4.0 applies to dataset content. Included software and its documentation retain their original licences and attribution notices; see LICENSE and DATA-LICENSE.txt.</additionalRights>
+  </rights>
+  <rightsHolders>
+    <rightsHolder>Zhang, Yao</rightsHolder>
+    <rightsHolder>Seibert, Vasiliy</rightsHolder>
+  </rightsHolders>
+  <version>1.0.0</version>
+</radar:radarDataset>
