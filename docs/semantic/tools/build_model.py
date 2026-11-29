@@ -32,10 +32,13 @@ SCHEMA = Namespace('https://schema.org/')
 DCT = Namespace('http://purl.org/dc/terms/')
 SH = Namespace('http://www.w3.org/ns/shacl#')
 QUDT = Namespace('http://qudt.org/schema/qudt/')
+CR = Namespace('http://mlcommons.org/croissant/')
+DCAT = Namespace('http://www.w3.org/ns/dcat#')
+OBO = Namespace('http://purl.obolibrary.org/obo/')
 g = Graph()
 vocab = Graph()
 for graph in (g, vocab):
-    for prefix, ns in [('hs', HS), ('data', DATA), ('m4i', M4I), ('prov', PROV), ('schema', SCHEMA), ('dcterms', DCT), ('qudt', QUDT), ('owl', OWL)]:
+    for prefix, ns in [('hs', HS), ('data', DATA), ('m4i', M4I), ('prov', PROV), ('schema', SCHEMA), ('dcterms', DCT), ('qudt', QUDT), ('owl', OWL), ('cr', CR), ('dcat', DCAT), ('obo', OBO)]:
         graph.bind(prefix, ns)
 entities: dict[str, dict] = {}
 edges: list[dict] = []
@@ -449,7 +452,7 @@ PIPELINE = [
     ('notebook/walkthrough', HS.documents, 'artifact/reference-image', 'includes reference image'),
     ('notebook/walkthrough', HS.documents, 'artifact/ro-crate', 'contains metadata inspection'),
     ('artifact/baseline', HS.documents, 'configuration/1', 'reference for configuration'),
-    ('artifact/saved-run', HS.hasOutput, 'artifact/simulation-metrics', 'saved metric evidence'),
+    ('artifact/saved-run', OBO.RO_0002234, 'artifact/simulation-metrics', 'saved metric evidence'),
 ]
 for a, p, b, label in PIPELINE:
     status = 'Optional; upload unverified' if a == 'step/rohub-upload' else 'Repository mapping'
@@ -669,7 +672,8 @@ def main():
     write_json(OUT/'source/parameter-bindings.json', {'revision':REV, 'bindings':parameter_records})
     write_json(OUT/'source/repository-crosswalk.json', {'revision':REV, 'mappings':repository_crosswalk})
     write_json(OUT/'source/ontology-term-audit.json', {
-        'metadata4ing': {'namespace':str(M4I), 'version':'1.4.0', 'source':'https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/', 'terms':['NumericalVariable','Method','Tool','ProcessingStep','realizesMethod','hasEmployedTool','implementedByTool','hasKindOfQuantity','hasUnit']},
+        'metadata4ing': {'namespace':str(M4I), 'version':'1.5.0', 'source':'https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/1.5.0/', 'ontologyFile':'source/metadata4ing-1.5.0.ttl', 'sha256':digest((OUT/'source/metadata4ing-1.5.0.ttl').read_bytes()), 'terms':['NumericalVariable','Method','Tool','ProcessingStep','realizesMethod','hasEmployedTool','implementedByTool','hasKindOfQuantity','hasUnit']},
+        'researchArtifacts': {'fileClass':str(CR.FileObject), 'datasetClass':str(DCAT.Dataset), 'landingPage':str(DCAT.landingPage), 'actualInput':str(OBO.RO_0002233), 'actualOutput':str(OBO.RO_0002234), 'note':'Metadata4Ing reuses Croissant and DCAT. No m4i:ResearchArtifact class is declared. Plans use local expected-input/output relations, not actual execution relations.'},
         'prov': {'namespace':str(PROV), 'source':'https://www.w3.org/TR/prov-o/', 'terms':['Activity','Entity','Plan','Role','used','wasGeneratedBy','wasDerivedFrom']},
         'diagramOnlyLabels':['schema:FileObject','ontoMS:Model','ontoMS:Task','m4i:VariableSet','m4i:onfiguration','cr:Field'],
         'policy':'Diagram-only labels are source vocabulary annotations, not asserted external classes. Local hs:ProcessConcept and hs relations distinguish conceptual workflows from the historic m4i:ProcessingStep saved run.'})

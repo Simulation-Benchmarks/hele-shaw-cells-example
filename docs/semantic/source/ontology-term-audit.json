@@ -9,7 +9,9 @@
   ],
   "metadata4ing": {
     "namespace": "http://w3id.org/nfdi4ing/metadata4ing#",
-    "source": "https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/",
+    "ontologyFile": "source/metadata4ing-1.5.0.ttl",
+    "sha256": "032eb6832c82c6496fee9951b26b80791f0c99c9e4a0a6d2f7c4041fdabd11af",
+    "source": "https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/1.5.0/",
     "terms": [
       "NumericalVariable",
       "Method",
@@ -21,7 +23,7 @@
       "hasKindOfQuantity",
       "hasUnit"
     ],
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "policy": "Diagram-only labels are source vocabulary annotations, not asserted external classes. Local hs:ProcessConcept and hs relations distinguish conceptual workflows from the historic m4i:ProcessingStep saved run.",
   "prov": {
@@ -36,5 +38,13 @@
       "wasGeneratedBy",
       "wasDerivedFrom"
     ]
+  },
+  "researchArtifacts": {
+    "actualInput": "http://purl.obolibrary.org/obo/RO_0002233",
+    "actualOutput": "http://purl.obolibrary.org/obo/RO_0002234",
+    "datasetClass": "http://www.w3.org/ns/dcat#Dataset",
+    "fileClass": "http://mlcommons.org/croissant/FileObject",
+    "landingPage": "http://www.w3.org/ns/dcat#landingPage",
+    "note": "Metadata4Ing reuses Croissant and DCAT. No m4i:ResearchArtifact class is declared. Plans use local expected-input/output relations, not actual execution relations."
   }
 }

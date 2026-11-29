@@ -16,3 +16,11 @@ viewer, bundled locally under its Apache-2.0 license. See
 [`vendor/drawio/`](vendor/drawio/) for the renderer license, bundled notices and
 version/provenance. The source diagram is unchanged; navigation is attached by
 original cell identifier.
+
+## Metadata4Ing ontology reference
+
+`source/metadata4ing-1.5.0.ttl` is the unchanged Metadata4Ing Workgroup ontology,
+version 1.5.0 (19 October 2026), distributed under CC BY 4.0. Source:
+https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/1.5.0/ontology.ttl
+Its attribution and licence declarations are retained. It is used for offline
+term checks; the atlas's local profile is not the full imported ontology.

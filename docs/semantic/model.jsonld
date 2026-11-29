@@ -77,8 +77,8 @@
   {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/evaluation-report",
     "@type": [
+      "http://mlcommons.org/croissant/FileObject",
       "http://www.w3.org/ns/prov#Entity",
-      "https://schema.org/CreativeWork",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
     ],
     "http://purl.org/dc/terms/description": [
@@ -99,6 +99,16 @@
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/recorded-metrics"
+      }
+    ],
+    "https://schema.org/contentUrl": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/evaluation-report.html"
+      }
+    ],
+    "https://schema.org/sha256": [
+      {
+        "@value": "d2c185720268467f74685680db0fb92bae579a333290397b44d048a9df77c45d"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
@@ -282,8 +292,8 @@
   {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/publication-package",
     "@type": [
+      "http://mlcommons.org/croissant/FileObject",
       "http://www.w3.org/ns/prov#Entity",
-      "https://schema.org/Dataset",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
     ],
     "http://purl.org/dc/terms/description": [
@@ -306,6 +316,16 @@
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#dataset/recorded-snapshot"
       }
     ],
+    "https://schema.org/contentUrl": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/hele-shaw-recorded-results.zip"
+      }
+    ],
+    "https://schema.org/sha256": [
+      {
+        "@value": "8033f8befb2e6304ba970e7ea9031dd955fee82d538261d124fd649bcec352ef"
+      }
+    ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Prepared locally"
@@ -314,6 +334,44 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState": [
       {
         "@value": "prepared"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/radar-metadata",
+    "@type": [
+      "http://mlcommons.org/croissant/FileObject",
+      "http://www.w3.org/ns/prov#Entity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "The separate metadata import file; the user reports importing it. This does not establish file upload or publication."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/radar-metadata.xml"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "RADAR metadata XML"
+      }
+    ],
+    "https://schema.org/contentUrl": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/radar-metadata.xml"
+      }
+    ],
+    "https://schema.org/sha256": [
+      {
+        "@value": "56b4ef15d6508a2e1231f92e403eba4485bdfcf5b842c2118b881c24484d3cf7"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "XML import reported by user"
       }
     ]
   },
@@ -499,6 +557,11 @@
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#SavedRun"
     ],
+    "http://purl.obolibrary.org/obo/RO_0002234": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/simulation-metrics"
+      }
+    ],
     "http://purl.org/dc/terms/description": [
       {
         "@value": "Historic run documented in the notebook. Three log-derived metrics are missing; configuration 1 passes the available baseline checks, while changed configurations differ from that reference."
@@ -527,11 +590,6 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Saved evidence"
-      }
-    ],
-    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
-      {
-        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/simulation-metrics"
       }
     ]
   },
@@ -4224,6 +4282,8 @@
   {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#coscine/resource",
     "@type": [
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#StorageResource"
     ],
@@ -4256,6 +4316,7 @@
   {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#dataset/recorded-snapshot",
     "@type": [
+      "http://www.w3.org/ns/dcat#Dataset",
       "http://www.w3.org/ns/prov#Entity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DatasetSnapshot"
@@ -10174,6 +10235,11 @@
         "@value": "Compare recorded outcomes and figures"
       }
     ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/evaluation-report"
+      }
+    ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Executable inspection"
@@ -10386,7 +10452,8 @@
   {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#profile/coscine",
     "@type": [
-      "https://schema.org/CreativeWork",
+      "http://mlcommons.org/croissant/FileObject",
+      "http://www.w3.org/ns/prov#Entity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
     ],
     "http://purl.org/dc/terms/description": [
@@ -10404,6 +10471,16 @@
         "@value": "Hele-Shaw metadata profile"
       }
     ],
+    "https://schema.org/contentUrl": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/coscine-profile.ttl"
+      }
+    ],
+    "https://schema.org/sha256": [
+      {
+        "@value": "3e50228939489fd9e9135cc7ec77af5493acd83fb46c0a229ca8b7b3b2270b11"
+      }
+    ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Prepared locally"
@@ -10413,6 +10490,8 @@
   {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/deposit",
     "@type": [
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Deposit"
     ],
@@ -10431,7 +10510,12 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@value": "RADAR4ING dataset record"
+        "@value": "Hele-Shaw dataset in RADAR4ING"
+      }
+    ],
+    "http://www.w3.org/ns/dcat#landingPage": [
+      {
+        "@id": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
       }
     ],
     "https://schema.org/url": [
@@ -11380,6 +11464,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sourceDiagramId": [
       {
         "@value": "eiFgZNk86BmHCPwQhzBy-25"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/0f95f80149850d9f7989",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/deposit"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/publish"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "dataset record"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -15815,13 +15936,13 @@
     ]
   },
   {
-    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/5750dae8b49499ada162",
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/56d70e214a56470bcfa2",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
     ],
     "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
       {
-        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/simulation-metrics"
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#coscine/resource"
       }
     ],
     "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
@@ -15831,12 +15952,12 @@
     ],
     "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
       {
-        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/saved-run"
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/reuse"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@value": "saved metric evidence"
+        "@value": "expected dataset"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
@@ -15847,7 +15968,7 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
-        "@value": "Repository mapping"
+        "@value": "Documented plan"
       }
     ]
   },
@@ -16179,6 +16300,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/5ceef9d9b5c57bcac71b",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/recorded-metrics"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/RO_0002233"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#run/verified-inspection"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "has input"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Recorded verification"
       }
     ]
   },
@@ -17208,6 +17366,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Repository mapping"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/6e0767aa24bd9dcaa919",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#coscine/resource"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/manage-data"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "expected deliverable"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -19712,6 +19907,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/965730327b42d9e422d8",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/inspection-regression"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/RO_0002234"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#run/verified-inspection"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "has output"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Recorded verification"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/966f2af5d8068259ebba",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -19950,6 +20182,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Optional; upload unverified"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/9ce80f4eeb82f181fd77",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/deposit"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/publish-radar"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "dataset deliverable"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -22082,6 +22351,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/bd4c410768f1d142e962",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/evaluation-report"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#notebook-section/inspection/stage-5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "documented in report"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Implemented"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/bd7fb3cf170118bd48ad",
     "@type": [
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#RelationProposal"
@@ -22848,6 +23154,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/ce7123c9693534af3151",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/simulation-metrics"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/RO_0002234"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/saved-run"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "saved metric evidence"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Repository mapping"
       }
     ]
   },
@@ -24997,6 +25340,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/f17c0dfb8b7a2f091f02",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/radar-metadata"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/describe"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "uses metadata XML"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/f2c6171ba289c115c0d4",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -25837,6 +26217,16 @@
       "http://www.w3.org/ns/prov#Activity",
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
     ],
+    "http://purl.obolibrary.org/obo/RO_0002233": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/recorded-metrics"
+      }
+    ],
+    "http://purl.obolibrary.org/obo/RO_0002234": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/inspection-regression"
+      }
+    ],
     "http://purl.org/dc/terms/description": [
       {
         "@value": "The repository records an authenticated five-cell analysis on 2026-10-25. This activity is separate from the original solver run; no new execution is claimed."
@@ -26328,6 +26718,9 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
       {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#coscine/resource"
+      },
+      {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#dataset/recorded-snapshot"
       }
     ]
@@ -26603,6 +26996,11 @@
         "@value": "Documented plan"
       }
     ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/radar-metadata"
+      }
+    ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes": [
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/upload"
@@ -26636,6 +27034,9 @@
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/deposit"
+      },
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/published-dataset"
       }
@@ -27332,6 +27733,11 @@
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#dataset/recorded-snapshot"
       }
     ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#coscine/resource"
+      }
+    ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart": [
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/check"
@@ -27390,6 +27796,11 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput": [
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/publication-package"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/deposit"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart": [

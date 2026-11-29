@@ -31,6 +31,12 @@ for (const workflow of model.workflows) {
   assert.ok(workflowPage.includes(context.esc(workflow.outcome)));
   assert.ok(useCasePage.includes(context.esc(workflow.question)));
   assert.ok(useCasePage.includes(`#workflow-${workflow.slug}`));
+  assert.equal(workflow.artifacts.length, 1);
+  const artifact = workflow.artifacts[0];
+  assert.ok(workflow.stages.at(-1).entities.includes(artifact.id));
+  assert.ok(workflowPage.includes(`id="artifacts-${workflow.slug}"`));
+  assert.ok(workflowPage.includes(context.esc(artifact.label)));
+  assert.ok(workflowPage.includes(`<code>${artifact.type}</code>`));
 }
 assert.ok(workflowPage.includes('data/lifecycle/hele-shaw-recorded-results.zip'));
 const radarDeposit = JSON.parse(fs.readFileSync(path.join(site, 'data/lifecycle/radar-deposit-status.json'), 'utf8'));

@@ -18,3 +18,4 @@ docs/semantic/data/lifecycle/radar-metadata.xml text eol=lf
 # Preserve upstream renderer/licence bytes used by the portable manifest.
 docs/semantic/vendor/** -text
 docs/drawio-html/vendor/** -text
+docs/semantic/source/metadata4ing-1.5.0.ttl -text

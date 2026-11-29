@@ -106,6 +106,15 @@ stages. Stage numbers encode reading order; arrows retain relationship direction
 Inline diagrams scroll horizontally at narrow widths. Explore diagram opens
 the shared canvas; Back to workflows restores the originating section.
 
+Each workflow ends with a distinct research artifact in the fifth diagram
+column and an always-visible artifact link below the diagram. These are outputs,
+not additional numbered actions. Files use pale-blue `cr:FileObject` nodes;
+repository datasets use pale-blue `dcat:Dataset` nodes. Plans are `prov:Plan`,
+planned actions are local process concepts, and only documented executions use
+`m4i:ProcessingStep`. Artifact nodes reuse the shared source-link behavior;
+the RADAR dataset node opens its actual record, with publication status shown
+separately. Coscine's expected artifact remains visibly blocked.
+
 NFDI4Ing Use Cases uses the reference two-column service/workflow pairs with
 pale-blue service columns, stacking on phones. Service status appears before
 workflow links. Use-case sentences follow FAIR4SD: “Use the [service] to [user

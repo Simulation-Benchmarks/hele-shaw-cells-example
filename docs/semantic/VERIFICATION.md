@@ -1,5 +1,35 @@
 # Verification
 
+## Workflow artifacts and Metadata4Ing review — 29 November 2026
+
+The workflow projection previously selected the five stages without their
+artifact outputs. All three workflows now include an end artifact in their
+diagram plus an always-visible artifact link. The RADAR artifact opens the
+supplied dataset record directly; its semantic neighborhood remains accessible
+through a separate link. The report and Coscine expected dataset use the same
+presentation, with Coscine's storage blocker retained.
+
+Reviewed Metadata4Ing 1.5.0 (19 October 2026), including the official Turtle
+serialization retained unchanged in `source/metadata4ing-1.5.0.ttl`. It defines
+`m4i:ProcessingStep` as a subclass of `prov:Activity`; it reuses Croissant file
+objects and DCAT datasets instead of declaring `m4i:ResearchArtifact`. The atlas
+now explicitly types its lifecycle files as `cr:FileObject`, its dataset record
+as `dcat:Dataset`, and records `dcat:landingPage`. Documented execution outputs
+use the reused `obo:RO_0002234` relation. Plans remain `prov:Plan`, with local
+expected input/output relations for planned stages. No publication execution
+or DOI is inferred from the dataset link.
+
+Tests compare all used M4I IRIs against the pinned ontology, verify end-artifact
+nodes and source links, and reject artifacts mistyped as processing steps.
+These are checks of this application profile, not certification of the full
+ontology import closure or a claim that RADAR publication has completed.
+
+Validation: 58 Python tests, the real JavaScript catalog renderers, 41 build
+checks and the strict authored-UI audit pass. The original drawing and scientific
+ZIP retain their checksums. Browser preview at the local development origin was
+denied by the saved browser permission; no alternate browser or automation
+surface was used. Runtime visual/keyboard verification is therefore not claimed.
+
 ## RADAR dataset link reported — 29 November 2026
 
 The user reported using the generated XML and supplied

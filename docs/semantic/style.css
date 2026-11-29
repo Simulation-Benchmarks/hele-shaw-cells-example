@@ -126,6 +126,13 @@ body[data-view="notebook"] .brand{text-decoration:none}
 .workflow-details summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}
 .workflow-details li{padding:8px 0}.workflow-details li p{margin:4px 0}
 .workflow-details a,.workflow-intro a{color:var(--color-primary);text-underline-offset:3px}
+.workflow-artifacts{margin:20px 0;padding:16px 0;border-top:1px solid var(--color-border);line-height:1.6}
+.workflow-artifacts h3{margin:0 0 12px;font-size:18px}
+.workflow-artifacts ul{list-style:none;margin:0;padding:0}
+.workflow-artifacts li{border-left:3px solid var(--color-primary);padding:4px 16px;max-width:900px}
+.workflow-artifacts a{color:var(--color-primary);text-underline-offset:3px;overflow-wrap:anywhere}
+.workflow-artifacts p{margin:4px 0;color:var(--color-muted)}
+.workflow-artifacts .artifact-model-link{font-size:13px}
 .workflow-mapping{color:var(--color-muted)}
 .use-case-question{font-size:22px;line-height:1.4;margin:12px 0 18px;font-weight:600}
 .service-use-case>p{line-height:1.6}

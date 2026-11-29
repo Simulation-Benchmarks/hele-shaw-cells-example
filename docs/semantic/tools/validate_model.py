@@ -300,13 +300,14 @@ def main():
     check('The Jupyter workflow has one executable notebook section in each numbered stage',
           len(inspection['sections']) == 5
           and [section['number'] for section in inspection['sections']] == [1, 2, 3, 4, 5]
-          and len(inspection_workflow['entities']) == 5)
+          and len([identifier for identifier in inspection_workflow['entities']
+                   if identifier.startswith('notebook-section/inspection/')]) == 5)
     verified_launch = notebook_url()
     for section, stage in zip(inspection['sections'], inspection_workflow['stages']):
         number = section['number']
         identifier = f'notebook-section/inspection/stage-{number}'
         entity = entities[identifier]
-        assert stage['entities'] == [identifier] and f"{number}. {stage['title']}" == section['heading'], number
+        assert stage['entities'][0] == identifier and f"{number}. {stage['title']}" == section['heading'], number
         assert entity['kind'] == 'Notebook' and entity.get('navigation') != 'explore', identifier
         assert entity['sectionNumber'] == number and entity['notebookSection'] == section['anchor'], identifier
         assert entity['previewUrl'] == 'notebooks/inspect_results.html#' + section['previewAnchor'], identifier

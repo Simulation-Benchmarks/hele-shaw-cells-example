@@ -200,6 +200,8 @@ function buildCatalog() {
         ${(workflow.actions || []).map(action => `<a href="${esc(action.url)}" target="${action.sameTab ? '_self' : '_blank'}" rel="noopener noreferrer">${esc(action.label)} ${action.sameTab ? '→' : '↗'}</a>`).join('')}</div>
         <div class="inline-diagram" tabindex="0" role="region" aria-label="${esc(workflow.title)} diagram; scroll horizontally if needed"><div class="semantic-graph" data-workflow="${esc(workflow.slug)}"></div></div>
         <div class="inline-legend" aria-label="Entity colours">${legendMarkup(graphs[workflow.graphKey])}</div>
+        <section class="workflow-artifacts" aria-labelledby="artifacts-${esc(workflow.slug)}"><h3 id="artifacts-${esc(workflow.slug)}">Research artifacts</h3>
+        <ul>${(workflow.artifacts || []).map(artifact => `<li><a href="${esc(artifact.url)}" target="_blank" rel="noopener noreferrer">${esc(artifact.label)} ↗</a><p>${esc(artifact.status)} · <code>${esc(artifact.type)}</code></p><a class="artifact-model-link" href="#overview/${encodeURIComponent(artifact.id)}">Explore artifact in the semantic model →</a></li>`).join('')}</ul></section>
         <details class="workflow-details"><summary>Step-by-step instructions</summary><ol>${workflow.stages.map(stage => `<li><strong>${esc(stage.title)}</strong><p>${esc(stage.summary)}</p></li>`).join('')}</ol><p>${esc(workflow.handover)}</p><p class="workflow-mapping">Betty: ${esc(workflow.betty)}</p><a href="#overview/${encodeURIComponent(workflow.semanticId)}">Explore this workflow in the semantic model</a></details>
         ${workflow.note ? `<div class="workflow-notes"><p>${esc(workflow.note)}</p></div>` : ''}
       </article>`).join('')}</div>`;

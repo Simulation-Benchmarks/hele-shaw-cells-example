@@ -7,6 +7,7 @@ from rdflib import Literal, RDF, RDFS, OWL, URIRef
 def integrate(c, inspection, jupyter):
     add, edge, stage, workflow = (c[k] for k in ('add', 'edge', 'stage', 'workflow'))
     HS, PROV, SCHEMA, DCT, M4I = (c[k] for k in ('HS', 'PROV', 'SCHEMA', 'DCT', 'M4I'))
+    CR, DCAT, OBO = (c[k] for k in ('CR', 'DCAT', 'OBO'))
     g, vocab, uri = (c[k] for k in ('g', 'vocab', 'uri'))
     radar_deposit = json.loads((c['OUT'] / 'data/lifecycle/radar-deposit-status.json').read_text(encoding='utf-8'))
     radar_url = radar_deposit['datasetUrl']
@@ -48,21 +49,23 @@ def integrate(c, inspection, jupyter):
 
     entity('dataset/recorded-snapshot', 'Recorded results snapshot', 'Dataset',
            'Three configurations, recorded metrics and figures, baseline criteria and provenance. Nine missing measurements remain missing; no fresh solver execution.',
-           [HS.DatasetSnapshot, PROV.Entity], 'Prepared locally',
+           [DCAT.Dataset, HS.DatasetSnapshot, PROV.Entity], 'Prepared locally',
            [{'url': 'data/lifecycle/manifest.json', 'label': 'File inventory and SHA-256 checksums'}], navigation='explore')
     entity('artifact/evaluation-report', 'Evaluation report', 'Artifact',
            'Portable report over the committed inspection tables. Baseline regression is distinct from experimental validation.',
-           [SCHEMA.CreativeWork, PROV.Entity], 'Prepared locally',
-           [{'url': 'data/lifecycle/evaluation-report.html', 'label': 'Read the evaluation report'}])
+           [CR.FileObject, PROV.Entity], 'Prepared locally',
+           [{'url': 'data/lifecycle/evaluation-report.html', 'label': 'Read the evaluation report'}],
+           displayType='Research artifact · cr:FileObject')
     g.add((uri('dataset/recorded-snapshot'), HS.sha256,
            Literal(hashlib.sha256((c['OUT'] / 'data/lifecycle/manifest.json').read_bytes()).hexdigest())))
     entity('artifact/publication-package', 'Publication package', 'Dataset',
            'Deterministic ZIP with the recorded snapshot, notebook, evaluation report, provenance and draft deposit metadata.',
-           [SCHEMA.Dataset, PROV.Entity], 'Prepared locally',
-           [{'url': 'data/lifecycle/hele-shaw-recorded-results.zip', 'label': 'Download the dataset package'}])
+           [CR.FileObject, PROV.Entity], 'Prepared locally',
+           [{'url': 'data/lifecycle/hele-shaw-recorded-results.zip', 'label': 'Download the dataset package'}],
+           displayType='Research artifact · cr:FileObject')
     entity('profile/coscine', 'Hele-Shaw metadata profile', 'Artifact',
            'Local SHACL profile and example metadata, ready for review/adaptation in Coscine. Not installed in a Coscine resource.',
-           [SCHEMA.CreativeWork], 'Prepared locally',
+           [CR.FileObject, PROV.Entity], 'Prepared locally',
            [{'url': 'data/lifecycle/coscine-profile.ttl', 'label': 'Download the proposed SHACL profile'}])
     edge('dataset/recorded-snapshot', HS.hasPart, 'artifact/recorded-metrics', 'includes recorded metrics', 'Source')
     edge('dataset/recorded-snapshot', HS.hasPart, 'artifact/evaluation-report', 'includes evaluation', 'Source')
@@ -77,6 +80,8 @@ def integrate(c, inspection, jupyter):
     edge('run/verified-inspection', PROV.used, 'artifact/recorded-metrics', 'used saved metrics', 'Recorded verification')
     edge('run/verified-inspection', PROV.used, 'notebook/inspection', 'used notebook', 'Recorded verification')
     edge('artifact/inspection-regression', PROV.wasGeneratedBy, 'run/verified-inspection', 'recorded analysis output', 'Recorded verification')
+    edge('run/verified-inspection', OBO.RO_0002233, 'artifact/recorded-metrics', 'has input', 'Recorded verification')
+    edge('run/verified-inspection', OBO.RO_0002234, 'artifact/inspection-regression', 'has output', 'Recorded verification')
     entity('method/recorded-analysis', 'Compare recorded benchmark metrics', 'Method',
            'Read saved values, preserve missing measurements, apply the recorded baseline criteria and inspect sensitivity cases.',
            [M4I.Method], 'Implemented')
@@ -101,7 +106,8 @@ def integrate(c, inspection, jupyter):
         ('radar/publish', 'Link the published dataset', 'After approval, record the actual DOI and landing page in the atlas and cite the dataset.'),
     ]
     for key, label, definition in definitions:
-        entity('step/' + key, label, 'Process', definition, [HS.ProcessConcept], navigation='explore')
+        entity('step/' + key, label, 'Process', definition, [HS.ProcessConcept], navigation='explore',
+               displayType='Planned action · hs:ProcessConcept')
     for prefix in ('coscine', 'radar'):
         selected = [key for key, _, _ in definitions if key.startswith(prefix)]
         for before, after in zip(selected, selected[1:]):
@@ -109,13 +115,28 @@ def integrate(c, inspection, jupyter):
 
     entity('coscine/resource', 'Coscine resource (planned)', 'Dataset',
            'Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet.',
-           [HS.StorageResource], 'Blocked by storage allocation', navigation='explore')
-    entity('radar/deposit', 'RADAR4ING dataset record', 'Dataset',
+           [DCAT.Dataset, HS.StorageResource, PROV.Entity], 'Blocked by storage allocation', navigation='explore',
+           displayType='Expected dataset · dcat:Dataset')
+    entity('radar/deposit', 'Hele-Shaw dataset in RADAR4ING', 'Dataset',
            'On 29 November 2026 the user reported importing the prepared XML and supplied this dataset URL. Tracked as a draft pending confirmation of review and publication. File upload and a publication DOI remain unverified; access may require RADAR login and workspace permissions.',
-           [HS.Deposit], 'Dataset link and XML import reported by user',
+           [DCAT.Dataset, HS.Deposit, PROV.Entity], 'Dataset link and XML import reported by user',
            [{'url': radar_url, 'label': 'Open our RADAR dataset'},
-            {'url': 'data/lifecycle/radar-deposit-status.json', 'label': 'Recorded deposit status'}], navigation='explore')
+            {'url': 'data/lifecycle/radar-deposit-status.json', 'label': 'Recorded deposit status'}],
+           displayType='Research artifact · dcat:Dataset',
+           sourceAction='open the Hele-Shaw dataset in RADAR4ING')
     g.add((uri('radar/deposit'), SCHEMA.url, URIRef(radar_url)))
+    g.add((uri('radar/deposit'), DCAT.landingPage, URIRef(radar_url)))
+    entity('artifact/radar-metadata', 'RADAR metadata XML', 'Artifact',
+           'The separate metadata import file; the user reports importing it. This does not establish file upload or publication.',
+           [CR.FileObject, PROV.Entity], 'XML import reported by user',
+           [{'url': 'data/lifecycle/radar-metadata.xml', 'label': 'Download RADAR XML metadata'}],
+           displayType='Research artifact · cr:FileObject')
+    for key, path in [('artifact/evaluation-report', 'evaluation-report.html'),
+                      ('artifact/publication-package', 'hele-shaw-recorded-results.zip'),
+                      ('artifact/radar-metadata', 'radar-metadata.xml'),
+                      ('profile/coscine', 'coscine-profile.ttl')]:
+        g.add((uri(key), SCHEMA.contentUrl, URIRef(c['BASE'] + 'data/lifecycle/' + path)))
+        g.add((uri(key), SCHEMA.sha256, Literal(hashlib.sha256((c['OUT'] / 'data/lifecycle' / path).read_bytes()).hexdigest())))
     entity('radar/published-dataset', 'Published dataset (planned)', 'Dataset',
            'Expected citable outcome after curator approval. No DOI or publication is asserted.',
            [SCHEMA.Dataset], 'Not published', navigation='explore')
@@ -130,10 +151,13 @@ def integrate(c, inspection, jupyter):
         ('step/coscine/upload', HS.hasOutput, 'coscine/resource', 'expected storage destination'),
         ('step/coscine/reuse', HS.hasOutput, 'dataset/recorded-snapshot', 'identifies selected snapshot'),
         ('step/radar/select', HS.hasInput, 'artifact/publication-package', 'reviews package'),
+        ('step/radar/describe', HS.hasInput, 'artifact/radar-metadata', 'uses metadata XML'),
         ('step/radar/upload', HS.hasInput, 'artifact/publication-package', 'expected input'),
         ('step/radar/upload', HS.hasOutput, 'radar/deposit', 'expected deposit'),
         ('step/radar/review', HS.hasInput, 'radar/deposit', 'reviews deposit'),
         ('step/radar/publish', HS.hasOutput, 'radar/published-dataset', 'expected publication'),
+        ('step/radar/publish', HS.hasOutput, 'radar/deposit', 'dataset record'),
+        ('step/coscine/reuse', HS.hasOutput, 'coscine/resource', 'expected dataset'),
     ]:
         edge(a, pred, b, label, 'Documented plan')
 
@@ -188,7 +212,7 @@ def integrate(c, inspection, jupyter):
     ]
     for item, service in zip(workflows, services):
         slug = item['slug']
-        plan = entity('workflow/' + slug, item['title'], 'Process', item['summary'], [HS.WorkflowPlan, PROV.Plan], navigation='explore')
+        plan = entity('workflow/' + slug, item['title'], 'Plan', item['summary'], [HS.WorkflowPlan, PROV.Plan], navigation='explore', displayType='Workflow plan · prov:Plan')
         usecase = entity('use-case/' + slug, item['question'], 'Task', item['outcome'], [HS.UseCase], navigation='explore')
         edge(plan, HS.usesService, 'service/' + service['id'], 'uses service', 'Documented plan')
         edge(usecase, HS.hasPlan, plan, 'addressed by workflow', 'Documented plan')
@@ -202,4 +226,27 @@ def integrate(c, inspection, jupyter):
     edge('workflow/inspect-results', HS.hasOutput, 'artifact/evaluation-report', 'evaluation deliverable', 'Documented plan')
     edge('workflow/manage-data', HS.hasInput, 'dataset/recorded-snapshot', 'selected snapshot', 'Documented plan')
     edge('workflow/publish-radar', HS.hasInput, 'artifact/publication-package', 'publication input', 'Documented plan')
+    edge('workflow/publish-radar', HS.hasOutput, 'radar/deposit', 'dataset deliverable', 'Documented plan')
+    edge('workflow/manage-data', HS.hasOutput, 'coscine/resource', 'expected deliverable', 'Documented plan')
+    edge('notebook-section/inspection/stage-5', HS.documents, 'artifact/evaluation-report', 'documented in report', 'Implemented')
+    # Artifact nodes are displayed alongside the five stages, not as extra actions.
+    # Plans retain their five members; output entities are connected separately.
+    artifact_specs = {
+        'inspect-results': ('artifact/evaluation-report', 'data/lifecycle/evaluation-report.html', 'Prepared report over recorded results'),
+        'manage-data': ('coscine/resource', 'data/lifecycle/guide.html#coscine', 'Expected artifact; storage allocation blocked'),
+        'publish-radar': ('radar/deposit', radar_url, 'Dataset record available; publication unverified'),
+    }
+    for item in workflows:
+        key, url, status = artifact_specs[item['slug']]
+        artifact = c['entities'][key]
+        item['artifacts'] = [dict(id=key, label=artifact['label'], url=url,
+                                 type='cr:FileObject' if item['slug'] == 'inspect-results' else 'dcat:Dataset', status=status)]
+        item['stages'][-1]['entities'].append(key)
+        if item['slug'] == 'publish-radar':
+            item['stages'][0]['entities'].append('artifact/publication-package')
+            item['stages'][1]['entities'].append('artifact/radar-metadata')
+        if item['slug'] == 'manage-data':
+            item['stages'][1]['entities'].append('profile/coscine')
+        item['entities'] = [key for stage in item['stages'] for key in stage['entities']]
+        item['edges'] = c['curated_edges'](item['entities'])
     return workflows, services
