@@ -58,6 +58,8 @@ their MIT attribution. Hele-Shaw content is generated independently.
 White canvas, dark readable labels, pastel category fills, thin borders.
 Blocked workflow evidence uses the red `blocked` token and an explicit text
 label, so the reason remains understandable without colour perception.
+The published atlas and lifecycle guide use content hashes on local CSS/JS
+URLs, applied by `tools/build_site.py`, to keep cached data and styling in sync.
 Category colors retain FAIR4SD's semantic roles: blue model, white numerical
 variables, pale blue files/datasets, green processing steps, orange methods,
 yellow tools/configurations, and purple fields/bindings. `tools/build_graphs.py`

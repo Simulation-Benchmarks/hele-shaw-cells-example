@@ -13,6 +13,8 @@
   project URL is represented as a storage resource PID.
 - Full static build and 41 semantic checks pass. All 51 Python tests, the Node
   catalog check, JavaScript syntax and strict authored-UI audit pass.
+- Live deployment exposed stale browser-cached model/style assets. Published
+  atlas and guide HTML now version local CSS/JS URLs by their content hashes.
 
 ## Betty service workflows — 29 November 2026
 
