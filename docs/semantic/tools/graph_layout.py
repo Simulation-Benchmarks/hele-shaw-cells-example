@@ -56,6 +56,10 @@ def colors(entity):
 
 def gap_label(entity):
     status = entity.get('status', '').lower()
+    if status == 'documented plan':
+        return 'Plan · execution not asserted'
+    if status in ('awaiting service access', 'not published'):
+        return 'Pending · no remote record'
     if 'concept' in status:
         return 'Conceptual · evidence not supplied'
     if 'propos' in status:

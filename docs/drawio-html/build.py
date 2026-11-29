@@ -40,7 +40,7 @@ def signature(element):
 def outputs(folder=HERE):
     """Validate original IDs/interpretations and generate portable navigation."""
     original = (folder / 'Validation.drawio').read_bytes()
-    mapping = json.loads((folder / 'drawio-links.json').read_text())
+    mapping = json.loads((folder / 'drawio-links.json').read_text(encoding='utf-8'))
     meta, links = mapping['meta'], mapping['links']
     require(sha(original) == meta['sourceSha256'],
             'Original diagram differs from its recorded hash; review the source and crosswalk together.')
@@ -147,12 +147,12 @@ def outputs(folder=HERE):
     generated = {'data.js': data.encode(), 'mapping.csv': table.getvalue().encode(),
                  'Validation.linked.drawio': linked_bytes}
     vendor = folder / 'vendor/drawio/29.6.6'
-    provenance = json.loads((vendor / 'provenance.json').read_text())
+    provenance = json.loads((vendor / 'provenance.json').read_text(encoding='utf-8'))
     renderer_hash = sha((vendor / 'viewer-static.min.js').read_bytes())
     require(renderer_hash == provenance['sha256'], 'Official renderer differs from its pinned checksum.')
     sources = ['Validation.drawio', 'drawio-links.json', 'diagram-crosswalk.json', 'index.html',
                'viewer.js', 'style.css', 'tokens.css', 'drawio-viewer.js', 'build.py', 'README.md', 'ATTRIBUTION.md']
-    sources.extend(str(path.relative_to(folder)) for path in sorted(vendor.iterdir()) if path.is_file())
+    sources.extend(path.relative_to(folder).as_posix() for path in sorted(vendor.iterdir()) if path.is_file())
     hashes = {name: sha((folder / name).read_bytes()) for name in sources}
     hashes.update({name: sha(content) for name, content in generated.items()})
     generated['manifest.json'] = json_bytes({

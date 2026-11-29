@@ -89,9 +89,13 @@ cell ID. Source links open evidence; conceptual nodes open related entities;
 arrows open bookmarkable relationship details. Original and linked `.drawio`
 downloads are available. Search reaches every semantic entity.
 
-Workflows is a naturally scrolling document with contents and four sections:
-prepare/simulate, inspect saved results in NFDI4Ing Jupyter, check reproducibility,
-package/share. Each
+Workflows is a naturally scrolling document with contents and three sections:
+evaluate recorded results in NFDI4Ing Jupyter, manage data in Coscine, and publish
+through RADAR4ING. Each has a persona, start, intended outcome, Betty mapping,
+and expandable text instructions. Coscine and RADAR are explicitly pending
+service execution. A shared dataset package, report and metadata profile support
+the handover. Workflow plans and service use cases are queryable RDF entities.
+Each
 has an action-sentence title, evidence note, artifact links and five numbered
 stages. Stage numbers encode reading order; arrows retain relationship direction.
 Inline diagrams scroll horizontally at narrow widths. Explore diagram opens
@@ -104,7 +108,7 @@ action].” Jupyter has a verified, same-tab launch into a dedicated notebook
 workspace, a first-use setup guide and an account-free saved reading view. Each
 of its five numbered diagram stages opens the matching notebook heading.
 Launches are gated by the tested notebook hash and recorded Hub verification.
-ROHub upload remains optional and unverified. The original saved notebook remains a continuous document with
+Coscine resource creation and RADAR deposit/curation remain pending. No service identifiers are fabricated. Legacy workflow anchors map to the corresponding new workflow. ROHub upload remains optional and unverified. The original saved notebook remains a continuous document with
 heading links, exact saved outputs and collapsible long logs. A separate five-cell
 inspection notebook computes tables and plots from committed saved evidence; it
 does not execute OpenFOAM. Nine missing values and the original pass/fail/skip
@@ -137,6 +141,7 @@ Detailed mapping status is available on focus and in relationship pages.
 | Graph generation | tools/build_graphs.py | Deterministic entity IDs, RDF-backed arrows, visible evidence status |
 | Workflow catalog | app.js + model.workflows | Contents, section anchors, five stages, contextual return links |
 | Service catalog | app.js + nfdi4ing-services.json | Service status, existing workflow references, responsive pairs |
+| Lifecycle guide and report | data/lifecycle/lifecycle.css + tools/build_lifecycle_package.py | Shared document layout, inherited tokens, checksum downloads, explicit pending service states |
 | Original notebook | tools/notebook_view.py | Saved content only; section anchors, source links, output fidelity |
 | Jupyter inspection | tools/build_inspection.py + tools/jupyter_service.py | Five tested cells; explicit execution only; verified same-tab notebook/heading destinations; preserved missing data |
 | Scrollbars | style.css | Global thumb/track/hover/active and forced-colors behavior |

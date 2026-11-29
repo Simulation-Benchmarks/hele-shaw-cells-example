@@ -1,0 +1,28 @@
+{
+  "sourceRevision": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b",
+  "evidence": "committed saved results",
+  "comparisonSummary": [
+    {
+      "configuration": "1",
+      "PASS": "4",
+      "FAIL": "0",
+      "SKIP": "3"
+    },
+    {
+      "configuration": "2",
+      "PASS": "2",
+      "FAIL": "2",
+      "SKIP": "3"
+    },
+    {
+      "configuration": "3",
+      "PASS": "3",
+      "FAIL": "1",
+      "SKIP": "3"
+    }
+  ],
+  "missingMetricEntries": 9,
+  "simulationExecuted": false,
+  "experimentalValidation": false,
+  "interpretation": "Changed configurations are sensitivity cases. Missing values remain skipped."
+}

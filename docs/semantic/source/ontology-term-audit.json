@@ -28,7 +28,13 @@
     "namespace": "http://www.w3.org/ns/prov#",
     "source": "https://www.w3.org/TR/prov-o/",
     "terms": [
-      "Activity"
+      "Activity",
+      "Entity",
+      "Plan",
+      "Role",
+      "used",
+      "wasGeneratedBy",
+      "wasDerivedFrom"
     ]
   }
 }

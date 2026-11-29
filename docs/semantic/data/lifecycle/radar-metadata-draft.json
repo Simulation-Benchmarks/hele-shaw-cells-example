@@ -1,0 +1,28 @@
+{
+  "title": "Hele-Shaw benchmark: recorded results and reproducible analysis for three parameter configurations",
+  "description": "Saved simulation evidence for a reference, refined-mesh and doubled-flow configuration, with metrics, figures, baseline criteria and an inspection notebook. Nine missing measurements are preserved. No experimental validation or fresh solver execution is claimed.",
+  "resourceType": "Dataset",
+  "publicationState": "not-submitted",
+  "doi": null,
+  "creatorsToConfirm": [
+    "Yao Zhang",
+    "Vasiliy Seibert"
+  ],
+  "licenceToConfirm": null,
+  "rightsNote": "Existing source licence and attribution are included. Confirm dataset-specific rights and licence with the creators before submission.",
+  "relatedSoftware": "https://doi.org/10.5281/zenodo.20728190",
+  "scientificSourceRevision": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b",
+  "keywords": [
+    "Hele-Shaw",
+    "viscous fingering",
+    "OpenFOAM",
+    "benchmark",
+    "NFDI4ING"
+  ],
+  "requiredBeforeSubmission": [
+    "Confirm dataset creators and affiliations",
+    "Confirm dataset licence",
+    "Obtain RADAR4ING workspace and upload role"
+  ],
+  "note": "Preparation worksheet, not a RADAR API payload. Confirm required fields in the current service UI."
+}

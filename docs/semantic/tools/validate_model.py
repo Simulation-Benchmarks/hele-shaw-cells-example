@@ -174,8 +174,8 @@ def main():
     check('Negative test: a proposal cannot be marked as an asserted fact', not negative)
 
     workflow_slugs = [workflow['slug'] for workflow in model['workflows']]
-    check('All four intended workflows exist with stable unique section anchors',
-          workflow_slugs == ['prepare-simulate', 'inspect-results', 'check-reproducibility', 'package-share'])
+    check('All three service workflows exist with stable unique section anchors',
+          workflow_slugs == ['inspect-results', 'manage-data', 'publish-radar'])
     canonical = {(edge['source'], edge['target'], edge['predicate'], edge.get('id')) for edge in edges}
     for view in [model['overview'], *model['workflows']]:
         assert set(view['entities']) <= entities.keys()
@@ -338,7 +338,7 @@ def main():
               'diagramVertices': len(vertices), 'diagramEdges': len(relations),
               'scope': 'Structural consistency and source evidence only. This validator executes no experiments, simulations, notebook cells, service launches or scientific validation. The separate inspection notebook records computations over saved data.',
               'shaclReport': report}
-    (HERE / 'validation.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
+    (HERE / 'validation.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print(f'Passed {len(checks)} semantic checks; {len(rdf)} triples, {len(graphs)} SVG views')
 
 

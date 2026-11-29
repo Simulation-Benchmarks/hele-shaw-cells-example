@@ -587,34 +587,13 @@ inspection_actions += [
 ]
 
 workflows = [
-    workflow('prepare-simulate', 'Prepare and simulate', 'Follow three parameter configurations into meshes, OpenFOAM cases, and solver fields.', 'The site presents source and saved-run evidence; it does not execute the solver.', [
-        stage('configure','Choose parameters','Reference, refined mesh, or doubled flow rate.',['configuration/1','configuration/2','configuration/3']),
-        stage('prepare','Prepare the case','Generate meshes and bind templates.',['step/preparation','artifact/mesh','artifact/rendered-case']),
-        stage('model','Use the model','Connect equations to the OpenFOAM implementation.',['model','software/openfoam','software/solver']),
-        stage('simulate','Run the simulation','The runner invokes the custom solver.',['step/simulation']),
-        stage('fields','Inspect field output','Saved notebook evidence records the produced fields.',['artifact/simulation-fields','artifact/saved-run']),
-    ], 'run-simulation'),
     workflow('inspect-results', 'Inspect saved results with NFDI4Ing Jupyter',
         'Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.',
         'Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.',
         [stage(f'inspection-{section["number"]}', re.sub(r'^\d+\.\s*', '', section['heading']), summary,
                [f'notebook-section/inspection/stage-{section["number"]}'])
          for section, summary in zip(inspection_sections, inspection_summaries)],
-        'inspection-stage-1', inspection_actions, preview=inspection_preview),
-    workflow('check-reproducibility', 'Check reproducibility', 'Compare simulation results with the committed reference and inspect the saved pass, fail, and skip outcomes.', 'Regression against a simulation baseline is not experiment-versus-simulation validation. Changed configurations are sensitivity cases.', [
-        stage('reference','Select the reference','Configuration 1 is the regression reference.',['configuration/1','artifact/baseline']),
-        stage('results','Choose result evidence','Use saved metrics or outputs from a separate fresh run.',['artifact/simulation-metrics','artifact/saved-run']),
-        stage('compare','Compare with tolerances','The comparison script skips missing values.',['step/regression']),
-        stage('report','Review outcomes','Saved output includes passes, skips and sensitivity differences.',['artifact/regression-report']),
-        stage('boundary','Keep validation distinct','Experimental comparison remains a proposed extension.',['step/validation','artifact/validation-metrics']),
-    ], 'regression-checks'),
-    workflow('package-share', 'Package and share', 'Follow inputs and outputs into a local RO-Crate, then explore the optional ROHub publication route.', 'Local packaging is evidenced in the saved walkthrough. No successful ROHub upload is verified.', [
-        stage('collect','Collect evidence','Bundle parameters and simulation outputs.',['configuration/1','artifact/simulation-fields','artifact/simulation-metrics']),
-        stage('package','Describe provenance','The current writer creates its documented RO-Crate profile.',['step/package']),
-        stage('crate','Inspect the package','A saved notebook cell inspects local metadata.',['artifact/ro-crate','notebook/walkthrough']),
-        stage('upload','Upload optionally','The upload script requires a separate configured account.',['step/rohub-upload']),
-        stage('query','Explore query guidance','Use the guide after a successful upload.',['artifact/rohub-query']),
-    ], 'ro-crate-inspection', [{'label':'Inspect saved RO-Crate output','url':'notebooks/Simulation_Walkthrough.html#ro-crate-inspection'}, {'label':'Read ROHub guide','url':source_url('docs/rohub.md')}]),
+        'inspection-stage-1', inspection_actions, preview=inspection_preview)
 ]
 use_case_actions = {
     'prepare-simulate':'prepare and run the three Hele-Shaw parameter configurations',
@@ -650,6 +629,10 @@ services = [
     {'id':'rohub', 'name':'ROHub', 'serviceName':'ROHub service', 'url':'https://www.rohub.org/', 'workflowSlugs':['package-share'], 'logos':[], 'status':'Optional; upload unverified', 'summary':'Upload and query scripts are supplied. No successful upload identifier is recorded in the inspected sources.'},
 ]
 
+from lifecycle_workflows import integrate
+workflows, services = integrate(globals(), next(w for w in workflows if w['slug'] == 'inspect-results'),
+                                next(s for s in services if s['id'] == 'jupyter'))
+
 crosswalk = {'meta':{'source':'Validation.drawio','sha256':diagram_hash,'vertexCount':len(vertices),'edgeCount':len(diagram_edges),'policy':'Every original vertex and edge is retained. Duplicate labels keep distinct entity identities. Unlabelled, uncertain, and direction-conflicted edges are proposals, not asserted domain triples.'}, 'vertices':vertices, 'edges':diagram_edges}
 manifest = {'revision':REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}
 manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
@@ -674,7 +657,7 @@ def stable_turtle(graph):
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
 
 
 def main():
@@ -687,14 +670,14 @@ def main():
     write_json(OUT/'source/repository-crosswalk.json', {'revision':REV, 'mappings':repository_crosswalk})
     write_json(OUT/'source/ontology-term-audit.json', {
         'metadata4ing': {'namespace':str(M4I), 'version':'1.4.0', 'source':'https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/', 'terms':['NumericalVariable','Method','Tool','ProcessingStep','realizesMethod','hasEmployedTool','implementedByTool','hasKindOfQuantity','hasUnit']},
-        'prov': {'namespace':str(PROV), 'source':'https://www.w3.org/TR/prov-o/', 'terms':['Activity']},
+        'prov': {'namespace':str(PROV), 'source':'https://www.w3.org/TR/prov-o/', 'terms':['Activity','Entity','Plan','Role','used','wasGeneratedBy','wasDerivedFrom']},
         'diagramOnlyLabels':['schema:FileObject','ontoMS:Model','ontoMS:Task','m4i:VariableSet','m4i:onfiguration','cr:Field'],
         'policy':'Diagram-only labels are source vocabulary annotations, not asserted external classes. Local hs:ProcessConcept and hs relations distinguish conceptual workflows from the historic m4i:ProcessingStep saved run.'})
     write_json(OUT/'nfdi4ing-services.json', services)
     write_json(OUT/'data/model.json', model)
-    (OUT/'data/model.js').write_text('window.HELE_SHAW = ' + json.dumps(model, ensure_ascii=False, sort_keys=True, separators=(',',':')) + ';\n')
-    (OUT/'model.ttl').write_text(stable_turtle(g))
-    (OUT/'vocabulary.ttl').write_text(stable_turtle(vocab))
+    (OUT/'data/model.js').write_text('window.HELE_SHAW = ' + json.dumps(model, ensure_ascii=False, sort_keys=True, separators=(',',':')) + ';\n', encoding='utf-8', newline='\n')
+    (OUT/'model.ttl').write_text(stable_turtle(g), encoding='utf-8', newline='\n')
+    (OUT/'vocabulary.ttl').write_text(stable_turtle(vocab), encoding='utf-8', newline='\n')
     jsonld = json.loads(g.serialize(format='json-ld', auto_compact=False))
     for node in jsonld:
         for prop, values in node.items():

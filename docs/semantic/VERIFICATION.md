@@ -1,4 +1,35 @@
-# Verification — 25 October 2026
+# Verification
+
+## Betty service workflows — 29 November 2026
+
+- Three catalog workflows and three service use cases: Jupyter evaluation,
+  Coscine handover and RADAR4ING publication. Each includes a persona, question,
+  start, intended outcome, five stages and a mapping to the Betty presentation.
+- Workflow plans, services and use cases are represented in RDF. The recorded
+  Jupyter analysis is distinct from the original simulation run. Planned remote
+  operations do not assert execution, a Coscine PID or a RADAR DOI.
+- Static build: 41 semantic checks, SHACL, equivalent Turtle/JSON-LD, complete
+  original diagram and 291 generated views. No simulation or upload executed.
+- 51 Python tests cover evidence fidelity, local links, package checksums,
+  profile validation and rejection of unsupported publication claims. The Node
+  catalog test executes both real HTML renderers and checks all three workflows
+  and use cases, their actions and evidence labels.
+- The pilot ZIP contains 33 files with a checksum inventory. The original
+  inspection notebook remains byte-identical to its recorded Hub verification.
+  Missing values and recorded comparison outcomes are preserved.
+- Authored UI sources pass the strict static audit. DESIGN.md retains the
+  existing palette and typography; its workflow inventory now documents the
+  three services and shared evidence states. JavaScript syntax checks pass.
+- Browser access to the local preview was declined in this session. New desktop,
+  narrow-viewport and keyboard visual checks were therefore not performed;
+  historical browser checks below are not evidence for this update.
+- Coscine upload and RADAR4ING deposit remain pending. The public guides and
+  metadata worksheet describe the required service steps without fabricating
+  remote identifiers or implying curator approval.
+- Explicit UTF-8/LF serialization and POSIX manifest paths keep source hashes
+  and portable packages consistent across Windows and Linux checkouts.
+
+## Initial verification — 25 October 2026
 
 - Static build succeeds without running notebooks, simulations or uploads.
 - 30 semantic checks pass: 4,830 RDF triples, equivalent Turtle/JSON-LD, SHACL
