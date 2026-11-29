@@ -4229,7 +4229,7 @@
     ],
     "http://purl.org/dc/terms/description": [
       {
-        "@value": "Destination awaits a real project/resource and upload verification. No PID is fabricated."
+        "@value": "Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -4244,7 +4244,7 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
-        "@value": "Awaiting service access"
+        "@value": "Blocked by storage allocation"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState": [
@@ -4305,7 +4305,7 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "63b9ea777616cf809fc6e2ce7b65a264fc8afb2e6f3656ff688e87d8fc350881"
+        "@value": "3bc788620ec7dcdabef38fc516627e9607d3d5f642e8e836d04c08aa5fde8aee"
       }
     ]
   },
@@ -26268,7 +26268,7 @@
     ],
     "http://purl.org/dc/terms/description": [
       {
-        "@value": "Create or select a project, check storage allocation and invite collaborators."
+        "@value": "Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource."
       }
     ],
     "http://purl.org/dc/terms/source": [

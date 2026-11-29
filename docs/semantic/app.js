@@ -195,7 +195,7 @@ function buildCatalog() {
         <h2 id="heading-${esc(workflow.slug)}" tabindex="-1">${esc(workflow.title)}</h2></div><a class="back-contents" href="#workflows">↑ Contents</a></div>
         <p class="workflow-summary">${esc(workflow.summary)}</p>
         <dl class="workflow-contract"><dt>For</dt><dd>${esc(workflow.persona)}</dd><dt>Start</dt><dd>${esc(workflow.start)}</dd><dt>Outcome</dt><dd>${esc(workflow.outcome)}</dd></dl>
-        <p class="workflow-evidence">${esc(workflow.caveat)}</p>
+        <p class="workflow-evidence${workflow.evidenceState === 'blocked' ? ' workflow-evidence-blocked' : ''}">${esc(workflow.caveat)}</p>
         <div class="workflow-actions"><a class="diagram-link" href="#workflows/${workflow.graphKey}">Explore diagram</a>
         ${(workflow.actions || []).map(action => `<a href="${esc(action.url)}" target="${action.sameTab ? '_self' : '_blank'}" rel="noopener noreferrer">${esc(action.label)} ${action.sameTab ? '→' : '↗'}</a>`).join('')}</div>
         <div class="inline-diagram" tabindex="0" role="region" aria-label="${esc(workflow.title)} diagram; scroll horizontally if needed"><div class="semantic-graph" data-workflow="${esc(workflow.slug)}"></div></div>

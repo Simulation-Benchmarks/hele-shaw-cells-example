@@ -1,5 +1,19 @@
 # Verification
 
+## Coscine storage blocker — 29 November 2026
+
+- Browser-observed login and project creation succeeded. The new project has
+  0 GB of Web storage allocated; no storage resource or uploaded dataset exists.
+- JARDS requires a PI with a PhD or equivalent qualification. The application
+  was saved as a draft; qualification/title, institute and NFDI participation
+  details remain unconfirmed. No application was submitted and no claim of
+  PI ineligibility is made.
+- The Coscine workflow displays this blocker in red with an explicit text label.
+  Its service summary, planned-resource evidence status and guide agree. No
+  project URL is represented as a storage resource PID.
+- Full static build and 41 semantic checks pass. All 51 Python tests, the Node
+  catalog check, JavaScript syntax and strict authored-UI audit pass.
+
 ## Betty service workflows — 29 November 2026
 
 - Three catalog workflows and three service use cases: Jupyter evaluation,

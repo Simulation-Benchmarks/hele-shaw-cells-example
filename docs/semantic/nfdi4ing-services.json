@@ -18,8 +18,8 @@
     "id": "coscine",
     "name": "Coscine",
     "serviceName": "Coscine",
-    "status": "Local profile and package prepared; service upload pending",
-    "summary": "Collaborate on active data with metadata and resource PIDs. Login and an allocated storage resource are required.",
+    "status": "Project created; upload blocked by 0 GB storage allocation",
+    "summary": "Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.",
     "url": "https://coscine.rwth-aachen.de/",
     "workflowSlugs": [
       "manage-data"

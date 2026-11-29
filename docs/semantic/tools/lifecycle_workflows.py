@@ -86,7 +86,7 @@ def integrate(c, inspection, jupyter):
 
     # All storage/publication steps below are plans, never prov:Activity instances.
     definitions = [
-        ('coscine/project', 'Set up collaboration', 'Create or select a project, check storage allocation and invite collaborators.'),
+        ('coscine/project', 'Set up collaboration', 'Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource.'),
         ('coscine/describe', 'Choose a metadata profile', 'Review the supplied profile; describe configuration, software revision, file role and units.'),
         ('coscine/upload', 'Upload files and metadata', 'Upload the snapshot to an authorised resource and attach matching metadata.'),
         ('coscine/check', 'Verify the handover', 'Download a sample, verify checksums and check collaborator access.'),
@@ -105,8 +105,8 @@ def integrate(c, inspection, jupyter):
             edge('step/' + before, HS.precedes, 'step/' + after, 'next planned step', 'Documented plan')
 
     entity('coscine/resource', 'Coscine resource (planned)', 'Dataset',
-           'Destination awaits a real project/resource and upload verification. No PID is fabricated.',
-           [HS.StorageResource], 'Awaiting service access', navigation='explore')
+           'Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet.',
+           [HS.StorageResource], 'Blocked by storage allocation', navigation='explore')
     entity('radar/deposit', 'RADAR4ING deposit (planned)', 'Dataset',
            'Local package prepared. Account/workspace, creator and licence review, upload and curation are outstanding.',
            [HS.Deposit], 'Awaiting service access', navigation='explore')
@@ -144,7 +144,7 @@ def integrate(c, inspection, jupyter):
     for slug, prefix, title, summary, caveat, action, persona, start, outcome, question, betty in [
         ('manage-data', 'coscine', 'Manage and hand over data in Coscine',
          'Describe a benchmark snapshot, store it with its metadata and hand it over to a collaborator.',
-         'Profile and package are prepared locally. Coscine login, storage allocation and a verified upload are still required; no project PID is recorded.',
+         'Upload blocked (29 November 2026): Coscine login and project creation succeeded, but the project has 0 GB of Web storage allocated. JARDS requires a PI with a PhD or equivalent qualification. The PI qualification/title, institute and NFDI4ING participation details remain unconfirmed, so the storage application is saved as a draft and has not been submitted. No dataset was uploaded and no storage resource PID is available.',
          'manage and hand over a documented Hele-Shaw dataset', 'Benchmark developer',
          'A selected snapshot of benchmark inputs, results and provenance.',
          'A verified storage resource, recorded PID and checksum manifest for reuse.',
@@ -167,11 +167,13 @@ def integrate(c, inspection, jupyter):
         ], preview='data/lifecycle/guide.html#' + prefix)
         item.update(useCaseAction=action, persona=persona, start=start, outcome=outcome, question=question,
                     betty=betty, handover='Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.')
+        if prefix == 'coscine':
+            item['evidenceState'] = 'blocked'
         workflows.append(item)
     services = [jupyter,
         dict(id='coscine', name='Coscine', serviceName='Coscine', url='https://coscine.rwth-aachen.de/',
-             workflowSlugs=['manage-data'], status='Local profile and package prepared; service upload pending',
-             summary='Collaborate on active data with metadata and resource PIDs. Login and an allocated storage resource are required.'),
+             workflowSlugs=['manage-data'], status='Project created; upload blocked by 0 GB storage allocation',
+             summary='Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.'),
         dict(id='radar', name='RADAR4ING', serviceName='RADAR4ING', url='https://radar4ing.scc.kit.edu/',
              workflowSlugs=['publish-radar'], status='Local package prepared; deposit and publication pending',
              summary='Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.'),

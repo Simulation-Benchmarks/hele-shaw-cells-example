@@ -10,6 +10,7 @@ colors:
   literature: "#72568e"
   config: "#846114"
   warning: "#8b4c28"
+  blocked: "#a32121"
   background: "#ffffff"
   surface: "#ffffff"
   border: "#d6e0e3"
@@ -55,6 +56,8 @@ their MIT attribution. Hele-Shaw content is generated independently.
 ## Colors
 
 White canvas, dark readable labels, pastel category fills, thin borders.
+Blocked workflow evidence uses the red `blocked` token and an explicit text
+label, so the reason remains understandable without colour perception.
 Category colors retain FAIR4SD's semantic roles: blue model, white numerical
 variables, pale blue files/datasets, green processing steps, orange methods,
 yellow tools/configurations, and purple fields/bindings. `tools/build_graphs.py`

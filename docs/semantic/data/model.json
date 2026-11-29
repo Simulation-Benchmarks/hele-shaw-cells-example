@@ -6125,7 +6125,7 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#configuration/3"
     },
     {
-      "definition": "Destination awaits a real project/resource and upload verification. No PID is fabricated.",
+      "definition": "Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet.",
       "id": "coscine/resource",
       "kind": "Dataset",
       "label": "Coscine resource (planned)",
@@ -6137,7 +6137,7 @@
           "url": "data/lifecycle/guide.html"
         }
       ],
-      "status": "Awaiting service access",
+      "status": "Blocked by storage allocation",
       "types": [
         "hs:StorageResource"
       ],
@@ -9924,7 +9924,7 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/describe"
     },
     {
-      "definition": "Create or select a project, check storage allocation and invite collaborators.",
+      "definition": "Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource.",
       "id": "step/coscine/project",
       "kind": "Process",
       "label": "Set up collaboration",
@@ -10787,8 +10787,8 @@
       "id": "coscine",
       "name": "Coscine",
       "serviceName": "Coscine",
-      "status": "Local profile and package prepared; service upload pending",
-      "summary": "Collaborate on active data with metadata and resource PIDs. Login and an allocated storage resource are required.",
+      "status": "Project created; upload blocked by 0 GB storage allocation",
+      "summary": "Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.",
       "url": "https://coscine.rwth-aachen.de/",
       "workflowSlugs": [
         "manage-data"
@@ -10956,7 +10956,7 @@
         }
       ],
       "betty": "Store & Document (slide 6, station 6).",
-      "caveat": "Profile and package are prepared locally. Coscine login, storage allocation and a verified upload are still required; no project PID is recorded.",
+      "caveat": "Upload blocked (29 November 2026): Coscine login and project creation succeeded, but the project has 0 GB of Web storage allocated. JARDS requires a PI with a PhD or equivalent qualification. The PI qualification/title, institute and NFDI4ING participation details remain unconfirmed, so the storage application is saved as a draft and has not been submitted. No dataset was uploaded and no storage resource PID is available.",
       "edges": [
         {
           "asserted": true,
@@ -11006,6 +11006,7 @@
         "step/coscine/check",
         "step/coscine/reuse"
       ],
+      "evidenceState": "blocked",
       "graphKey": "diagram/manage-data",
       "handover": "Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.",
       "outcome": "A verified storage resource, recorded PID and checksum manifest for reuse.",
@@ -11020,7 +11021,7 @@
             "step/coscine/project"
           ],
           "id": "coscine/project",
-          "summary": "Create or select a project, check storage allocation and invite collaborators.",
+          "summary": "Sign in, create or select a project, then check its storage quota separately. NFDI participation does not automatically allocate storage: apply through JARDS when needed and provide an eligible PI and affiliation details before creating a storage resource.",
           "title": "Set up collaboration"
         },
         {

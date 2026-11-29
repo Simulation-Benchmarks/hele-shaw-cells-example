@@ -4548,7 +4548,7 @@
     "linkedSha256": "d224b1a9c86797e60a9fd8610ede86549601577e80baab3283b1146cf3e938e1",
     "linksSha256": "8a0aeaad912dfdb010749db000f36d8a0bc2ad89b05beb20f8dc8a80198efad1",
     "modelPath": "data/model.json",
-    "modelSha256": "3eebfb9864119bcb30c051cc6b081eb92640165cca078a8b4a620dc4ab027fea",
+    "modelSha256": "78d6807ff2e4a0da35bead5e69227d9afbd7491d69a3bd35fa3f7c56b16101a2",
     "publishedBaseUrl": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/",
     "repositoryRevision": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b",
     "sourceBytes": 67645,

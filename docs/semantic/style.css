@@ -45,6 +45,7 @@ body:is([data-view="workflows"],[data-view="nfdi4ing"]) footer span:first-child{
 .back-contents:hover{text-decoration:underline}
 .workflow-summary{font-size:15px;line-height:1.6;margin:16px 0 8px;max-width:950px}
 .workflow-evidence{font-size:13px;line-height:1.6;color:var(--color-muted);margin:0 0 20px;max-width:950px}
+.workflow-evidence-blocked{color:var(--color-blocked);font-weight:600}
 .workflow-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:0 0 22px}
 .workflow-actions a{color:var(--color-primary);font-size:13px;line-height:1.5;text-underline-offset:4px;cursor:pointer}
 .workflow-actions a:hover{color:var(--color-ink)}
