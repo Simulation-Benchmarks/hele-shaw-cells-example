@@ -1,0 +1,25 @@
+RADAR DATASET METADATA WORKSHEET
+
+Title: Hele-Shaw benchmark: recorded results and reproducible analysis for three parameter configurations
+Creators: Zhang, Yao; Seibert, Vasiliy
+Publisher: TU Clausthal
+Production year: 2026
+2026 is the year of compilation of this documented dataset. The date of the original saved solver execution is not established by this package.
+Subject: Engineering / Computational fluid dynamics
+Resource type: Dataset
+Rights: CC BY 4.0 Attribution
+Rights holders: Zhang, Yao; Seibert, Vasiliy
+Identifier and publication year: assigned by RADAR, not invented locally.
+
+Description:
+Recorded numerical evidence for a radial Hele-Shaw viscous-fingering benchmark using OpenFOAM v2112. Three configurations cover a reference case, mesh refinement and doubled injection flow rate. The package contains configuration parameters, saved metrics and figures, baseline criteria, an inspection notebook, an evaluation report and a SHA-256 file inventory. Nine missing measurements remain explicitly missing. Baseline comparisons are regression and sensitivity checks; no experimental validation, new solver execution or complete raw-field archive is claimed.
+
+Processing:
+Extract committed saved metrics and figures, preserve missing values, compare with the recorded baseline criteria, and package the evidence with configuration and checksum provenance. Follow the Jupyter workflow in the source repository to repeat the analysis; the ZIP is not a standalone solver environment.
+
+Related software: https://doi.org/10.5281/zenodo.20728190
+Source revision: 8ec1b34f0a8fdbc103f35f88cba20e12b465800b
+Full structured worksheet: radar-metadata-draft.json
+Schema guidance: https://radar.products.fiz-karlsruhe.de/sites/default/files/radar/docs/info/RADAR_Metadaten_Dokumentation_v9.3.pdf
+No XML import file is supplied before RADAR assigns an identifier.
+Live metadata acceptance and publication remain to be verified.

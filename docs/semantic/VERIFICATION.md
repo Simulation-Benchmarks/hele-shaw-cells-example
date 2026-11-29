@@ -1,5 +1,21 @@
 # Verification
 
+## RADAR publication metadata preparation — 29 November 2026
+
+- Publication metadata is maintained in `radar-publication.json` and included
+  in the rebuilt dataset as structured and readable form-entry worksheets.
+  User-confirmed creators/rights holders, TU Clausthal publisher and CC BY 4.0
+  dataset licensing are recorded separately from the original software licence.
+- RADAR 9.3 documentation was checked for the required fields and controlled
+  values. Dataset identifier and publication year are assigned by RADAR and
+  remain empty locally. No fabricated identifier or import-ready XML is supplied.
+  The production year describes dataset compilation, not an unknown solver date.
+- The archive now has 35 members. Package checksums and original-notebook
+  fidelity pass, as do all 51 Python tests, Node catalog rendering, 41 semantic
+  build checks and the strict authored-UI audit.
+- These checks establish package integrity and preparation only. Service-side
+  metadata acceptance, upload and publication have not yet been verified.
+
 ## Coscine storage blocker — 29 November 2026
 
 - Browser-observed login and project creation succeeded. The new project has

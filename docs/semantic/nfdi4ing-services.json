@@ -29,7 +29,7 @@
     "id": "radar",
     "name": "RADAR4ING",
     "serviceName": "RADAR4ING",
-    "status": "Local package prepared; deposit and publication pending",
+    "status": "Package and publication metadata prepared; upload and publication pending",
     "summary": "Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.",
     "url": "https://radar4ing.scc.kit.edu/",
     "workflowSlugs": [

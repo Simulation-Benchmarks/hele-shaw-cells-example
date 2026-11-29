@@ -108,8 +108,8 @@ def integrate(c, inspection, jupyter):
            'Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet.',
            [HS.StorageResource], 'Blocked by storage allocation', navigation='explore')
     entity('radar/deposit', 'RADAR4ING deposit (planned)', 'Dataset',
-           'Local package prepared. Account/workspace, creator and licence review, upload and curation are outstanding.',
-           [HS.Deposit], 'Awaiting service access', navigation='explore')
+           'Package and RADAR metadata worksheet prepared with confirmed creators, TU Clausthal publisher and CC BY 4.0 dataset licence. Verify the current workspace, upload and curation before recording a live deposit.',
+           [HS.Deposit], 'Metadata prepared; upload pending', navigation='explore')
     entity('radar/published-dataset', 'Published dataset (planned)', 'Dataset',
            'Expected citable outcome after curator approval. No DOI or publication is asserted.',
            [SCHEMA.Dataset], 'Not published', navigation='explore')
@@ -152,7 +152,7 @@ def integrate(c, inspection, jupyter):
          'Store & Document (slide 6, station 6).'),
         ('publish-radar', 'radar', 'Publish a benchmark dataset in RADAR4ING',
          'Turn the selected results and evaluation into a reviewed, citable data publication.',
-         'The downloadable package is ready for metadata review. RADAR4ING is in beta; workspace assignment, upload and curator approval are pending. No DOI has been issued for this package.',
+         'The package includes prepared RADAR metadata, confirmed creators, TU Clausthal publisher and a CC BY 4.0 dataset licence; original software licences are preserved. Verify current workspace access, upload and curator approval. No RADAR dataset DOI has been recorded for this package.',
          'publish a citable dataset of recorded Hele-Shaw benchmark results', 'Benchmark developer',
          'A reviewed dataset snapshot and its evaluation report.',
          'A curator-approved dataset with a real DOI linked to the software and analysis.',
@@ -175,7 +175,7 @@ def integrate(c, inspection, jupyter):
              workflowSlugs=['manage-data'], status='Project created; upload blocked by 0 GB storage allocation',
              summary='Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.'),
         dict(id='radar', name='RADAR4ING', serviceName='RADAR4ING', url='https://radar4ing.scc.kit.edu/',
-             workflowSlugs=['publish-radar'], status='Local package prepared; deposit and publication pending',
+             workflowSlugs=['publish-radar'], status='Package and publication metadata prepared; upload and publication pending',
              summary='Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.'),
     ]
     for item, service in zip(workflows, services):

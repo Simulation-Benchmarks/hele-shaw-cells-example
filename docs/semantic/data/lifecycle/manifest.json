@@ -10,14 +10,19 @@
       "sha256": "0acc73d5f31d3c2d7a5649167944132dbfe5a70146eab68884ed69aabf216fbe"
     },
     {
+      "path": "DATA-LICENSE.txt",
+      "bytes": 610,
+      "sha256": "ce3e6d614b7847f88586e0c137399ca4d29210c22db8e67946af4ed754e5a185"
+    },
+    {
       "path": "LICENSE",
       "bytes": 1319,
       "sha256": "c13e6e6bcf4ab365ca08eb345208e9595b85edef13c8fbe48bba966dc215c2d0"
     },
     {
       "path": "README.txt",
-      "bytes": 883,
-      "sha256": "2ed072016443ec47eb16b773e884aa2ece8403a1153d32ec34415f3018c5f9e3"
+      "bytes": 1025,
+      "sha256": "6663d1337da4cd675db835a9054ec271cbe679b96627ce2654b1d4ea8339cb5d"
     },
     {
       "path": "analysis/inspect_results.ipynb",
@@ -141,8 +146,13 @@
     },
     {
       "path": "radar-metadata-draft.json",
-      "bytes": 1260,
-      "sha256": "e7768f708fd8e41be6fb16cb024cb541c5b77804fb3d71aeaf813e2ae9718a72"
+      "bytes": 4505,
+      "sha256": "33cb53cdef7f8c06edc90f68fd995ca6c81651fceaee23709a0000b5134dd475"
+    },
+    {
+      "path": "radar-metadata.txt",
+      "bytes": 1929,
+      "sha256": "258233e86610136f67a6cf68c1681de0ccce92f45a770938b9fb88d7cb212971"
     },
     {
       "path": "tests/baseline/metrics_baseline.json",

@@ -1,0 +1,36 @@
+{
+  "metadataSchema": "RADAR 9.3",
+  "metadataDocumentation": "https://radar.products.fiz-karlsruhe.de/sites/default/files/radar/docs/info/RADAR_Metadaten_Dokumentation_v9.3.pdf",
+  "title": "Hele-Shaw benchmark: recorded results and reproducible analysis for three parameter configurations",
+  "description": "Recorded numerical evidence for a radial Hele-Shaw viscous-fingering benchmark using OpenFOAM v2112. Three configurations cover a reference case, mesh refinement and doubled injection flow rate. The package contains configuration parameters, saved metrics and figures, baseline criteria, an inspection notebook, an evaluation report and a SHA-256 file inventory. Nine missing measurements remain explicitly missing. Baseline comparisons are regression and sensitivity checks; no experimental validation, new solver execution or complete raw-field archive is claimed.",
+  "creators": [
+    {"creatorName": "Zhang, Yao", "givenName": "Yao", "familyName": "Zhang"},
+    {"creatorName": "Seibert, Vasiliy", "givenName": "Vasiliy", "familyName": "Seibert", "orcid": "0000-0002-7121-6816", "creatorAffiliation": "TU Clausthal"}
+  ],
+  "publishers": ["TU Clausthal"],
+  "productionYear": "2026",
+  "productionYearNote": "2026 is the year of compilation of this documented dataset. The date of the original saved solver execution is not established by this package.",
+  "publicationYear": null,
+  "identifier": null,
+  "identifierAssignment": "RADAR assigns the dataset identifier and publication year. Do not reuse the software DOI as this dataset's DOI.",
+  "subjectAreas": [{"controlledSubjectAreaName": "Engineering", "additionalSubjectAreaName": "Computational fluid dynamics; Hele-Shaw flow; viscous fingering; numerical verification and sensitivity analysis"}],
+  "resourceType": "Dataset",
+  "resource": "Recorded simulation metrics, figures and reproducible benchmark analysis",
+  "rights": {"controlledRights": "CC BY 4.0 Attribution", "spdxIdentifier": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "additionalRights": "CC BY 4.0 applies to dataset content. Included software and its documentation retain their original licences and attribution notices; see LICENSE and DATA-LICENSE.txt."},
+  "rightsHolders": ["Zhang, Yao", "Seibert, Vasiliy"],
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": ["Hele-Shaw", "viscous fingering", "OpenFOAM", "computational fluid dynamics", "benchmark", "reproducibility", "NFDI4ING", "Betty"],
+  "relatedIdentifiers": [
+    {"relatedIdentifier": "10.5281/zenodo.20728190", "relatedIdentifierType": "DOI", "relationType": "IsSupplementTo", "description": "Version DOI of the associated software; not the DOI of this dataset."},
+    {"relatedIdentifier": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/tree/8ec1b34f0a8fdbc103f35f88cba20e12b465800b", "relatedIdentifierType": "URL", "relationType": "IsDerivedFrom", "description": "Immutable scientific source revision used for extraction of saved evidence."}
+  ],
+  "relatedSoftware": "https://doi.org/10.5281/zenodo.20728190",
+  "scientificSourceRevision": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b",
+  "dataProcessing": "Extract committed saved metrics and figures, preserve missing values, compare with the recorded baseline criteria, and package the evidence with configuration and checksum provenance. Follow the Jupyter workflow in the source repository to repeat the analysis; the ZIP is not a standalone solver environment.",
+  "software": [{"softwareName": "OpenFOAM", "softwareVersion": "v2112", "role": "Original simulation environment"}, {"softwareName": "Python", "softwareVersion": "3.13.11", "role": "Recorded inspection environment; see jupyter-validation.json in the repository"}],
+  "publicationState": "not-submitted",
+  "doi": null,
+  "requiredBeforeSubmission": ["Verify the active RADAR workspace and current metadata form", "Verify the final upload and submit for curator review"],
+  "note": "Prepared from RADAR 9.3 documentation with user-confirmed creators, rights holders, TU Clausthal publisher and CC BY 4.0 dataset licence. This is a form-entry worksheet, not a RADAR API or XML payload. Live service acceptance is not yet verified."
+}

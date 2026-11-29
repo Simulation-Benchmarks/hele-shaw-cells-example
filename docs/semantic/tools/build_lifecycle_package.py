@@ -71,31 +71,55 @@ def build():
     payload['evaluation-report.html'] = report.replace('../../tokens.css', 'tokens.css').replace('href="lifecycle.css"', 'href="lifecycle.css"').replace('../../index.html', 'https://simulation-benchmarks.github.io/hele-shaw-cells-example/').replace('href="hele-shaw-recorded-results.zip"', 'href="https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/hele-shaw-recorded-results.zip"').encode('utf-8')
     payload['tokens.css'] = (SITE / 'tokens.css').read_bytes().replace(b'\r\n', b'\n')
     payload['lifecycle.css'] = (OUT / 'lifecycle.css').read_bytes()
-    metadata = {
-        'title': 'Hele-Shaw benchmark: recorded results and reproducible analysis for three parameter configurations',
-        'description': 'Saved simulation evidence for a reference, refined-mesh and doubled-flow configuration, with metrics, figures, baseline criteria and an inspection notebook. Nine missing measurements are preserved. No experimental validation or fresh solver execution is claimed.',
-        'resourceType': 'Dataset', 'publicationState': 'not-submitted', 'doi': None,
-        'creatorsToConfirm': ['Yao Zhang', 'Vasiliy Seibert'],
-        'licenceToConfirm': None,
-        'rightsNote': 'Existing source licence and attribution are included. Confirm dataset-specific rights and licence with the creators before submission.',
-        'relatedSoftware': 'https://doi.org/10.5281/zenodo.20728190',
-        'scientificSourceRevision': REV,
-        'keywords': ['Hele-Shaw', 'viscous fingering', 'OpenFOAM', 'benchmark', 'NFDI4ING'],
-        'requiredBeforeSubmission': ['Confirm dataset creators and affiliations', 'Confirm dataset licence', 'Obtain RADAR4ING workspace and upload role'],
-        'note': 'Preparation worksheet, not a RADAR API payload. Confirm required fields in the current service UI.'
-    }
+    metadata = json.loads((SITE / 'radar-publication.json').read_text(encoding='utf-8'))
+    if metadata['scientificSourceRevision'] != REV:
+        raise ValueError('Publication metadata and scientific payload revisions differ')
+    licence = (
+        'DATASET LICENCE\n\n'
+        'Dataset rights holders: ' + '; '.join(metadata['rightsHolders']) + '.\n'
+        'Dataset content is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).\n'
+        'Licence: ' + metadata['rights']['url'] + '\n\n'
+        'This covers the recorded tables, figures, configuration data, provenance and evaluation prose.\n'
+        'Credit the dataset creators, link to the licence and indicate changes when reusing the content.\n'
+        'Included software and accompanying software documentation retain their existing licences and notices.\n'
+        'The original MIT software notice is preserved in LICENSE; no relicensing of OpenFOAM is implied.\n'
+    ).encode('utf-8')
+    (OUT / 'DATA-LICENSE.txt').write_bytes(licence)
+    payload['DATA-LICENSE.txt'] = licence
+    worksheet = ('RADAR DATASET METADATA WORKSHEET\n\n'
+        + 'Title: ' + metadata['title'] + '\n'
+        + 'Creators: ' + '; '.join(p['creatorName'] for p in metadata['creators']) + '\n'
+        + 'Publisher: ' + '; '.join(metadata['publishers']) + '\n'
+        + 'Production year: ' + metadata['productionYear'] + '\n'
+        + metadata['productionYearNote'] + '\n'
+        + 'Subject: Engineering / Computational fluid dynamics\n'
+        + 'Resource type: Dataset\n'
+        + 'Rights: ' + metadata['rights']['controlledRights'] + '\n'
+        + 'Rights holders: ' + '; '.join(metadata['rightsHolders']) + '\n'
+        + 'Identifier and publication year: assigned by RADAR, not invented locally.\n\n'
+        + 'Description:\n' + metadata['description'] + '\n\n'
+        + 'Processing:\n' + metadata['dataProcessing'] + '\n\n'
+        + 'Related software: ' + metadata['relatedSoftware'] + '\n'
+        + 'Source revision: ' + REV + '\n'
+        + 'Full structured worksheet: radar-metadata-draft.json\n'
+        + 'Schema guidance: ' + metadata['metadataDocumentation'] + '\n'
+        + 'No XML import file is supplied before RADAR assigns an identifier.\n'
+        + 'Live metadata acceptance and publication remain to be verified.\n').encode('utf-8')
+    (OUT / 'radar-metadata.txt').write_bytes(worksheet)
+    payload['radar-metadata.txt'] = worksheet
     (OUT / 'radar-metadata-draft.json').write_bytes(json_bytes(metadata))
     payload['radar-metadata-draft.json'] = json_bytes(metadata)
     payload['README.txt'] = (
         'Hele-Shaw recorded-results pilot dataset\n\n'
-        'Prepared locally; not submitted to RADAR4ING and not stored in Coscine.\n'
+        'At packaging time: prepared locally; no RADAR submission or Coscine upload has occurred.\n'
         'Scientific source revision: ' + REV + '\n'
         'The inspection/ directory contains exported saved evidence, not raw field trajectories.\n'
         'Nine measurements are missing. Baseline comparisons of changed configurations are sensitivity checks.\n'
         'Reproduction: clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example and follow docs/semantic/JUPYTER.md.\n'
         'analysis/inspect_results.ipynb is byte-identical to the verified notebook and requires that checkout.\n'
         'Do not relabel this package as a complete raw simulation archive or experimental validation.\n'
-        'Review creators and dataset licence in radar-metadata-draft.json before submission.\n'
+        'Dataset creators, rights holders and CC BY 4.0 licence are recorded in radar-metadata-draft.json and DATA-LICENSE.txt.\n'
+        'Enter the prepared metadata in RADAR and verify the service validation before submission.\n'
         'manifest.json identifies package members by checksum; the manifest excludes itself to avoid a circular hash.\n'
     ).encode()
     for name in ('coscine-profile.ttl', 'coscine-example.ttl'):

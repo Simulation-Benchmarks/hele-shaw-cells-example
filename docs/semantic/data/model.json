@@ -9616,7 +9616,7 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#profile/coscine"
     },
     {
-      "definition": "Local package prepared. Account/workspace, creator and licence review, upload and curation are outstanding.",
+      "definition": "Package and RADAR metadata worksheet prepared with confirmed creators, TU Clausthal publisher and CC BY 4.0 dataset licence. Verify the current workspace, upload and curation before recording a live deposit.",
       "id": "radar/deposit",
       "kind": "Dataset",
       "label": "RADAR4ING deposit (planned)",
@@ -9628,7 +9628,7 @@
           "url": "data/lifecycle/guide.html"
         }
       ],
-      "status": "Awaiting service access",
+      "status": "Metadata prepared; upload pending",
       "types": [
         "hs:Deposit"
       ],
@@ -10798,7 +10798,7 @@
       "id": "radar",
       "name": "RADAR4ING",
       "serviceName": "RADAR4ING",
-      "status": "Local package prepared; deposit and publication pending",
+      "status": "Package and publication metadata prepared; upload and publication pending",
       "summary": "Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.",
       "url": "https://radar4ing.scc.kit.edu/",
       "workflowSlugs": [
@@ -11074,7 +11074,7 @@
         }
       ],
       "betty": "Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.",
-      "caveat": "The downloadable package is ready for metadata review. RADAR4ING is in beta; workspace assignment, upload and curator approval are pending. No DOI has been issued for this package.",
+      "caveat": "The package includes prepared RADAR metadata, confirmed creators, TU Clausthal publisher and a CC BY 4.0 dataset licence; original software licences are preserved. Verify current workspace access, upload and curator approval. No RADAR dataset DOI has been recorded for this package.",
       "edges": [
         {
           "asserted": true,
