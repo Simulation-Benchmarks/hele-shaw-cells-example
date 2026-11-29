@@ -1,0 +1,12 @@
+{
+  "datasetUrl": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6",
+  "recordedOn": "2026-11-29",
+  "evidence": "User reported using the prepared XML and supplied the resulting dataset URL.",
+  "metadataImport": "user-confirmed",
+  "lifecycleState": "draft",
+  "lifecycleStateNote": "Tracked as a draft until review and publication are confirmed; the remote service state was not independently inspected.",
+  "fileUploadVerified": false,
+  "publicationVerified": false,
+  "doi": null,
+  "accessNote": "RADAR login and workspace permissions may be required. This is a dataset record link, not a publication DOI."
+}

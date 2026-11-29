@@ -9616,19 +9616,23 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#profile/coscine"
     },
     {
-      "definition": "Package and RADAR metadata worksheet prepared with confirmed creators, TU Clausthal publisher and CC BY 4.0 dataset licence. Verify the current workspace, upload and curation before recording a live deposit.",
+      "definition": "On 29 November 2026 the user reported importing the prepared XML and supplied this dataset URL. Tracked as a draft pending confirmation of review and publication. File upload and a publication DOI remain unverified; access may require RADAR login and workspace permissions.",
       "id": "radar/deposit",
       "kind": "Dataset",
-      "label": "RADAR4ING deposit (planned)",
-      "lifecycleState": "not-submitted",
+      "label": "RADAR4ING dataset record",
+      "lifecycleState": "draft",
       "navigation": "explore",
       "sources": [
         {
-          "label": "Betty workflow implementation and service guidance",
-          "url": "data/lifecycle/guide.html"
+          "label": "Open our RADAR dataset",
+          "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
+        },
+        {
+          "label": "Recorded deposit status",
+          "url": "data/lifecycle/radar-deposit-status.json"
         }
       ],
-      "status": "Metadata prepared; upload pending",
+      "status": "Dataset link and XML import reported by user",
       "types": [
         "hs:Deposit"
       ],
@@ -10512,7 +10516,7 @@
     ],
     "sourceManifestSha256": "76f2e26c8cb0d4b5b0c97c80b7b65bb42a6585b23cc749466c8b9824785aa0b2",
     "title": "Hele-Shaw semantic atlas",
-    "triples": 5780,
+    "triples": 5782,
     "variableCount": 30,
     "version": "1.0.0-review"
   },
@@ -10798,9 +10802,9 @@
       "id": "radar",
       "name": "RADAR4ING",
       "serviceName": "RADAR4ING",
-      "status": "Package and publication metadata prepared; upload and publication pending",
-      "summary": "Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.",
-      "url": "https://radar4ing.scc.kit.edu/",
+      "status": "Dataset link available; XML import reported by user",
+      "summary": "Open the Hele-Shaw dataset record in RADAR4ING. Login and workspace permissions may be required. File upload, review and publication are not yet verified; no dataset DOI is recorded.",
+      "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6",
       "workflowSlugs": [
         "publish-radar"
       ]
@@ -11065,6 +11069,10 @@
     {
       "actions": [
         {
+          "label": "Open our RADAR dataset",
+          "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
+        },
+        {
           "label": "Read RADAR4ING upload guide",
           "url": "data/lifecycle/guide.html#radar"
         },
@@ -11074,7 +11082,7 @@
         }
       ],
       "betty": "Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.",
-      "caveat": "The package includes prepared RADAR metadata, confirmed creators, TU Clausthal publisher and a CC BY 4.0 dataset licence; original software licences are preserved. Verify current workspace access, upload and curator approval. No RADAR dataset DOI has been recorded for this package.",
+      "caveat": "Dataset record available (29 November 2026): the user reports importing the prepared XML and supplied the linked RADAR record. Open our RADAR dataset below; login and workspace permissions may be required. File upload, curator approval and publication remain unverified. No dataset DOI has been recorded.",
       "edges": [
         {
           "asserted": true,

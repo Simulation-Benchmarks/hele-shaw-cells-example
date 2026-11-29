@@ -1,5 +1,23 @@
 # Verification
 
+## RADAR dataset link reported — 29 November 2026
+
+The user reported using the generated XML and supplied
+`https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6`.
+The workflow action, RADAR service/use-case link, guide and RDF deposit now
+point to that record. `data/lifecycle/radar-deposit-status.json` preserves the
+user-reported evidence independently of the immutable scientific ZIP. Builds
+retain that URL in the external package-status record.
+
+The deposit is tracked as a draft, with `schema:url`; no dataset DOI, verified
+file upload, curator review or publication is asserted. The URL may require
+RADAR login and workspace access. Earlier local XML validation records and
+the scientific archive remain unchanged.
+
+Validation: the full site build passed 41 semantic checks, all 53 Python tests
+passed, and the catalog renderer verified the dataset URL in both the workflow
+and use-case output. The scientific ZIP retains its recorded SHA-256.
+
 ## RADAR XML import preparation — 29 November 2026
 
 - The user-supplied `Metadata-Example.xml` is a RADAR 9.3 example containing

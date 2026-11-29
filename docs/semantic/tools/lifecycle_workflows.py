@@ -1,5 +1,6 @@
 """Betty service workflows and RDF plans; never claim unperformed deposits."""
 import hashlib
+import json
 from rdflib import Literal, RDF, RDFS, OWL, URIRef
 
 
@@ -7,6 +8,8 @@ def integrate(c, inspection, jupyter):
     add, edge, stage, workflow = (c[k] for k in ('add', 'edge', 'stage', 'workflow'))
     HS, PROV, SCHEMA, DCT, M4I = (c[k] for k in ('HS', 'PROV', 'SCHEMA', 'DCT', 'M4I'))
     g, vocab, uri = (c[k] for k in ('g', 'vocab', 'uri'))
+    radar_deposit = json.loads((c['OUT'] / 'data/lifecycle/radar-deposit-status.json').read_text(encoding='utf-8'))
+    radar_url = radar_deposit['datasetUrl']
     local = [{'url': 'data/lifecycle/guide.html', 'label': 'Betty workflow implementation and service guidance'}]
     classes = {
         'WorkflowPlan': (PROV.Plan, 'A reusable workflow specification, distinct from any execution.'),
@@ -107,14 +110,17 @@ def integrate(c, inspection, jupyter):
     entity('coscine/resource', 'Coscine resource (planned)', 'Dataset',
            'Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet.',
            [HS.StorageResource], 'Blocked by storage allocation', navigation='explore')
-    entity('radar/deposit', 'RADAR4ING deposit (planned)', 'Dataset',
-           'Package and RADAR metadata worksheet prepared with confirmed creators, TU Clausthal publisher and CC BY 4.0 dataset licence. Verify the current workspace, upload and curation before recording a live deposit.',
-           [HS.Deposit], 'Metadata prepared; upload pending', navigation='explore')
+    entity('radar/deposit', 'RADAR4ING dataset record', 'Dataset',
+           'On 29 November 2026 the user reported importing the prepared XML and supplied this dataset URL. Tracked as a draft pending confirmation of review and publication. File upload and a publication DOI remain unverified; access may require RADAR login and workspace permissions.',
+           [HS.Deposit], 'Dataset link and XML import reported by user',
+           [{'url': radar_url, 'label': 'Open our RADAR dataset'},
+            {'url': 'data/lifecycle/radar-deposit-status.json', 'label': 'Recorded deposit status'}], navigation='explore')
+    g.add((uri('radar/deposit'), SCHEMA.url, URIRef(radar_url)))
     entity('radar/published-dataset', 'Published dataset (planned)', 'Dataset',
            'Expected citable outcome after curator approval. No DOI or publication is asserted.',
            [SCHEMA.Dataset], 'Not published', navigation='explore')
     for key, state in [('dataset/recorded-snapshot', 'prepared'), ('artifact/publication-package', 'prepared'),
-                       ('coscine/resource', 'planned'), ('radar/deposit', 'not-submitted'),
+                       ('coscine/resource', 'planned'), ('radar/deposit', radar_deposit['lifecycleState']),
                        ('radar/published-dataset', 'not-published')]:
         g.add((uri(key), HS.lifecycleState, Literal(state)))
         c['entities'][key]['lifecycleState'] = state
@@ -152,7 +158,7 @@ def integrate(c, inspection, jupyter):
          'Store & Document (slide 6, station 6).'),
         ('publish-radar', 'radar', 'Publish a benchmark dataset in RADAR4ING',
          'Turn the selected results and evaluation into a reviewed, citable data publication.',
-         'The package includes prepared RADAR metadata, confirmed creators, TU Clausthal publisher and a CC BY 4.0 dataset licence; original software licences are preserved. Verify current workspace access, upload and curator approval. No RADAR dataset DOI has been recorded for this package.',
+         'Dataset record available (29 November 2026): the user reports importing the prepared XML and supplied the linked RADAR record. Open our RADAR dataset below; login and workspace permissions may be required. File upload, curator approval and publication remain unverified. No dataset DOI has been recorded.',
          'publish a citable dataset of recorded Hele-Shaw benchmark results', 'Benchmark developer',
          'A reviewed dataset snapshot and its evaluation report.',
          'A curator-approved dataset with a real DOI linked to the software and analysis.',
@@ -169,14 +175,16 @@ def integrate(c, inspection, jupyter):
                     betty=betty, handover='Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.')
         if prefix == 'coscine':
             item['evidenceState'] = 'blocked'
+        else:
+            item['actions'].insert(0, {'label': 'Open our RADAR dataset', 'url': radar_url})
         workflows.append(item)
     services = [jupyter,
         dict(id='coscine', name='Coscine', serviceName='Coscine', url='https://coscine.rwth-aachen.de/',
              workflowSlugs=['manage-data'], status='Project created; upload blocked by 0 GB storage allocation',
              summary='Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.'),
-        dict(id='radar', name='RADAR4ING', serviceName='RADAR4ING', url='https://radar4ing.scc.kit.edu/',
-             workflowSlugs=['publish-radar'], status='Package and publication metadata prepared; upload and publication pending',
-             summary='Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.'),
+        dict(id='radar', name='RADAR4ING', serviceName='RADAR4ING', url=radar_url,
+             workflowSlugs=['publish-radar'], status='Dataset link available; XML import reported by user',
+             summary='Open the Hele-Shaw dataset record in RADAR4ING. Login and workspace permissions may be required. File upload, review and publication are not yet verified; no dataset DOI is recorded.'),
     ]
     for item, service in zip(workflows, services):
         slug = item['slug']

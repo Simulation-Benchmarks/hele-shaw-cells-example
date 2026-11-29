@@ -29,9 +29,9 @@
     "id": "radar",
     "name": "RADAR4ING",
     "serviceName": "RADAR4ING",
-    "status": "Package and publication metadata prepared; upload and publication pending",
-    "summary": "Publish engineering research data after curator review. NFDI4ING AAI login and curator-assigned workspace access are required.",
-    "url": "https://radar4ing.scc.kit.edu/",
+    "status": "Dataset link available; XML import reported by user",
+    "summary": "Open the Hele-Shaw dataset record in RADAR4ING. Login and workspace permissions may be required. File upload, review and publication are not yet verified; no dataset DOI is recorded.",
+    "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6",
     "workflowSlugs": [
       "publish-radar"
     ]

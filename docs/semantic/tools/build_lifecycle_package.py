@@ -139,8 +139,14 @@ def build():
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
     archive = OUT / 'hele-shaw-recorded-results.zip'
+    deposit = json.loads((OUT / 'radar-deposit-status.json').read_text(encoding='utf-8'))
     (OUT / 'package-status.json').write_bytes(json_bytes({
-        'state': 'prepared', 'uploadExecuted': False, 'radarDepositUrl': None,
+        'state': 'prepared', 'uploadExecuted': False, 'radarDepositUrl': deposit['datasetUrl'],
+        'radarDepositState': deposit['lifecycleState'],
+        'radarMetadataImport': deposit['metadataImport'],
+        'fileUploadVerified': deposit['fileUploadVerified'],
+        'depositEvidence': 'radar-deposit-status.json',
+        'uploadExecutedNote': 'The build performs no upload. The user reported XML metadata import; dataset file upload has not been verified.',
         'radarDoi': None, 'coscineResourcePid': None,
         'archive': archive.name, 'bytes': archive.stat().st_size,
         'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),

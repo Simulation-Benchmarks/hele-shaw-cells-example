@@ -1,7 +1,12 @@
 {
   "state": "prepared",
   "uploadExecuted": false,
-  "radarDepositUrl": null,
+  "radarDepositUrl": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6",
+  "radarDepositState": "draft",
+  "radarMetadataImport": "user-confirmed",
+  "fileUploadVerified": false,
+  "depositEvidence": "radar-deposit-status.json",
+  "uploadExecutedNote": "The build performs no upload. The user reported XML metadata import; dataset file upload has not been verified.",
   "radarDoi": null,
   "coscineResourcePid": null,
   "archive": "hele-shaw-recorded-results.zip",

@@ -43,7 +43,7 @@
     "NFDI4Ing Jupyter use-case availability is gated by verified notebook evidence",
     "A direct notebook action is published only after verified authenticated launch"
   ],
-  "triples": 5780,
+  "triples": 5782,
   "entities": 287,
   "edges": 393,
   "graphs": 291,

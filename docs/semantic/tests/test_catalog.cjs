@@ -33,6 +33,10 @@ for (const workflow of model.workflows) {
   assert.ok(useCasePage.includes(`#workflow-${workflow.slug}`));
 }
 assert.ok(workflowPage.includes('data/lifecycle/hele-shaw-recorded-results.zip'));
+const radarDeposit = JSON.parse(fs.readFileSync(path.join(site, 'data/lifecycle/radar-deposit-status.json'), 'utf8'));
+assert.ok(workflowPage.includes(`href="${radarDeposit.datasetUrl}"`));
+assert.ok(workflowPage.includes('Open our RADAR dataset'));
+assert.ok(useCasePage.includes(`href="${radarDeposit.datasetUrl}"`));
 assert.ok(useCasePage.includes('Open notebook in NFDI4Ing JupyterLab'));
 assert.ok(!workflowPage.includes('undefined'));
 assert.ok(!useCasePage.includes('undefined'));

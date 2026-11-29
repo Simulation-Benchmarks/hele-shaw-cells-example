@@ -45,9 +45,14 @@ class LifecycleTest(unittest.TestCase):
         self.assertFalse(status['uploadExecuted'])
         self.assertIsNone(status['radarDoi'])
         self.assertIsNone(status['coscineResourcePid'])
+        deposit = json.loads((DATA / 'radar-deposit-status.json').read_text())
+        self.assertEqual(status['radarDepositUrl'], deposit['datasetUrl'])
+        self.assertIn((URIRef(BASE + '#radar/deposit'), schema.url, URIRef(deposit['datasetUrl'])), graph)
+        self.assertIn((URIRef(BASE + '#radar/deposit'), HS.lifecycleState, Literal('draft')), graph)
 
     def test_publication_state_without_remote_evidence_fails_shacl(self):
         graph = Graph().parse(SITE / 'model.ttl')
+        graph.remove((URIRef(BASE + '#radar/deposit'), Namespace('https://schema.org/').url, None))
         graph.set((URIRef(BASE + '#radar/deposit'), HS.lifecycleState, Literal('published')))
         conforms, _, _ = validate(graph, shacl_graph=str(SITE / 'shapes.ttl'), inference='rdfs')
         self.assertFalse(conforms)

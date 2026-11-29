@@ -10418,27 +10418,35 @@
     ],
     "http://purl.org/dc/terms/description": [
       {
-        "@value": "Package and RADAR metadata worksheet prepared with confirmed creators, TU Clausthal publisher and CC BY 4.0 dataset licence. Verify the current workspace, upload and curation before recording a live deposit."
+        "@value": "On 29 November 2026 the user reported importing the prepared XML and supplied this dataset URL. Tracked as a draft pending confirmation of review and publication. File upload and a publication DOI remain unverified; access may require RADAR login and workspace permissions."
       }
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/guide.html"
+        "@id": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/radar-deposit-status.json"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@value": "RADAR4ING deposit (planned)"
+        "@value": "RADAR4ING dataset record"
+      }
+    ],
+    "https://schema.org/url": [
+      {
+        "@id": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
-        "@value": "Metadata prepared; upload pending"
+        "@value": "Dataset link and XML import reported by user"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState": [
       {
-        "@value": "not-submitted"
+        "@value": "draft"
       }
     ]
   },
