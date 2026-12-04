@@ -12,6 +12,19 @@ configfile: "workflow_config.json"
 # --config configuration=<id>. We read it here.
 CONFIG = config.get("configuration", "1")
 
+# The scaling-simulation workflow runs the solver across this many processes
+# (domain decomposition). The top-level Snakefile forwards it as
+# `--config nProcs=N`; otherwise we fall back to the workflow config's
+# parallel.nProcs. 1 (or unset) means serial execution.
+NPROCS = int(config.get("nProcs", config.get("parallel", {}).get("nProcs", 1)))
+if NPROCS < 1:
+    NPROCS = 1
+
+# Optional short-run: the scaling-simulation workflow solves only until a
+# given end time (seconds) so the 1/2/4-process comparison is quick. Forwarded
+# as `--config endTime=T`; when unset the full parameter-JSON duration is used.
+END_TIME = config.get("endTime")
+
 
 rule all:
     input:
@@ -28,7 +41,7 @@ rule run_simulation:
         metrics=f"results/{CONFIG}/solution_metrics.json",
     log:
         f"results/{CONFIG}/log.run_simulation.txt",
-    threads: 1
+    threads: NPROCS
     shell:
         "python run_simulation.py "
         "--input-parameter-file {input.params} "
@@ -36,4 +49,6 @@ rule run_simulation:
         "--output-solution-file-zip {output.zip} "
         "--output-metrics-file {output.metrics} "
         "--workdir results/{CONFIG} "
-        "2>&1 | tee {log}"
+        f"--n-processes {NPROCS} "
+        + (f"--endtime {END_TIME} " if END_TIME is not None else "")
+        + "2>&1 | tee {log}"

@@ -213,7 +213,7 @@ The inspection workflow now has five numbered notebook stages, linked to an
 actual authenticated NFDI4Ing JupyterLab destination. Service use cases follow
 FAIR4SD’s “Use the service to [user action]” formulation. The Jupyter case has a
 direct notebook action, setup guide, workflow link and saved reading alternative.
-All four workflow slugs remain available.
+All five workflow slugs remain available and build reproducibly.
 
 A fresh repository clone was created in the authenticated service's persistent
 work folder. The source notebook checksum matched the committed notebook before

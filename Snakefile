@@ -45,11 +45,12 @@ rule run_openfoam:
         metrics="results/{config}/solution_metrics.json",
         zip="results/{config}/solution_field_data.zip",
     log: "results/{config}/snakemake.log"
+    threads: config.get("parallel", {}).get("nProcs", 1)
     shell:
         "cd openfoam && "
         "snakemake --cores 1 "
         "--snakefile Snakefile "
-        "--config configuration={wildcards.config} "
+        "--config configuration={wildcards.config} nProcs={config.get('parallel', {}).get('nProcs', 1)} "
         "--directory .. "
         "2>&1 | tee ../{log}"
 

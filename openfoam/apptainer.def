@@ -1,0 +1,119 @@
+# Apptainer / Singularity definition file for the hele-shaw-cells
+# Hele-Shaw viscous-fingering demo.
+#
+# This is an Apptainer/Singularity equivalent of the Dockerfile in this
+# directory. It builds a self-contained SIF image that contains the
+# pre-built OpenFOAM-v2112 distribution (from the official OpenCFD image)
+# plus our custom heleShawFoam solver — so you can run the simulation on a
+# machine that has *no* Docker, only Apptainer or Singularity.
+#
+# Why bootstrap from the Docker Hub OCI image:
+#   - It keeps the solver, mesh, fluid properties, and numerics *identical*
+#     to the Docker build (same base, same OpenFOAM-v2112).
+#   - Apptainer pulls and unpacks the OCI layers natively — a local Docker
+#     daemon is *not* required to build or run.
+#
+# Build (from this directory, i.e. openfoam/):
+#   apptainer build hele-shaw.sif apptainer.def
+#   # or, on systems with the older Singularity CLI:
+#   singularity build hele-shaw.sif apptainer.def
+#
+# Run (mirrors `docker run --rm -v "$PWD/results/<config>:/case" hele-shaw`):
+#   apptainer run --bind "$PWD/results/<config>:/case" --pwd /case hele-shaw.sif
+#   # default: runs ./Allrun  (sources the OF env, runs setFields + heleShawFoam)
+#
+# Custom command:
+#   apptainer run --bind "$PWD/results/<config>:/case" --pwd /case hele-shaw.sif ./Allrun
+#   apptainer run --pwd /case hele-shaw.sif blockMesh
+#
+# The scripts in this repo (create_mesh.py and run_simulation.py) can drive
+# this image automatically when you pass `--runtime apptainer` (see README).
+
+BootStrap: docker
+From: opencfd/openfoam-default:2112
+
+# The Docker/base OpenFOAM image is CentOS-7 based (EOL but fine inside a
+# container) and ships the full source tree, headers, and the wmake build
+# system. Its OF env lives at /usr/lib/openfoam/openfoam2112/etc/bashrc.
+
+%labels
+    Author        "Hele-Shaw Cells Example maintainers"
+    Version       1.0.0
+    Description   "OpenFOAM-v2112 + custom heleShawFoam solver for the Hele-Shaw cells benchmark (Apptainer/Singularity image)"
+    BaseImage     opencfd/openfoam-default:2112
+    Solver        heleShawFoam
+    RunScript     "Sources the OF env, then runs ./Allrun by default"
+
+%help
+    Hele-Shaw Cells Example — Apptainer/Singularity image.
+
+    This image contains OpenFOAM-v2112 and the custom heleShawFoam solver
+    needed to run the radial viscous-fingering simulation in a circular
+    Hele-Shaw cell. It is functionally identical to the Docker image built
+    from openfoam/Dockerfile.
+
+    Build:
+        apptainer build hele-shaw.sif apptainer.def
+
+    Run the simulation on a case directory (mounted at /case):
+        apptainer run --bind "$PWD/results/1:/case" --pwd /case hele-shaw.sif
+
+    The default action sources the OpenFOAM-v2112 environment and executes
+    ./Allrun (setFields + heleShawFoam). You can also pass an explicit
+    command, e.g.  `apptainer run hele-shaw.sif blockMesh`.
+
+    The workflow entry points in this repo consume this image via
+    `--runtime apptainer`:
+        python create_mesh.py 1 --runtime apptainer
+        python openfoam/run_simulation.py ... --runtime apptainer
+
+%files
+    # Copy the heleShawFoam solver source tree into the image so we can
+    # compile it against the pre-built OpenFOAM in %post.
+    # NOTE: destination is /opt (not /tmp) because in fakeroot/rootless
+    # builds the host /tmp is bind-mounted over the container's /tmp and
+    # would mask the copied files.
+    solver/ /opt/heleShawFoam-src/
+
+    # Install the bash entrypoint that replaces the Docker entrypoint.
+    # `%runscript` delegates to it (see below).
+    apptainer-entrypoint.sh /usr/local/bin/apptainer-entrypoint.sh
+
+%post
+    # The base image's default USER is root; keep it for writing into /opt.
+    export SHELL=/bin/bash
+    export WM_PROJECT_VERSION=v2112
+    export FOAM_API=2112
+
+    chmod +x /usr/local/bin/apptainer-entrypoint.sh
+
+    # Compile our heleShawFoam solver against the pre-built OF.
+    # We must run wmake with bash (OF's bashrc rejects non-bash shells),
+    # and source the OF env exactly as `wmake` expects.
+    # NOTE: Apptainer's %files places the source `solver/` directory at
+    # /opt/heleShawFoam-src/solver, so wmake runs in that sub-directory.
+    echo "apptainer.def: compiling heleShawFoam ..."
+    bash -lc "ls -la /opt/heleShawFoam-src/solver && \
+        source /usr/lib/openfoam/openfoam2112/etc/bashrc \
+        && cd /opt/heleShawFoam-src/solver \
+        && wmake 2>&1 | tee /tmp/wmake-heleShaw.log"
+
+    # Install the binary at a stable path (wmake lands it in
+    # /root/OpenFOAM/user-v2112/.../bin/heleShawFoam by default; we copy it
+    # to /opt/heleShawFoam so the runtime image doesn't depend on /root/).
+    echo "apptainer.def: installing heleShawFoam to /opt/ ..."
+    cp /root/OpenFOAM/user-v2112/platforms/linux64GccDPInt32Opt/bin/heleShawFoam /opt/heleShawFoam
+    chmod +x /opt/heleShawFoam
+    rm -rf /opt/heleShawFoam-src /tmp/wmake-heleShaw.log
+    echo "apptainer.def: build complete."
+
+%runscript
+    # Delegate to the bash entrypoint so the OpenFOAM env is sourced and the
+    # given command (default: ./Allrun) is exec'd. We wrap with /bin/bash
+    # because Apptainer's default runscript shell is /bin/sh, which cannot
+    # run the bash positional-parameter logic in apptainer-entrypoint.sh.
+    exec /bin/bash /usr/local/bin/apptainer-entrypoint.sh "$@"
+
+%startscript
+    # Same idea as %runscript, for `apptainer instance start` sessions.
+    exec /bin/bash /usr/local/bin/apptainer-entrypoint.sh "$@"

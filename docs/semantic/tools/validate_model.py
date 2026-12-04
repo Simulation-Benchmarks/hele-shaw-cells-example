@@ -174,8 +174,8 @@ def main():
     check('Negative test: a proposal cannot be marked as an asserted fact', not negative)
 
     workflow_slugs = [workflow['slug'] for workflow in model['workflows']]
-    check('All three service workflows exist with stable unique section anchors',
-          workflow_slugs == ['inspect-results', 'manage-data', 'publish-radar'])
+    check('All four service workflows exist with stable unique section anchors',
+          workflow_slugs == ['scaling-simulation', 'inspect-results', 'manage-data', 'publish-radar'])
     canonical = {(edge['source'], edge['target'], edge['predicate'], edge.get('id')) for edge in edges}
     for view in [model['overview'], *model['workflows']]:
         assert set(view['entities']) <= entities.keys()

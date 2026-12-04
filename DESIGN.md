@@ -94,8 +94,8 @@ cell ID. Source links open evidence; conceptual nodes open related entities;
 arrows open bookmarkable relationship details. Original and linked `.drawio`
 downloads are available. Search reaches every semantic entity.
 
-Workflows is a naturally scrolling document with contents and three sections:
-evaluate recorded results in NFDI4Ing Jupyter, manage data in Coscine, and publish
+Workflows is a naturally scrolling document with contents and four sections:
+analyze parallelization of the simulation code, evaluate recorded results in NFDI4Ing Jupyter, manage data in Coscine, and publish
 through RADAR4ING. Each has a persona, start, intended outcome, Betty mapping,
 and expandable text instructions. Coscine and RADAR are explicitly pending
 service execution. A shared dataset package, report and metadata profile support
