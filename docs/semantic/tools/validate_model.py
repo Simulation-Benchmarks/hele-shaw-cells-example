@@ -174,8 +174,8 @@ def main():
     check('Negative test: a proposal cannot be marked as an asserted fact', not negative)
 
     workflow_slugs = [workflow['slug'] for workflow in model['workflows']]
-    check('All five intended workflows exist with stable unique section anchors',
-          workflow_slugs == ['prepare-simulate', 'scaling-simulation', 'inspect-results', 'check-reproducibility', 'package-share'])
+    check('All four service workflows exist with stable unique section anchors',
+          workflow_slugs == ['scaling-simulation', 'inspect-results', 'manage-data', 'publish-radar'])
     canonical = {(edge['source'], edge['target'], edge['predicate'], edge.get('id')) for edge in edges}
     for view in [model['overview'], *model['workflows']]:
         assert set(view['entities']) <= entities.keys()
@@ -300,13 +300,14 @@ def main():
     check('The Jupyter workflow has one executable notebook section in each numbered stage',
           len(inspection['sections']) == 5
           and [section['number'] for section in inspection['sections']] == [1, 2, 3, 4, 5]
-          and len(inspection_workflow['entities']) == 5)
+          and len([identifier for identifier in inspection_workflow['entities']
+                   if identifier.startswith('notebook-section/inspection/')]) == 5)
     verified_launch = notebook_url()
     for section, stage in zip(inspection['sections'], inspection_workflow['stages']):
         number = section['number']
         identifier = f'notebook-section/inspection/stage-{number}'
         entity = entities[identifier]
-        assert stage['entities'] == [identifier] and f"{number}. {stage['title']}" == section['heading'], number
+        assert stage['entities'][0] == identifier and f"{number}. {stage['title']}" == section['heading'], number
         assert entity['kind'] == 'Notebook' and entity.get('navigation') != 'explore', identifier
         assert entity['sectionNumber'] == number and entity['notebookSection'] == section['anchor'], identifier
         assert entity['previewUrl'] == 'notebooks/inspect_results.html#' + section['previewAnchor'], identifier
@@ -338,7 +339,7 @@ def main():
               'diagramVertices': len(vertices), 'diagramEdges': len(relations),
               'scope': 'Structural consistency and source evidence only. This validator executes no experiments, simulations, notebook cells, service launches or scientific validation. The separate inspection notebook records computations over saved data.',
               'shaclReport': report}
-    (HERE / 'validation.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
+    (HERE / 'validation.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print(f'Passed {len(checks)} semantic checks; {len(rdf)} triples, {len(graphs)} SVG views')
 
 

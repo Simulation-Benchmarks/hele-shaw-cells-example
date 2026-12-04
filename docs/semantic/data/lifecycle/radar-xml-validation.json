@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-11-29",
+  "metadataFile": "radar-metadata.xml",
+  "sha256": "56b4ef15d6508a2e1231f92e403eba4485bdfcf5b842c2118b881c24484d3cf7",
+  "schemaVersion": "9.3",
+  "fullRadarSchemaValid": false,
+  "fullRadarSchemaErrors": [
+    "Element '{http://radar-service.eu/schemas/descriptive/radar/v09/radar-elements}relatedIdentifiers': This element is not expected. Expected is ( {http://radar-service.eu/schemas/descriptive/radar/v09/radar-elements}identifier )."
+  ],
+  "draftCheckValid": true,
+  "draftCheckException": "Only the root identifier requirement was made optional in memory; all other RADAR 9.3 constraints were retained. This is not full schema conformance or proof of server acceptance.",
+  "serviceAcceptanceVerified": false,
+  "identifierPolicy": "Omit unassigned primary identifier and publication year. Never reuse the example DOI, software DOI or browser object ID.",
+  "sources": [
+    "https://www.radar-service.eu/schemas/descriptive/radar/v9.3/RadarDataset.xsd",
+    "https://radar.products.fiz-karlsruhe.de/sites/default/files/radar/docs/info/RADAR_Metadaten_Dokumentation_v9.3.pdf",
+    "https://github.com/ER-FIZKarlsruhe/radar-api-demo/blob/master/python/radar_api_demo.py",
+    "https://github.com/rdmorganiser/rdmo-plugins-radar/blob/main/rdmo_radar/exports/renderers.py"
+  ],
+  "schemaFiles": {
+    "dc.xsd": "229f1e4e6ed99b7bf3df8d1ac1355cb3805c115aed83f2263d33dc35110c268e",
+    "dcmitype.xsd": "25c97dfd6be9fc2fb123406517281009b4b7d4f4fda456f1168e286640266aeb",
+    "dcterms.xsd": "8f97f4d7ea3d84139285502c81fed6e0f0359486c008b681855d70f1470c71ff",
+    "RadarDataset.xsd": "0989e99f8afb0ba5f780200e6e249c0927e3a575e204beb2c4fc806b3c8c6736",
+    "RadarElements.xsd": "d98ce22820986d133505dfb932398e882c5a672c65a3b8fe1b4f5a2c61804dd4",
+    "RadarTypes.xsd": "77a82fb63c61704e01b1cfb7e2c4ac6f2c9a7a801560385245a6bc041fa0856e",
+    "xml.xsd": "b65ea5c28792553157ae6c31b7ec5b27a46a4bd19f06aa44ee2cd3d8b7355c8b"
+  }
+}

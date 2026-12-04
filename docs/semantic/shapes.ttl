@@ -5,6 +5,43 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix m4i: <http://w3id.org/nfdi4ing/metadata4ing#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+
+hs:ResearchArtifactShape a sh:NodeShape ;
+  sh:targetClass dcat:Dataset, cr:FileObject ;
+  sh:not [ sh:class prov:Activity ] ;
+  sh:not [ sh:class m4i:ProcessingStep ] ;
+  sh:not [ sh:class prov:Plan ] .
+
+hs:PlannedActionShape a sh:NodeShape ;
+  sh:targetClass hs:ProcessConcept ;
+  sh:not [ sh:class prov:Activity ] ;
+  sh:not [ sh:class m4i:ProcessingStep ] .
+
+hs:WorkflowPlanShape a sh:NodeShape ;
+  sh:targetClass hs:WorkflowPlan ;
+  sh:not [ sh:class prov:Activity ] ;
+  sh:not [ sh:class m4i:ProcessingStep ] ;
+  sh:property [ sh:path hs:usesService ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Service ] ;
+  sh:property [ sh:path hs:hasPart ; sh:minCount 5 ; sh:maxCount 5 ] ;
+  sh:property [ sh:path hs:expectedOutcome ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+hs:UseCaseShape a sh:NodeShape ;
+  sh:targetClass hs:UseCase ;
+  sh:property [ sh:path hs:hasPlan ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hs:WorkflowPlan ] ;
+  sh:property [ sh:path hs:hasPersona ; sh:minCount 1 ; sh:class prov:Role ] .
+
+hs:DepositShape a sh:NodeShape ;
+  sh:targetClass hs:Deposit ;
+  sh:property [ sh:path hs:lifecycleState ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:in ("not-submitted" "draft" "submitted" "under-review" "published") ] ;
+  sh:or (
+    [ sh:property [ sh:path hs:lifecycleState ; sh:hasValue "not-submitted" ] ]
+    [ sh:property [ sh:path schema:url ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ]
+  ) .
 
 # Application-level completeness checks, not scientific or OWL certification.
 hs:AtlasEntityShape a sh:NodeShape ;

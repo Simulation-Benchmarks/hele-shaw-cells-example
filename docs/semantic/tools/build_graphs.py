@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 from graph_layout import colors, gap_label, render_overview, render_workflow, wrapped
 
@@ -40,7 +41,7 @@ def neighborhood(selected, edges, entities, indices):
         style = 'dashed' if proposed else 'solid'
         lines.append(f'n{indices[edge["source"]]} -> n{indices[edge["target"]]} [id="relation-{number}", label={json.dumps(label, ensure_ascii=False)}, style="{style}"];')
     lines.append('}')
-    output = subprocess.check_output(['dot', '-Tsvg'], input='\n'.join(lines).encode())
+    output = subprocess.check_output(['dot', '-Tsvg'], input='\n'.join(lines).encode(), timeout=60)
     root = ET.fromstring(output)
     root.set('role', 'img')
     for element in root.iter():
@@ -65,13 +66,17 @@ def build():
             raise ValueError(f'Unknown entity in {key}')
         svg = render_overview(view, entities, indices) if key == 'overview' else render_workflow(view, entities, indices)
         graphs[key] = {'svg': svg, 'count': len(selected), 'total': len(selected), 'legend': legend(selected, entities)}
-    for identifier in entities:
+    def render_neighborhood(identifier):
         incident = [edge for edge in model['edges'] if identifier in (edge['source'], edge['target'])]
         neighbors = sorted({edge['target'] if edge['source'] == identifier else edge['source'] for edge in incident} - {identifier})
         selected = {identifier, *neighbors[:28]}
         chosen = [edge for edge in incident if edge['source'] in selected and edge['target'] in selected]
-        graphs[identifier] = {'svg': neighborhood(selected, chosen, entities, indices), 'count': len(selected), 'total': len(neighbors) + 1, 'legend': legend(selected, entities)}
-    (HERE / 'data/graphs.js').write_text('window.HELE_SHAW_GRAPHS = ' + json.dumps(graphs, ensure_ascii=False) + ';\n')
+        return identifier, {'svg': neighborhood(selected, chosen, entities, indices), 'count': len(selected), 'total': len(neighbors) + 1, 'legend': legend(selected, entities)}
+    # Each dot process is independent. map preserves entity order and limits
+    # concurrent processes; this also avoids minutes of Windows launch overhead.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        graphs.update(pool.map(render_neighborhood, entities))
+    (HERE / 'data/graphs.js').write_text('window.HELE_SHAW_GRAPHS = ' + json.dumps(graphs, ensure_ascii=False) + ';\n', encoding='utf-8', newline='\n')
     print(f'Built {len(graphs)} offline diagrams ({len(model["workflows"])} workflows; neighborhoods capped at 28 neighbors)')
 
 

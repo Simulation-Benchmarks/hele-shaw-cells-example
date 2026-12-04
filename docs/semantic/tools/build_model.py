@@ -32,10 +32,13 @@ SCHEMA = Namespace('https://schema.org/')
 DCT = Namespace('http://purl.org/dc/terms/')
 SH = Namespace('http://www.w3.org/ns/shacl#')
 QUDT = Namespace('http://qudt.org/schema/qudt/')
+CR = Namespace('http://mlcommons.org/croissant/')
+DCAT = Namespace('http://www.w3.org/ns/dcat#')
+OBO = Namespace('http://purl.obolibrary.org/obo/')
 g = Graph()
 vocab = Graph()
 for graph in (g, vocab):
-    for prefix, ns in [('hs', HS), ('data', DATA), ('m4i', M4I), ('prov', PROV), ('schema', SCHEMA), ('dcterms', DCT), ('qudt', QUDT), ('owl', OWL)]:
+    for prefix, ns in [('hs', HS), ('data', DATA), ('m4i', M4I), ('prov', PROV), ('schema', SCHEMA), ('dcterms', DCT), ('qudt', QUDT), ('owl', OWL), ('cr', CR), ('dcat', DCAT), ('obo', OBO)]:
         graph.bind(prefix, ns)
 entities: dict[str, dict] = {}
 edges: list[dict] = []
@@ -450,7 +453,7 @@ PIPELINE = [
     ('notebook/walkthrough', HS.documents, 'artifact/reference-image', 'includes reference image'),
     ('notebook/walkthrough', HS.documents, 'artifact/ro-crate', 'contains metadata inspection'),
     ('artifact/baseline', HS.documents, 'configuration/1', 'reference for configuration'),
-    ('artifact/saved-run', HS.hasOutput, 'artifact/simulation-metrics', 'saved metric evidence'),
+    ('artifact/saved-run', OBO.RO_0002234, 'artifact/simulation-metrics', 'saved metric evidence'),
 ]
 for a, p, b, label in PIPELINE:
     status = 'Optional; upload unverified' if a == 'step/rohub-upload' else 'Repository mapping'
@@ -588,13 +591,6 @@ inspection_actions += [
 ]
 
 workflows = [
-    workflow('prepare-simulate', 'Prepare and simulate', 'Follow three parameter configurations into meshes, OpenFOAM cases, and solver fields.', 'The site presents source and saved-run evidence; it does not execute the solver.', [
-        stage('configure','Choose parameters','Reference, refined mesh, or doubled flow rate.',['configuration/1','configuration/2','configuration/3']),
-        stage('prepare','Prepare the case','Generate meshes and bind templates.',['step/preparation','artifact/mesh','artifact/rendered-case']),
-        stage('model','Use the model','Connect equations to the OpenFOAM implementation.',['model','software/openfoam','software/solver']),
-        stage('simulate','Run the simulation','The runner invokes the custom solver.',['step/simulation']),
-        stage('fields','Inspect field output','Saved notebook evidence records the produced fields.',['artifact/simulation-fields','artifact/saved-run']),
-    ], 'run-simulation'),
     workflow('scaling-simulation', 'Scale and simulate', 'Extend the simulation to parallel execution, following the same reference, refined-mesh and doubled-flow configurations after setting up parallelization.', 'Parallel scaling (e.g. domain decomposition across cores) is set up by the "Setup Parallelization" step in case preparation. The runner configures decomposePar, runs heleShawFoam across N processes with mpirun, and reconstructs the case with reconstructPar. The solver itself is not executed by the static site.', [
         stage('configure','Choose parameters','Reference, refined mesh, or doubled flow rate.',['configuration/1','configuration/2','configuration/3']),
         stage('prepare','Prepare the case and set up parallelization','Generate meshes and bind templates, then run "Setup Parallelization" to configure domain decomposition for scaling.',['step/preparation','artifact/mesh','artifact/rendered-case']),
@@ -659,6 +655,10 @@ services = [
     {'id':'rohub', 'name':'ROHub', 'serviceName':'ROHub service', 'url':'https://www.rohub.org/', 'workflowSlugs':['package-share'], 'logos':[], 'status':'Optional; upload unverified', 'summary':'Upload and query scripts are supplied. No successful upload identifier is recorded in the inspected sources.'},
 ]
 
+from lifecycle_workflows import integrate
+workflows, services = integrate(globals(), next(w for w in workflows if w['slug'] == 'inspect-results'),
+                                next(s for s in services if s['id'] == 'jupyter'))
+
 crosswalk = {'meta':{'source':'Validation.drawio','sha256':diagram_hash,'vertexCount':len(vertices),'edgeCount':len(diagram_edges),'policy':'Every original vertex and edge is retained. Duplicate labels keep distinct entity identities. Unlabelled, uncertain, and direction-conflicted edges are proposals, not asserted domain triples.'}, 'vertices':vertices, 'edges':diagram_edges}
 manifest = {'revision':REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}
 manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
@@ -683,7 +683,7 @@ def stable_turtle(graph):
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
 
 
 def main():
@@ -695,15 +695,16 @@ def main():
     write_json(OUT/'source/parameter-bindings.json', {'revision':REV, 'bindings':parameter_records})
     write_json(OUT/'source/repository-crosswalk.json', {'revision':REV, 'mappings':repository_crosswalk})
     write_json(OUT/'source/ontology-term-audit.json', {
-        'metadata4ing': {'namespace':str(M4I), 'version':'1.4.0', 'source':'https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/', 'terms':['NumericalVariable','Method','Tool','ProcessingStep','realizesMethod','hasEmployedTool','implementedByTool','hasKindOfQuantity','hasUnit']},
-        'prov': {'namespace':str(PROV), 'source':'https://www.w3.org/TR/prov-o/', 'terms':['Activity']},
+        'metadata4ing': {'namespace':str(M4I), 'version':'1.5.0', 'source':'https://nfdi4ing.pages.rwth-aachen.de/metadata4ing/metadata4ing/1.5.0/', 'ontologyFile':'source/metadata4ing-1.5.0.ttl', 'sha256':digest((OUT/'source/metadata4ing-1.5.0.ttl').read_bytes()), 'terms':['NumericalVariable','Method','Tool','ProcessingStep','realizesMethod','hasEmployedTool','implementedByTool','hasKindOfQuantity','hasUnit']},
+        'researchArtifacts': {'fileClass':str(CR.FileObject), 'datasetClass':str(DCAT.Dataset), 'landingPage':str(DCAT.landingPage), 'actualInput':str(OBO.RO_0002233), 'actualOutput':str(OBO.RO_0002234), 'note':'Metadata4Ing reuses Croissant and DCAT. No m4i:ResearchArtifact class is declared. Plans use local expected-input/output relations, not actual execution relations.'},
+        'prov': {'namespace':str(PROV), 'source':'https://www.w3.org/TR/prov-o/', 'terms':['Activity','Entity','Plan','Role','used','wasGeneratedBy','wasDerivedFrom']},
         'diagramOnlyLabels':['schema:FileObject','ontoMS:Model','ontoMS:Task','m4i:VariableSet','m4i:onfiguration','cr:Field'],
         'policy':'Diagram-only labels are source vocabulary annotations, not asserted external classes. Local hs:ProcessConcept and hs relations distinguish conceptual workflows from the historic m4i:ProcessingStep saved run.'})
     write_json(OUT/'nfdi4ing-services.json', services)
     write_json(OUT/'data/model.json', model)
-    (OUT/'data/model.js').write_text('window.HELE_SHAW = ' + json.dumps(model, ensure_ascii=False, sort_keys=True, separators=(',',':')) + ';\n')
-    (OUT/'model.ttl').write_text(stable_turtle(g))
-    (OUT/'vocabulary.ttl').write_text(stable_turtle(vocab))
+    (OUT/'data/model.js').write_text('window.HELE_SHAW = ' + json.dumps(model, ensure_ascii=False, sort_keys=True, separators=(',',':')) + ';\n', encoding='utf-8', newline='\n')
+    (OUT/'model.ttl').write_text(stable_turtle(g), encoding='utf-8', newline='\n')
+    (OUT/'vocabulary.ttl').write_text(stable_turtle(vocab), encoding='utf-8', newline='\n')
     jsonld = json.loads(g.serialize(format='json-ld', auto_compact=False))
     for node in jsonld:
         for prop, values in node.items():

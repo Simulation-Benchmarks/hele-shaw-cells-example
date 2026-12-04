@@ -20,6 +20,7 @@ PALETTE = {
     'Artifact': ('#dce9ff', '#7698c6'),
     'Script': ('#dce9ff', '#7698c6'),
     'Notebook': ('#eee5f4', '#9476ac'),
+    'Plan': ('#eee5f4', '#9476ac'),
     'Processing step': ('#d8ead0', '#80a865'),
     'ProcessingStep': ('#d8ead0', '#80a865'),
     'Process': ('#d8ead0', '#80a865'),
@@ -56,6 +57,14 @@ def colors(entity):
 
 def gap_label(entity):
     status = entity.get('status', '').lower()
+    if status == 'documented plan':
+        return 'Plan · execution not asserted'
+    if status == 'dataset link and xml import reported by user':
+        return 'Record available · publication unverified'
+    if status == 'blocked by storage allocation':
+        return 'Expected artifact · storage blocked'
+    if status in ('awaiting service access', 'not published'):
+        return 'Pending · no remote record'
     if 'concept' in status:
         return 'Conceptual · evidence not supplied'
     if 'propos' in status:

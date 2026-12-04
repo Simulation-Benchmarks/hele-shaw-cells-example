@@ -94,9 +94,9 @@ def source_manifest(notebook) -> dict:
                       'executionCount': cell.get('execution_count'), 'outputs': outputs})
     code = [c for c in cells if c['type'] == 'code']
     return {
-        'source': str(SOURCE.relative_to(REPO)), 'sourceRevision': REVISION,
+        'source': SOURCE.relative_to(REPO).as_posix(), 'sourceRevision': REVISION,
         'sourceSha256': digest(SOURCE.read_bytes()),
-        'view': str(VIEW.relative_to(SITE)),
+        'view': VIEW.relative_to(SITE).as_posix(),
         'executionPolicy': 'Render saved outputs only; no cells executed by this build.',
         'cellCount': len(cells), 'codeCellCount': len(code),
         'executedCodeCellCount': sum(c['executionCount'] is not None for c in code),
@@ -329,13 +329,13 @@ def main():
         assets = VIEW.parent / 'assets'
         assets.mkdir(exist_ok=True)
         shutil.copyfile(REPO / 'docs/hele-shaw-cells.png', assets / 'hele-shaw-cells.png')
-        VIEW.write_text(page)
+        VIEW.write_text(page, encoding='utf-8', newline='\n')
         manifest['viewSha256'] = digest(VIEW.read_bytes())
-        manifest['assets'] = {str(path.relative_to(SITE)): digest(path.read_bytes())
+        manifest['assets'] = {path.relative_to(SITE).as_posix(): digest(path.read_bytes())
                               for path in [assets / 'hele-shaw-cells.png', VIEW.parent / 'notebook.css']}
         manifest['verification'] = report
         MANIFEST.parent.mkdir(exist_ok=True)
-        MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+        MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps(report, indent=2))
 
 

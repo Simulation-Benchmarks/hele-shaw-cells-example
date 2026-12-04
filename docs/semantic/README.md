@@ -38,15 +38,24 @@ descriptive prose; `source/` records the evidence and diagram mappings. The grap
 uses verified Metadata4Ing terms and explicitly declared local `hs:` extensions.
 Vocabulary normalization is not a claim of scientific certification.
 
-Five workflows have five illustrated stages each:
+Three Betty workflows have five illustrated stages each:
 
-1. Prepare and simulate the reference, mesh-refinement and doubled-flow cases.
-2. Scale and simulate the same configurations after setting up parallelization
-   ("Setup Parallelization" in case preparation).
-3. Inspect committed configurations, saved metrics, missing values, regression
-   outcomes and figures in NFDI4Ing JupyterLab.
-4. Check reproducibility against the configuration-1 baseline and tolerances.
-5. Package results as a research object and explore optional ROHub sharing.
+1. Evaluate recorded results with the verified NFDI4Ing Jupyter inspection.
+2. Manage and hand over a metadata-described snapshot in Coscine.
+3. Publish the selected dataset through RADAR4ING curation.
+
+Each has a persona, research question, starting point, intended outcome and
+mapping to the Betty presentation. Coscine and RADAR steps are documented plans;
+no remote resource, deposit or DOI is asserted. The deterministic pilot package,
+portable evaluation report, file checksums, draft deposit metadata and local
+Coscine SHACL prototype are published under `data/lifecycle/`.
+See [the service guide](data/lifecycle/guide.html).
+
+Workflow plans, services and use cases also exist in RDF. Dataset lifecycle is
+separate from evidence status. The original scientific diagram is unchanged.
+Legacy workflow URLs resolve to the corresponding new workflow. Simulation
+preparation and regression evidence remain in the notebooks and semantic graph;
+ROHub remains an optional route in the repository guide.
 
 The notebook reading view preserves all 15 code cells, 47 outputs, nine saved
 figures and two tables. It renders equations as offline MathML and does not start

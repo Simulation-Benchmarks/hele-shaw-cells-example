@@ -9,4 +9,4 @@ lines=['/* Generated from DESIGN.md by tools/build_tokens.py. */',':root {']
 for key,val in re.findall(r'^  ([\w-]+): "([^"]+)"',colors,re.M):lines.append(f'  --color-{key}: {val};')
 for key,val in re.findall(r'^  ([\w-]+):\n    fontFamily: "([^"]+)"',fonts,re.M):lines.append(f'  --font-{key}: {val};')
 lines.append('}')
-(root/'docs/semantic/tokens.css').write_text('\n'.join(lines)+'\n')
+(root/'docs/semantic/tokens.css').write_text('\n'.join(lines)+'\n', encoding='utf-8', newline='\n')

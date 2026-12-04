@@ -45,6 +45,7 @@ body:is([data-view="workflows"],[data-view="nfdi4ing"]) footer span:first-child{
 .back-contents:hover{text-decoration:underline}
 .workflow-summary{font-size:15px;line-height:1.6;margin:16px 0 8px;max-width:950px}
 .workflow-evidence{font-size:13px;line-height:1.6;color:var(--color-muted);margin:0 0 20px;max-width:950px}
+.workflow-evidence-blocked{color:var(--color-blocked);font-weight:600}
 .workflow-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:0 0 22px}
 .workflow-actions a{color:var(--color-primary);font-size:13px;line-height:1.5;text-underline-offset:4px;cursor:pointer}
 .workflow-actions a:hover{color:var(--color-ink)}
@@ -116,6 +117,26 @@ body[data-view="notebook"] .brand{text-decoration:none}
 }
 
 /* Service/use-case pairs share the workflow document's type and actions. */
+.workflow-contract{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 18px;max-width:950px;line-height:1.6;margin:22px 0}
+.workflow-contract dt{font-weight:600;color:var(--color-muted)}
+.workflow-contract dd{margin:0}
+.workflow-details{margin:20px 0;padding:16px 0;border-top:1px solid var(--color-border);line-height:1.6}
+.workflow-details summary{cursor:pointer;color:var(--color-primary);font-weight:600}
+.workflow-details summary:hover,.workflow-details summary:active{color:var(--color-ink)}
+.workflow-details summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}
+.workflow-details li{padding:8px 0}.workflow-details li p{margin:4px 0}
+.workflow-details a,.workflow-intro a{color:var(--color-primary);text-underline-offset:3px}
+.workflow-artifacts{margin:20px 0;padding:16px 0;border-top:1px solid var(--color-border);line-height:1.6}
+.workflow-artifacts h3{margin:0 0 12px;font-size:18px}
+.workflow-artifacts ul{list-style:none;margin:0;padding:0}
+.workflow-artifacts li{border-left:3px solid var(--color-primary);padding:4px 16px;max-width:900px}
+.workflow-artifacts a{color:var(--color-primary);text-underline-offset:3px;overflow-wrap:anywhere}
+.workflow-artifacts p{margin:4px 0;color:var(--color-muted)}
+.workflow-artifacts .artifact-model-link{font-size:13px}
+.workflow-mapping{color:var(--color-muted)}
+.use-case-question{font-size:22px;line-height:1.4;margin:12px 0 18px;font-weight:600}
+.service-use-case>p{line-height:1.6}
+@media(max-width:600px){.workflow-contract{grid-template-columns:1fr;gap:4px}.workflow-contract dd{margin-bottom:10px}}
 .service-list{margin-top:34px;display:grid;gap:28px}
 .service-entry{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.5fr);border:1px solid var(--color-border);border-radius:8px;overflow:hidden}
 .service-heading{padding:28px;background:var(--color-code-tint);border-right:1px solid var(--color-border)}

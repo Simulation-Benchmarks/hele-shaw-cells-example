@@ -101,6 +101,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/0697a07493e29f1ff6a0",
+      "label": "used saved metrics",
+      "predicate": "http://www.w3.org/ns/prov#used",
+      "source": "run/verified-inspection",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "artifact/recorded-metrics"
+    },
+    {
+      "asserted": true,
       "id": "relation/06b2d4233728f8c52aaf",
       "label": "in file",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile",
@@ -235,6 +245,16 @@
       ],
       "status": "Diagram mapping",
       "target": "diagram-cell/eiFgZNk86BmHCPwQhzBy-24"
+    },
+    {
+      "asserted": true,
+      "id": "relation/0f95f80149850d9f7989",
+      "label": "dataset record",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/radar/publish",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "radar/deposit"
     },
     {
       "asserted": true,
@@ -383,6 +403,16 @@
       "target": "file/parameters_2.json"
     },
     {
+      "asserted": true,
+      "id": "relation/18e047ab0f01b79e5f9b",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/coscine/upload",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/check"
+    },
+    {
       "asserted": false,
       "id": "relation/18ecffed2d35dffe1005",
       "label": "implemented by",
@@ -486,6 +516,26 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-2/fluids.soap.k"
+    },
+    {
+      "asserted": true,
+      "id": "relation/1cff6290d4f220afaa2c",
+      "label": "reviews deposit",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/radar/review",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "radar/deposit"
+    },
+    {
+      "asserted": true,
+      "id": "relation/1e0370e053b9c8a494dc",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/review"
     },
     {
       "asserted": true,
@@ -632,6 +682,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/28d544d4348f21627a3e",
+      "label": "extracted from saved outputs",
+      "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "source": "dataset/recorded-snapshot",
+      "sourceDiagramIds": [],
+      "status": "Source",
+      "target": "notebook/walkthrough"
+    },
+    {
+      "asserted": true,
       "id": "relation/28e58a8040f8b50c7401",
       "label": "maps to diagram quantity",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#represents",
@@ -649,6 +709,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "file/parameters_2.json"
+    },
+    {
+      "asserted": true,
+      "id": "relation/2961d1ec620d124d1a58",
+      "label": "intended role",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona",
+      "source": "use-case/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "persona/benchmark-developer"
     },
     {
       "asserted": true,
@@ -694,6 +764,36 @@
     },
     {
       "asserted": true,
+      "id": "relation/2bd3427471fdee06d09b",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/select"
+    },
+    {
+      "asserted": true,
+      "id": "relation/2d36699e5382382a07f7",
+      "label": "documents saved run",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents",
+      "source": "dataset/recorded-snapshot",
+      "sourceDiagramIds": [],
+      "status": "Source",
+      "target": "artifact/saved-run"
+    },
+    {
+      "asserted": true,
+      "id": "relation/2db567e13aae78859635",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/coscine/describe",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/upload"
+    },
+    {
+      "asserted": true,
       "id": "relation/2e7a7d84e8d94b63fc3e",
       "label": "contains",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
@@ -735,6 +835,36 @@
       ],
       "status": "Diagram mapping",
       "target": "diagram-cell/eiFgZNk86BmHCPwQhzBy-66"
+    },
+    {
+      "asserted": true,
+      "id": "relation/307756eacb48cf34682c",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/reuse"
+    },
+    {
+      "asserted": true,
+      "id": "relation/31b5a9f66d09be85e030",
+      "label": "addressed by workflow",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan",
+      "source": "use-case/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "workflow/inspect-results"
+    },
+    {
+      "asserted": true,
+      "id": "relation/31c7c4863f3fef75ab0a",
+      "label": "uses service",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "service/coscine"
     },
     {
       "asserted": true,
@@ -819,6 +949,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/390c2a68b8d353594bf4",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/radar/upload",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/review"
+    },
+    {
+      "asserted": true,
       "id": "relation/393ea0d22e48615073c7",
       "label": "has binding",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasBinding",
@@ -852,6 +992,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/39bab6a8e1abf3db0d11",
+      "label": "identifies selected snapshot",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/coscine/reuse",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "dataset/recorded-snapshot"
+    },
+    {
+      "asserted": true,
       "id": "relation/3b4a1fb797d79332badb",
       "label": "has binding",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasBinding",
@@ -879,6 +1029,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "artifact/simulation-images"
+    },
+    {
+      "asserted": true,
+      "id": "relation/3caea6b6d3dfda378c2c",
+      "label": "packages snapshot",
+      "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "source": "artifact/publication-package",
+      "sourceDiagramIds": [],
+      "status": "Source",
+      "target": "dataset/recorded-snapshot"
     },
     {
       "asserted": true,
@@ -1063,6 +1223,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/45e4c1e1b84d1e7ae390",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/publish"
+    },
+    {
+      "asserted": true,
       "id": "relation/462e233a6aee01bb9028",
       "label": "in file",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile",
@@ -1099,6 +1269,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/48384e77ddbc7b971012",
+      "label": "publication input",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/publication-package"
+    },
+    {
+      "asserted": true,
       "id": "relation/49003afb4440b3b6a89d",
       "label": "has parameter",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter",
@@ -1108,6 +1288,16 @@
       ],
       "status": "Diagram mapping",
       "target": "diagram-cell/gINPJ2q_6kqyxV_ifaUd-33"
+    },
+    {
+      "asserted": true,
+      "id": "relation/498081eb217a6d1ee082",
+      "label": "addressed by workflow",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan",
+      "source": "use-case/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "workflow/manage-data"
     },
     {
       "asserted": true,
@@ -1177,6 +1367,26 @@
     },
     {
       "asserted": true,
+      "id": "relation/4e53e15ba72c253f937a",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/project"
+    },
+    {
+      "asserted": true,
+      "id": "relation/50e3ca26b155705cf6f3",
+      "label": "includes recorded metrics",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "dataset/recorded-snapshot",
+      "sourceDiagramIds": [],
+      "status": "Source",
+      "target": "artifact/recorded-metrics"
+    },
+    {
+      "asserted": true,
       "id": "relation/51d2efaeaa386d9416b1",
       "label": "represents",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#represents",
@@ -1186,6 +1396,26 @@
       ],
       "status": "Diagram mapping",
       "target": "diagram-cell/gINPJ2q_6kqyxV_ifaUd-33"
+    },
+    {
+      "asserted": true,
+      "id": "relation/52fefa190e431f36ff73",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/radar/describe",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/upload"
+    },
+    {
+      "asserted": true,
+      "id": "relation/53449430396bd04c5bbf",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/coscine/check",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/reuse"
     },
     {
       "asserted": true,
@@ -1211,6 +1441,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/542bcded25fa851d2dcc",
+      "label": "addressed by workflow",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan",
+      "source": "use-case/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "workflow/publish-radar"
+    },
+    {
+      "asserted": true,
       "id": "relation/54a1d794f058a0b2277a",
       "label": "reference for configuration",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents",
@@ -1231,13 +1471,13 @@
     },
     {
       "asserted": true,
-      "id": "relation/5750dae8b49499ada162",
-      "label": "saved metric evidence",
+      "id": "relation/56d70e214a56470bcfa2",
+      "label": "expected dataset",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-      "source": "artifact/saved-run",
+      "source": "step/coscine/reuse",
       "sourceDiagramIds": [],
-      "status": "Repository mapping",
-      "target": "artifact/simulation-metrics"
+      "status": "Documented plan",
+      "target": "coscine/resource"
     },
     {
       "asserted": true,
@@ -1332,6 +1572,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/5ceef9d9b5c57bcac71b",
+      "label": "has input",
+      "predicate": "http://purl.obolibrary.org/obo/RO_0002233",
+      "source": "run/verified-inspection",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "artifact/recorded-metrics"
+    },
+    {
+      "asserted": true,
       "id": "relation/5d1ba7f015186506305a",
       "label": "reads recorded output",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
@@ -1349,6 +1599,36 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-1/mesh.NPB"
+    },
+    {
+      "asserted": true,
+      "id": "relation/5df6eda8c0bd1a167712",
+      "label": "expected input",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/coscine/upload",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "dataset/recorded-snapshot"
+    },
+    {
+      "asserted": true,
+      "id": "relation/5e1cf23222b60e1170e0",
+      "label": "selected snapshot",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "dataset/recorded-snapshot"
+    },
+    {
+      "asserted": true,
+      "id": "relation/5e1deb93f58a8d4a3ae7",
+      "label": "used notebook",
+      "predicate": "http://www.w3.org/ns/prov#used",
+      "source": "run/verified-inspection",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "notebook/inspection"
     },
     {
       "asserted": false,
@@ -1428,6 +1708,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/62f2ff71e92bb816c5f8",
+      "label": "includes evaluation",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "dataset/recorded-snapshot",
+      "sourceDiagramIds": [],
+      "status": "Source",
+      "target": "artifact/evaluation-report"
+    },
+    {
+      "asserted": true,
       "id": "relation/6349bd4a3bf8364a5b54",
       "label": "in file",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile",
@@ -1445,6 +1735,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "artifact/baseline"
+    },
+    {
+      "asserted": true,
+      "id": "relation/65ac7ab991ee6b0ed962",
+      "label": "realizes analysis method",
+      "predicate": "http://w3id.org/nfdi4ing/metadata4ing#realizesMethod",
+      "source": "run/verified-inspection",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "method/recorded-analysis"
     },
     {
       "asserted": true,
@@ -1562,6 +1862,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/6e0767aa24bd9dcaa919",
+      "label": "expected deliverable",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "coscine/resource"
+    },
+    {
+      "asserted": true,
       "id": "relation/6f557f5f8cd8aa2e02c8",
       "label": "has binding",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasBinding",
@@ -1579,6 +1889,26 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-1/fluids.air.n"
+    },
+    {
+      "asserted": true,
+      "id": "relation/706ee1f175bb121d6ac0",
+      "label": "uses service",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "service/jupyter"
+    },
+    {
+      "asserted": true,
+      "id": "relation/714f4d495f7fc748adf1",
+      "label": "recorded analysis output",
+      "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+      "source": "artifact/inspection-regression",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "run/verified-inspection"
     },
     {
       "asserted": true,
@@ -1645,6 +1975,16 @@
       ],
       "status": "Proposed",
       "target": "artifact/experimental-metrics"
+    },
+    {
+      "asserted": true,
+      "id": "relation/7682eb7b418bca15819e",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "notebook-section/inspection/stage-1"
     },
     {
       "asserted": true,
@@ -1723,6 +2063,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/7c10359355b82c35cecc",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/radar/review",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/publish"
+    },
+    {
+      "asserted": true,
       "id": "relation/7c4e7383c39d44d319bd",
       "label": "in file",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile",
@@ -1798,6 +2148,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/81e4047a29b36d64ff30",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "notebook-section/inspection/stage-2"
+    },
+    {
+      "asserted": true,
       "id": "relation/81e46927f06ed3a5b3d0",
       "label": "source",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sourceArtifact",
@@ -1827,6 +2187,26 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "file/parameters_2.json"
+    },
+    {
+      "asserted": true,
+      "id": "relation/831e09e5b1ea1ae82eb7",
+      "label": "derived from saved metrics",
+      "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "source": "artifact/evaluation-report",
+      "sourceDiagramIds": [],
+      "status": "Source",
+      "target": "artifact/recorded-metrics"
+    },
+    {
+      "asserted": true,
+      "id": "relation/842bf4ffd415a2d26098",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/describe"
     },
     {
       "asserted": true,
@@ -1989,6 +2369,26 @@
     },
     {
       "asserted": true,
+      "id": "relation/8c0f749ce62d36d20037",
+      "label": "uses service",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "service/radar"
+    },
+    {
+      "asserted": true,
+      "id": "relation/8c7056ab84e9f56afd87",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "notebook-section/inspection/stage-3"
+    },
+    {
+      "asserted": true,
       "id": "relation/8db1d7351fa7757aee15",
       "label": "maps to diagram quantity",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#represents",
@@ -2059,6 +2459,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/917f19a3ec6257483afb",
+      "label": "uses proposed profile",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/coscine/describe",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "profile/coscine"
+    },
+    {
+      "asserted": true,
       "id": "relation/91cde89df3c983be16a0",
       "label": "uses",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesModel",
@@ -2093,6 +2503,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/92827c511f8c2a8436fc",
+      "label": "evaluation deliverable",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/evaluation-report"
+    },
+    {
+      "asserted": true,
       "id": "relation/928d74bb12960c9db329",
       "label": "in file",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile",
@@ -2120,6 +2540,26 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "file/parameters_1.json"
+    },
+    {
+      "asserted": true,
+      "id": "relation/93b2d5539e12c550df4f",
+      "label": "intended role",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona",
+      "source": "use-case/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "persona/benchmark-developer"
+    },
+    {
+      "asserted": true,
+      "id": "relation/965730327b42d9e422d8",
+      "label": "has output",
+      "predicate": "http://purl.obolibrary.org/obo/RO_0002234",
+      "source": "run/verified-inspection",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "artifact/inspection-regression"
     },
     {
       "asserted": true,
@@ -2170,6 +2610,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/98c004492b9d4f829b6a",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/coscine/project",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/describe"
+    },
+    {
+      "asserted": true,
       "id": "relation/9953943d586a71734c49",
       "label": "accepts package",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
@@ -2177,6 +2627,16 @@
       "sourceDiagramIds": [],
       "status": "Optional; upload unverified",
       "target": "artifact/ro-crate"
+    },
+    {
+      "asserted": true,
+      "id": "relation/9ce80f4eeb82f181fd77",
+      "label": "dataset deliverable",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "radar/deposit"
     },
     {
       "asserted": true,
@@ -2298,6 +2758,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/a2ab3df19bbcac579c87",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/describe"
+    },
+    {
+      "asserted": true,
       "id": "relation/a340c8628cd0189438b8",
       "label": "has binding",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasBinding",
@@ -2347,6 +2817,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-1/domain.b"
+    },
+    {
+      "asserted": true,
+      "id": "relation/a7587d8ad7723a29843a",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/upload"
     },
     {
       "asserted": true,
@@ -2460,6 +2940,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/b098d6e18e109c212b73",
+      "label": "expected storage destination",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/coscine/upload",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "coscine/resource"
+    },
+    {
+      "asserted": true,
       "id": "relation/b0f09499a53d47b7dd7b",
       "label": "stored in",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sourceArtifact",
@@ -2467,6 +2957,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "file/parameters_1.json"
+    },
+    {
+      "asserted": true,
+      "id": "relation/b19ea24e2c87c8245095",
+      "label": "intended role",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona",
+      "source": "use-case/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "persona/software-user"
     },
     {
       "asserted": false,
@@ -2655,6 +3155,16 @@
       "target": "file/parameters_1.json"
     },
     {
+      "asserted": true,
+      "id": "relation/bad350a70e89ab7d6eb7",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/check"
+    },
+    {
       "asserted": false,
       "id": "relation/bb47413b2e0db9910597",
       "label": "has measurement unit",
@@ -2711,6 +3221,16 @@
       "target": "diagram-cell/TBgv5Hgd8a8wxE1-uLRW-32"
     },
     {
+      "asserted": true,
+      "id": "relation/bd4c410768f1d142e962",
+      "label": "documented in report",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents",
+      "source": "notebook-section/inspection/stage-5",
+      "sourceDiagramIds": [],
+      "status": "Implemented",
+      "target": "artifact/evaluation-report"
+    },
+    {
       "asserted": false,
       "id": "relation/bd7fb3cf170118bd48ad",
       "label": "relation to review",
@@ -2722,6 +3242,16 @@
       ],
       "status": "Proposed",
       "target": "diagram-cell/eiFgZNk86BmHCPwQhzBy-54"
+    },
+    {
+      "asserted": true,
+      "id": "relation/be4088589e3e9731a01c",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "notebook-section/inspection/stage-4"
     },
     {
       "asserted": true,
@@ -2910,6 +3440,16 @@
       "target": "binding/configuration-3/initial_condition.bubble_radius"
     },
     {
+      "asserted": true,
+      "id": "relation/ce7123c9693534af3151",
+      "label": "saved metric evidence",
+      "predicate": "http://purl.obolibrary.org/obo/RO_0002234",
+      "source": "artifact/saved-run",
+      "sourceDiagramIds": [],
+      "status": "Repository mapping",
+      "target": "artifact/simulation-metrics"
+    },
+    {
       "asserted": false,
       "id": "relation/cf8f56b6bfc9a4bdf1e7",
       "label": "relation to review",
@@ -2986,6 +3526,16 @@
       ],
       "status": "Proposed",
       "target": "software/solver"
+    },
+    {
+      "asserted": true,
+      "id": "relation/d292c38b652575040b99",
+      "label": "expected input",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/radar/upload",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/publication-package"
     },
     {
       "asserted": true,
@@ -3091,6 +3641,16 @@
       "target": "file/parameters_3.json"
     },
     {
+      "asserted": true,
+      "id": "relation/d74a5270605b3122de63",
+      "label": "expected publication",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/radar/publish",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "radar/published-dataset"
+    },
+    {
       "asserted": false,
       "id": "relation/d751daf921388d0300e0",
       "label": "relation to review",
@@ -3144,6 +3704,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-1/solver.maxAlphaCo"
+    },
+    {
+      "asserted": true,
+      "id": "relation/dc9a63881f222e5eb65c",
+      "label": "expected deposit",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/radar/upload",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "radar/deposit"
     },
     {
       "asserted": true,
@@ -3315,6 +3885,16 @@
       "target": "file/parameters_3.json"
     },
     {
+      "asserted": true,
+      "id": "relation/e71d78159bc5d0c38898",
+      "label": "reviews package",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/radar/select",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/publication-package"
+    },
+    {
       "asserted": false,
       "id": "relation/e7ea0caeff59e29b5223",
       "label": "relation to review",
@@ -3405,6 +3985,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/eecfcc5b7d546ca8f33e",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "notebook-section/inspection/stage-5"
+    },
+    {
+      "asserted": true,
       "id": "relation/ef66cb5b6961674c6367",
       "label": "has binding",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasBinding",
@@ -3445,6 +4035,16 @@
       "sourceDiagramIds": [],
       "status": "Repository mapping",
       "target": "diagram-cell/TBgv5Hgd8a8wxE1-uLRW-5"
+    },
+    {
+      "asserted": true,
+      "id": "relation/f17c0dfb8b7a2f091f02",
+      "label": "uses metadata XML",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/radar/describe",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/radar-metadata"
     },
     {
       "asserted": true,
@@ -3519,6 +4119,16 @@
       "target": "diagram-cell/gINPJ2q_6kqyxV_ifaUd-30"
     },
     {
+      "asserted": true,
+      "id": "relation/f7ab8749067ed6231aab",
+      "label": "intended role",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona",
+      "source": "use-case/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "persona/vv-engineer"
+    },
+    {
       "asserted": false,
       "id": "relation/f7bc41ebcea4352b3daf",
       "label": "relation to review",
@@ -3530,6 +4140,16 @@
       ],
       "status": "Proposed",
       "target": "diagram-cell/TBgv5Hgd8a8wxE1-uLRW-7"
+    },
+    {
+      "asserted": true,
+      "id": "relation/f8aad57062cf88e9cd9f",
+      "label": "next planned step",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+      "source": "step/radar/select",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/radar/describe"
     },
     {
       "asserted": true,
@@ -3585,6 +4205,26 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "configuration/2"
+    },
+    {
+      "asserted": true,
+      "id": "relation/fcdbc1f0b56d90e17d1f",
+      "label": "employed Python environment",
+      "predicate": "http://w3id.org/nfdi4ing/metadata4ing#hasEmployedTool",
+      "source": "run/verified-inspection",
+      "sourceDiagramIds": [],
+      "status": "Recorded verification",
+      "target": "software/inspection-environment"
+    },
+    {
+      "asserted": true,
+      "id": "relation/fd01ec0611fe772e242b",
+      "label": "includes planned stage",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "step/coscine/upload"
     },
     {
       "asserted": true,
@@ -3674,6 +4314,25 @@
         "hs:Artifact"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/case-file"
+    },
+    {
+      "definition": "Portable report over the committed inspection tables. Baseline regression is distinct from experimental validation.",
+      "displayType": "Research artifact · cr:FileObject",
+      "id": "artifact/evaluation-report",
+      "kind": "Artifact",
+      "label": "Evaluation report",
+      "sources": [
+        {
+          "label": "Read the evaluation report",
+          "url": "data/lifecycle/evaluation-report.html"
+        }
+      ],
+      "status": "Prepared locally",
+      "types": [
+        "cr:FileObject",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/evaluation-report"
     },
     {
       "definition": "Experimental images in the primary process model of Validation.drawio. This occurrence retains its own identity and does not establish an executed experiment.",
@@ -3789,6 +4448,45 @@
         "hs:Artifact"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/mesh"
+    },
+    {
+      "definition": "Deterministic ZIP with the recorded snapshot, notebook, evaluation report, provenance and draft deposit metadata.",
+      "displayType": "Research artifact · cr:FileObject",
+      "id": "artifact/publication-package",
+      "kind": "Dataset",
+      "label": "Publication package",
+      "lifecycleState": "prepared",
+      "sources": [
+        {
+          "label": "Download the dataset package",
+          "url": "data/lifecycle/hele-shaw-recorded-results.zip"
+        }
+      ],
+      "status": "Prepared locally",
+      "types": [
+        "cr:FileObject",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/publication-package"
+    },
+    {
+      "definition": "The separate metadata import file; the user reports importing it. This does not establish file upload or publication.",
+      "displayType": "Research artifact · cr:FileObject",
+      "id": "artifact/radar-metadata",
+      "kind": "Artifact",
+      "label": "RADAR metadata XML",
+      "sources": [
+        {
+          "label": "Download RADAR XML metadata",
+          "url": "data/lifecycle/radar-metadata.xml"
+        }
+      ],
+      "status": "XML import reported by user",
+      "types": [
+        "cr:FileObject",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/radar-metadata"
     },
     {
       "definition": "The three rounded metric rows transcribed by code from the committed walkthrough. Phase fraction, continuity error and wall time remain missing for all three configurations; the baseline is never used to fill these gaps.",
@@ -5526,6 +6224,49 @@
         "hs:Configuration"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#configuration/3"
+    },
+    {
+      "definition": "Project creation succeeded on 29 November 2026, but Web storage has 0 GB allocated. The JARDS application is an unsubmitted draft pending PI qualification, institute and NFDI4ING participation details. No storage resource or upload exists yet.",
+      "displayType": "Expected dataset · dcat:Dataset",
+      "id": "coscine/resource",
+      "kind": "Dataset",
+      "label": "Coscine resource (planned)",
+      "lifecycleState": "planned",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Blocked by storage allocation",
+      "types": [
+        "dcat:Dataset",
+        "hs:StorageResource",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#coscine/resource"
+    },
+    {
+      "definition": "Three configurations, recorded metrics and figures, baseline criteria and provenance. Nine missing measurements remain missing; no fresh solver execution.",
+      "id": "dataset/recorded-snapshot",
+      "kind": "Dataset",
+      "label": "Recorded results snapshot",
+      "lifecycleState": "prepared",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "File inventory and SHA-256 checksums",
+          "url": "data/lifecycle/manifest.json"
+        }
+      ],
+      "status": "Prepared locally",
+      "types": [
+        "dcat:Dataset",
+        "hs:DatasetSnapshot",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#dataset/recorded-snapshot"
     },
     {
       "definition": "flow-rate in the primary process model of Validation.drawio. This occurrence retains its own identity and does not establish an executed experiment.",
@@ -8562,6 +9303,24 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/comparison"
     },
     {
+      "definition": "Read saved values, preserve missing measurements, apply the recorded baseline criteria and inspect sensitivity cases.",
+      "id": "method/recorded-analysis",
+      "kind": "Method",
+      "label": "Compare recorded benchmark metrics",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Implemented",
+      "types": [
+        "m4i:Method"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/recorded-analysis"
+    },
+    {
       "definition": "final_number_of_fingers counts endpoints after alpha-field thresholding and skeletonisation. Saved configuration values are 15, 28, and 16.",
       "diagramRole": "primary-process-model",
       "id": "metric/fingers",
@@ -8894,6 +9653,120 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#notebook/walkthrough"
     },
     {
+      "definition": "Betty workflow persona; no individual identity or attribution is implied.",
+      "id": "persona/benchmark-developer",
+      "kind": "Concept",
+      "label": "Benchmark developer",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "prov:Role"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#persona/benchmark-developer"
+    },
+    {
+      "definition": "Betty workflow persona; no individual identity or attribution is implied.",
+      "id": "persona/software-user",
+      "kind": "Concept",
+      "label": "Software user",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "prov:Role"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#persona/software-user"
+    },
+    {
+      "definition": "Betty workflow persona; no individual identity or attribution is implied.",
+      "id": "persona/vv-engineer",
+      "kind": "Concept",
+      "label": "V&V engineer",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "prov:Role"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#persona/vv-engineer"
+    },
+    {
+      "definition": "Local SHACL profile and example metadata, ready for review/adaptation in Coscine. Not installed in a Coscine resource.",
+      "id": "profile/coscine",
+      "kind": "Artifact",
+      "label": "Hele-Shaw metadata profile",
+      "sources": [
+        {
+          "label": "Download the proposed SHACL profile",
+          "url": "data/lifecycle/coscine-profile.ttl"
+        }
+      ],
+      "status": "Prepared locally",
+      "types": [
+        "cr:FileObject",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#profile/coscine"
+    },
+    {
+      "definition": "On 29 November 2026 the user reported importing the prepared XML and supplied this dataset URL. Tracked as a draft pending confirmation of review and publication. File upload and a publication DOI remain unverified; access may require RADAR login and workspace permissions.",
+      "displayType": "Research artifact · dcat:Dataset",
+      "id": "radar/deposit",
+      "kind": "Dataset",
+      "label": "Hele-Shaw dataset in RADAR4ING",
+      "lifecycleState": "draft",
+      "sourceAction": "open the Hele-Shaw dataset in RADAR4ING",
+      "sources": [
+        {
+          "label": "Open our RADAR dataset",
+          "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
+        },
+        {
+          "label": "Recorded deposit status",
+          "url": "data/lifecycle/radar-deposit-status.json"
+        }
+      ],
+      "status": "Dataset link and XML import reported by user",
+      "types": [
+        "dcat:Dataset",
+        "hs:Deposit",
+        "prov:Entity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/deposit"
+    },
+    {
+      "definition": "Expected citable outcome after curator approval. No DOI or publication is asserted.",
+      "id": "radar/published-dataset",
+      "kind": "Dataset",
+      "label": "Published dataset (planned)",
+      "lifecycleState": "not-published",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Not published",
+      "types": [
+        "schema:Dataset"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#radar/published-dataset"
+    },
+    {
       "definition": "Pinned source repository for the implemented simulation and saved evidence.",
       "id": "repository",
       "kind": "Repository",
@@ -8910,6 +9783,97 @@
         "schema:SoftwareSourceCode"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#repository"
+    },
+    {
+      "definition": "The repository records an authenticated five-cell analysis on 2026-10-25. This activity is separate from the original solver run; no new execution is claimed.",
+      "id": "run/verified-inspection",
+      "kind": "Run",
+      "label": "Recorded Jupyter analysis run",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Recorded execution evidence",
+          "url": "jupyter-validation.json"
+        }
+      ],
+      "status": "Recorded verification",
+      "types": [
+        "m4i:ProcessingStep",
+        "prov:Activity"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#run/verified-inspection"
+    },
+    {
+      "definition": "Research service used by the corresponding workflow plan.",
+      "id": "service/coscine",
+      "kind": "Tool",
+      "label": "Coscine",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Coscine",
+          "url": "https://nfdi4ing.de/coscine/"
+        }
+      ],
+      "status": "Service documented",
+      "types": [
+        "schema:Service"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#service/coscine"
+    },
+    {
+      "definition": "Research service used by the corresponding workflow plan.",
+      "id": "service/jupyter",
+      "kind": "Tool",
+      "label": "NFDI4Ing Jupyter Service",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "NFDI4Ing Jupyter Service",
+          "url": "https://jupyter.nfdi4ing.de/"
+        }
+      ],
+      "status": "Service documented",
+      "types": [
+        "schema:Service"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#service/jupyter"
+    },
+    {
+      "definition": "Research service used by the corresponding workflow plan.",
+      "id": "service/radar",
+      "kind": "Tool",
+      "label": "RADAR4ING",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "RADAR4ING",
+          "url": "https://nfdi4ing.de/radar/"
+        }
+      ],
+      "status": "Service documented",
+      "types": [
+        "schema:Service"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#service/radar"
+    },
+    {
+      "definition": "Recorded Hub execution: Python 3.13.11, NumPy 2.3.5, pandas 2.3.3 and Matplotlib 3.10.8. Separate from the OpenFOAM solver environment.",
+      "id": "software/inspection-environment",
+      "kind": "Tool",
+      "label": "Verified Python analysis environment",
+      "sources": [
+        {
+          "label": "Runtime versions and execution evidence",
+          "url": "jupyter-validation.json"
+        }
+      ],
+      "status": "Recorded verification",
+      "types": [
+        "m4i:Tool",
+        "schema:SoftwareApplication"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#software/inspection-environment"
     },
     {
       "definition": "OpenFOAM v2112 supplies the simulation framework.",
@@ -9037,6 +10001,101 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#source/validation-diagram"
     },
     {
+      "definition": "Download a sample, verify checksums and check collaborator access.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/coscine/check",
+      "kind": "Process",
+      "label": "Verify the handover",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/check"
+    },
+    {
+      "definition": "Review the supplied profile; describe configuration, software revision, file role and units.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/coscine/describe",
+      "kind": "Process",
+      "label": "Choose a metadata profile",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/describe"
+    },
+    {
+      "definition": "Create a project, obtain storage quota and check access before adding a resource.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/coscine/project",
+      "kind": "Process",
+      "label": "Set up collaboration",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/project"
+    },
+    {
+      "definition": "Record the actual resource PID and snapshot manifest, then open Jupyter or prepare publication.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/coscine/reuse",
+      "kind": "Process",
+      "label": "Reuse the stored snapshot",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/reuse"
+    },
+    {
+      "definition": "Upload the snapshot to an authorised resource and attach matching metadata.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/coscine/upload",
+      "kind": "Process",
+      "label": "Upload files and metadata",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/coscine/upload"
+    },
+    {
       "definition": "Experiment in the primary process model of Validation.drawio. This occurrence retains its own identity and does not establish an executed experiment.",
       "diagramRole": "primary-process-model",
       "id": "step/experiment",
@@ -9138,6 +10197,101 @@
         "hs:ProcessConcept"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/preparation"
+    },
+    {
+      "definition": "Confirm creators, dataset licence, title, related software and scientific description.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/radar/describe",
+      "kind": "Process",
+      "label": "Review publication metadata",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/describe"
+    },
+    {
+      "definition": "After approval, record the actual DOI and landing page in the atlas and cite the dataset.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/radar/publish",
+      "kind": "Process",
+      "label": "Link the published dataset",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/publish"
+    },
+    {
+      "definition": "Submit the prepared deposit and address feedback from RADAR4ING curators.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/radar/review",
+      "kind": "Process",
+      "label": "Submit for curator review",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/review"
+    },
+    {
+      "definition": "Select the recorded results package and review its scope and missing measurements.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/radar/select",
+      "kind": "Process",
+      "label": "Select a dataset snapshot",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/select"
+    },
+    {
+      "definition": "Sign in with NFDI4ING AAI; a curator must assign a workspace and suitable role.",
+      "displayType": "Planned action · hs:ProcessConcept",
+      "id": "step/radar/upload",
+      "kind": "Process",
+      "label": "Create and upload a dataset",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:ProcessConcept"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/radar/upload"
     },
     {
       "definition": "Compare fresh or saved simulation metrics/fields with the configuration 1 baseline; missing metric values are skipped.",
@@ -9309,6 +10463,120 @@
         "hs:Task"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#task/validation"
+    },
+    {
+      "definition": "An evaluation with traceable metrics, missing values and comparison decisions.",
+      "id": "use-case/inspect-results",
+      "kind": "Task",
+      "label": "How do mesh refinement and doubled flow rate change the recorded Hele-Shaw results?",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:UseCase"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#use-case/inspect-results"
+    },
+    {
+      "definition": "A verified storage resource, recorded PID and checksum manifest for reuse.",
+      "id": "use-case/manage-data",
+      "kind": "Task",
+      "label": "Can a colleague identify the exact configuration and files needed to continue the analysis?",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:UseCase"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#use-case/manage-data"
+    },
+    {
+      "definition": "A curator-approved dataset with a real DOI linked to the software and analysis.",
+      "id": "use-case/publish-radar",
+      "kind": "Task",
+      "label": "Can another researcher cite the evidence and reproduce the recorded comparisons?",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:UseCase"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#use-case/publish-radar"
+    },
+    {
+      "definition": "Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.",
+      "displayType": "Workflow plan · prov:Plan",
+      "id": "workflow/inspect-results",
+      "kind": "Plan",
+      "label": "Evaluate benchmark results in Jupyter",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:WorkflowPlan",
+        "prov:Plan"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/inspect-results"
+    },
+    {
+      "definition": "Describe a benchmark snapshot, store it with its metadata and hand it over to a collaborator.",
+      "displayType": "Workflow plan · prov:Plan",
+      "id": "workflow/manage-data",
+      "kind": "Plan",
+      "label": "Manage and hand over data in Coscine",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:WorkflowPlan",
+        "prov:Plan"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/manage-data"
+    },
+    {
+      "definition": "Turn the selected results and evaluation into a reviewed, citable data publication.",
+      "displayType": "Workflow plan · prov:Plan",
+      "id": "workflow/publish-radar",
+      "kind": "Plan",
+      "label": "Publish a benchmark dataset in RADAR4ING",
+      "navigation": "explore",
+      "sources": [
+        {
+          "label": "Betty workflow implementation and service guidance",
+          "url": "data/lifecycle/guide.html"
+        }
+      ],
+      "status": "Documented plan",
+      "types": [
+        "hs:WorkflowPlan",
+        "prov:Plan"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/publish-radar"
     }
   ],
   "meta": {
@@ -9370,7 +10638,7 @@
     ],
     "sourceManifestSha256": "76f2e26c8cb0d4b5b0c97c80b7b65bb42a6585b23cc749466c8b9824785aa0b2",
     "title": "Hele-Shaw semantic atlas",
-    "triples": 5085,
+    "triples": 5868,
     "variableCount": 30,
     "version": "1.0.0-review"
   },
@@ -9627,19 +10895,6 @@
   },
   "services": [
     {
-      "id": "mvp",
-      "logos": [],
-      "name": "Model Validation Platform",
-      "serviceName": "NFDI4Ing Model Validation Platform",
-      "status": "Repository integration documented",
-      "summary": "The example follows the platform instance-repository layout and benchmark contract; registration is documented by the repository.",
-      "url": "https://github.com/Simulation-Benchmarks/NFDI4IngModelValidationPlatform",
-      "workflowSlugs": [
-        "prepare-simulate",
-        "check-reproducibility"
-      ]
-    },
-    {
       "id": "jupyter",
       "launchUrl": "https://jupyter-nfdi.tik.uni-stuttgart.de/hub/user-redirect/lab/workspaces/hele-shaw-inspection/tree/work/hele-shaw-cells-example/docs/semantic/notebooks/inspect_results.ipynb",
       "logos": [],
@@ -9655,225 +10910,29 @@
       ]
     },
     {
-      "id": "rohub",
-      "logos": [],
-      "name": "ROHub",
-      "serviceName": "ROHub service",
-      "status": "Optional; upload unverified",
-      "summary": "Upload and query scripts are supplied. No successful upload identifier is recorded in the inspected sources.",
-      "url": "https://www.rohub.org/",
+      "id": "coscine",
+      "name": "Coscine",
+      "serviceName": "Coscine",
+      "status": "Project created; upload blocked by 0 GB storage allocation",
+      "summary": "Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.",
+      "url": "https://coscine.rwth-aachen.de/",
       "workflowSlugs": [
-        "package-share"
+        "manage-data"
+      ]
+    },
+    {
+      "id": "radar",
+      "name": "RADAR4ING",
+      "serviceName": "RADAR4ING",
+      "status": "Dataset link available; XML import reported by user",
+      "summary": "Open the Hele-Shaw dataset record in RADAR4ING. Login and workspace permissions may be required. File upload, review and publication are not yet verified; no dataset DOI is recorded.",
+      "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6",
+      "workflowSlugs": [
+        "publish-radar"
       ]
     }
   ],
   "workflows": [
-    {
-      "actions": [
-        {
-          "label": "Read saved walkthrough",
-          "url": "notebooks/Simulation_Walkthrough.html#run-simulation"
-        },
-        {
-          "label": "View source notebook",
-          "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/notebooks/Simulation_Walkthrough.ipynb"
-        }
-      ],
-      "caveat": "The site presents source and saved-run evidence; it does not execute the solver.",
-      "edges": [
-        {
-          "asserted": true,
-          "id": "relation/25272ab197ba6bb1a90c",
-          "label": "employed solver",
-          "predicate": "http://w3id.org/nfdi4ing/metadata4ing#hasEmployedTool",
-          "source": "artifact/saved-run",
-          "sourceDiagramIds": [],
-          "status": "Saved evidence",
-          "target": "software/solver"
-        },
-        {
-          "asserted": true,
-          "id": "relation/748e521ff1795c681291",
-          "label": "uses mesh",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/simulation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/mesh"
-        },
-        {
-          "asserted": true,
-          "id": "relation/7b3ddbe6f922a27f956c",
-          "label": "uses solver",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesTool",
-          "source": "step/simulation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "software/solver"
-        },
-        {
-          "asserted": true,
-          "id": "relation/80d643b0bad47e4fb70a",
-          "label": "uses configuration",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/preparation",
-          "sourceDiagramIds": [],
-          "status": "Source",
-          "target": "configuration/3"
-        },
-        {
-          "asserted": true,
-          "id": "relation/8a9e7a205e48c31818b8",
-          "label": "implements model",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesModel",
-          "source": "step/simulation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "model"
-        },
-        {
-          "asserted": true,
-          "id": "relation/8e1697e4b6e7db8b9172",
-          "label": "generates mesh",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/preparation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/mesh"
-        },
-        {
-          "asserted": true,
-          "id": "relation/a0959695c385e6afc9c2",
-          "label": "writes fields",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/simulation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/simulation-fields"
-        },
-        {
-          "asserted": true,
-          "id": "relation/bc155728306353284d1c",
-          "label": "uses configuration",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/preparation",
-          "sourceDiagramIds": [],
-          "status": "Source",
-          "target": "configuration/1"
-        },
-        {
-          "asserted": true,
-          "id": "relation/d39cd323b47f8e89ac0a",
-          "label": "renders case",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/preparation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/rendered-case"
-        },
-        {
-          "asserted": true,
-          "id": "relation/df0de451d5ba661c77ee",
-          "label": "uses case",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/simulation",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/rendered-case"
-        },
-        {
-          "asserted": true,
-          "id": "relation/f9a7e15c7872300c227b",
-          "label": "uses configuration",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/preparation",
-          "sourceDiagramIds": [],
-          "status": "Source",
-          "target": "configuration/2"
-        },
-        {
-          "asserted": true,
-          "id": "relation/4aac8363b5848984744d",
-          "label": "softwareRequirements",
-          "predicate": "https://schema.org/softwareRequirements",
-          "source": "software/solver",
-          "sourceDiagramIds": [
-            "TBgv5Hgd8a8wxE1-uLRW-20"
-          ],
-          "status": "Diagram mapping",
-          "target": "software/openfoam"
-        }
-      ],
-      "entities": [
-        "configuration/1",
-        "configuration/2",
-        "configuration/3",
-        "step/preparation",
-        "artifact/mesh",
-        "artifact/rendered-case",
-        "model",
-        "software/openfoam",
-        "software/solver",
-        "step/simulation",
-        "artifact/simulation-fields",
-        "artifact/saved-run"
-      ],
-      "graphKey": "diagram/prepare-simulate",
-      "previewUrl": "notebooks/Simulation_Walkthrough.html#run-simulation",
-      "slug": "prepare-simulate",
-      "stages": [
-        {
-          "entities": [
-            "configuration/1",
-            "configuration/2",
-            "configuration/3"
-          ],
-          "id": "configure",
-          "summary": "Reference, refined mesh, or doubled flow rate.",
-          "title": "Choose parameters"
-        },
-        {
-          "entities": [
-            "step/preparation",
-            "artifact/mesh",
-            "artifact/rendered-case"
-          ],
-          "id": "prepare",
-          "summary": "Generate meshes and bind templates.",
-          "title": "Prepare the case"
-        },
-        {
-          "entities": [
-            "model",
-            "software/openfoam",
-            "software/solver"
-          ],
-          "id": "model",
-          "summary": "Connect equations to the OpenFOAM implementation.",
-          "title": "Use the model"
-        },
-        {
-          "entities": [
-            "step/simulation"
-          ],
-          "id": "simulate",
-          "summary": "The runner invokes the custom solver.",
-          "title": "Run the simulation"
-        },
-        {
-          "entities": [
-            "artifact/simulation-fields",
-            "artifact/saved-run"
-          ],
-          "id": "fields",
-          "summary": "Saved notebook evidence records the produced fields.",
-          "title": "Inspect field output"
-        }
-      ],
-      "summary": "Follow three parameter configurations into meshes, OpenFOAM cases, and solver fields.",
-      "title": "Prepare and simulate",
-      "useCaseAction": "prepare and run the three Hele-Shaw parameter configurations"
-    },
     {
       "actions": [
         {
@@ -9896,8 +10955,22 @@
         {
           "label": "View Python source",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/main/docs/semantic/notebooks/inspect_results.py"
+        },
+        {
+          "label": "Read or save evaluation report",
+          "url": "data/lifecycle/evaluation-report.html"
         }
       ],
+      "artifacts": [
+        {
+          "id": "artifact/evaluation-report",
+          "label": "Evaluation report",
+          "status": "Prepared report over recorded results",
+          "type": "cr:FileObject",
+          "url": "data/lifecycle/evaluation-report.html"
+        }
+      ],
+      "betty": "Prepare & Execute; Visualize & Compare (slide 6, stations 4–5).",
       "caveat": "Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.",
       "edges": [
         {
@@ -9939,6 +11012,16 @@
           "sourceDiagramIds": [],
           "status": "Source",
           "target": "notebook-section/inspection/stage-5"
+        },
+        {
+          "asserted": true,
+          "id": "relation/bd4c410768f1d142e962",
+          "label": "documented in report",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents",
+          "source": "notebook-section/inspection/stage-5",
+          "sourceDiagramIds": [],
+          "status": "Implemented",
+          "target": "artifact/evaluation-report"
         }
       ],
       "entities": [
@@ -9946,12 +11029,18 @@
         "notebook-section/inspection/stage-2",
         "notebook-section/inspection/stage-3",
         "notebook-section/inspection/stage-4",
-        "notebook-section/inspection/stage-5"
+        "notebook-section/inspection/stage-5",
+        "artifact/evaluation-report"
       ],
       "graphKey": "diagram/inspect-results",
+      "handover": "Download the evaluation report and dataset package, then use Coscine for collaboration or RADAR4ING for publication.",
       "launchUrl": "https://jupyter-nfdi.tik.uni-stuttgart.de/hub/user-redirect/lab/workspaces/hele-shaw-inspection/tree/work/hele-shaw-cells-example/docs/semantic/notebooks/inspect_results.ipynb",
-      "note": "Each numbered stage opens its section in NFDI4Ing JupyterLab. Sign in and clone the example once using the setup guide. The saved reading view is available without an account.",
+      "note": "Each numbered stage opens its section in NFDI4Ing JupyterLab. Sign in and clone the example once using the setup guide. The saved reading view is available without an account. The report packages saved evidence; a fresh notebook execution remains separate from the original simulation run.",
+      "outcome": "An evaluation with traceable metrics, missing values and comparison decisions.",
+      "persona": "V&V engineer or software user",
       "previewUrl": "notebooks/inspect_results.html",
+      "question": "How do mesh refinement and doubled flow rate change the recorded Hele-Shaw results?",
+      "semanticId": "workflow/inspect-results",
       "setupUrl": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/main/docs/semantic/JUPYTER.md",
       "slug": "inspect-results",
       "stages": [
@@ -9989,312 +11078,375 @@
         },
         {
           "entities": [
-            "notebook-section/inspection/stage-5"
+            "notebook-section/inspection/stage-5",
+            "artifact/evaluation-report"
           ],
           "id": "inspection-5",
           "summary": "Plot saved scalar values and show six original figures; retain their source hashes.",
           "title": "Compare recorded outcomes and figures"
         }
       ],
+      "start": "Committed results for the reference, refined-mesh and doubled-flow configurations.",
       "summary": "Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.",
-      "title": "Inspect saved results with NFDI4Ing Jupyter",
+      "title": "Evaluate benchmark results in Jupyter",
       "useCaseAction": "compare saved Hele-Shaw results across mesh and flow-rate configurations"
     },
     {
       "actions": [
         {
-          "label": "Read saved walkthrough",
-          "url": "notebooks/Simulation_Walkthrough.html#regression-checks"
+          "label": "Read Coscine handover guide",
+          "url": "data/lifecycle/guide.html#coscine"
         },
         {
-          "label": "View source notebook",
-          "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/notebooks/Simulation_Walkthrough.ipynb"
+          "label": "Download dataset package",
+          "url": "data/lifecycle/hele-shaw-recorded-results.zip"
         }
       ],
-      "caveat": "Regression against a simulation baseline is not experiment-versus-simulation validation. Changed configurations are sensitivity cases.",
+      "artifacts": [
+        {
+          "id": "coscine/resource",
+          "label": "Coscine resource (planned)",
+          "status": "Expected artifact; storage allocation blocked",
+          "type": "dcat:Dataset",
+          "url": "data/lifecycle/guide.html#coscine"
+        }
+      ],
+      "betty": "Store & Document (slide 6, station 6).",
+      "caveat": "Upload blocked (29 November 2026): Coscine login and project creation succeeded, but the project has 0 GB of Web storage allocated. JARDS requires a PI with a PhD or equivalent qualification. The PI qualification/title, institute and NFDI4ING participation details remain unconfirmed, so the storage application is saved as a draft and has not been submitted. No dataset was uploaded and no storage resource PID is available.",
       "edges": [
         {
           "asserted": true,
-          "id": "relation/3e13dda9b5cdb617d743",
-          "label": "checks metrics",
+          "id": "relation/18e047ab0f01b79e5f9b",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/coscine/upload",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/coscine/check"
+        },
+        {
+          "asserted": true,
+          "id": "relation/2db567e13aae78859635",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/coscine/describe",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/coscine/upload"
+        },
+        {
+          "asserted": true,
+          "id": "relation/53449430396bd04c5bbf",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/coscine/check",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/coscine/reuse"
+        },
+        {
+          "asserted": true,
+          "id": "relation/56d70e214a56470bcfa2",
+          "label": "expected dataset",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+          "source": "step/coscine/reuse",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "coscine/resource"
+        },
+        {
+          "asserted": true,
+          "id": "relation/917f19a3ec6257483afb",
+          "label": "uses proposed profile",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/regression",
+          "source": "step/coscine/describe",
           "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/simulation-metrics"
+          "status": "Documented plan",
+          "target": "profile/coscine"
         },
         {
           "asserted": true,
-          "id": "relation/54a1d794f058a0b2277a",
-          "label": "reference for configuration",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents",
-          "source": "artifact/baseline",
+          "id": "relation/98c004492b9d4f829b6a",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/coscine/project",
           "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "configuration/1"
+          "status": "Documented plan",
+          "target": "step/coscine/describe"
         },
         {
           "asserted": true,
-          "id": "relation/5750dae8b49499ada162",
-          "label": "saved metric evidence",
+          "id": "relation/b098d6e18e109c212b73",
+          "label": "expected storage destination",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "artifact/saved-run",
+          "source": "step/coscine/upload",
           "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/simulation-metrics"
-        },
-        {
-          "asserted": true,
-          "id": "relation/b96050a1892b751cf652",
-          "label": "compares with baseline",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#comparesWith",
-          "source": "step/regression",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/baseline"
-        },
-        {
-          "asserted": true,
-          "id": "relation/f529b2dd46d16ece3f87",
-          "label": "reports differences",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/regression",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/regression-report"
-        },
-        {
-          "asserted": true,
-          "id": "relation/53518279929903a143f9",
-          "label": "has output",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/validation",
-          "sourceDiagramIds": [
-            "gINPJ2q_6kqyxV_ifaUd-3"
-          ],
-          "status": "Diagram mapping",
-          "target": "artifact/validation-metrics"
-        },
-        {
-          "asserted": true,
-          "id": "relation/f8ac2f63d68e709e4d9c",
-          "label": "is input of",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inputTo",
-          "source": "artifact/simulation-metrics",
-          "sourceDiagramIds": [
-            "ZY6PJmolS8cB0s2s886y-19"
-          ],
-          "status": "Diagram mapping",
-          "target": "step/validation"
+          "status": "Documented plan",
+          "target": "coscine/resource"
         }
       ],
       "entities": [
-        "configuration/1",
-        "artifact/baseline",
-        "artifact/simulation-metrics",
-        "artifact/saved-run",
-        "step/regression",
-        "artifact/regression-report",
-        "step/validation",
-        "artifact/validation-metrics"
+        "step/coscine/project",
+        "step/coscine/describe",
+        "profile/coscine",
+        "step/coscine/upload",
+        "step/coscine/check",
+        "step/coscine/reuse",
+        "coscine/resource"
       ],
-      "graphKey": "diagram/check-reproducibility",
-      "previewUrl": "notebooks/Simulation_Walkthrough.html#regression-checks",
-      "slug": "check-reproducibility",
+      "evidenceState": "blocked",
+      "graphKey": "diagram/manage-data",
+      "handover": "Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.",
+      "outcome": "A verified storage resource, recorded PID and checksum manifest for reuse.",
+      "persona": "Benchmark developer",
+      "previewUrl": "data/lifecycle/guide.html#coscine",
+      "question": "Can a colleague identify the exact configuration and files needed to continue the analysis?",
+      "semanticId": "workflow/manage-data",
+      "slug": "manage-data",
       "stages": [
         {
           "entities": [
-            "configuration/1",
-            "artifact/baseline"
+            "step/coscine/project"
           ],
-          "id": "reference",
-          "summary": "Configuration 1 is the regression reference.",
-          "title": "Select the reference"
+          "id": "coscine/project",
+          "summary": "Create a project, obtain storage quota and check access before adding a resource.",
+          "title": "Set up collaboration"
         },
         {
           "entities": [
-            "artifact/simulation-metrics",
-            "artifact/saved-run"
+            "step/coscine/describe",
+            "profile/coscine"
           ],
-          "id": "results",
-          "summary": "Use saved metrics or outputs from a separate fresh run.",
-          "title": "Choose result evidence"
+          "id": "coscine/describe",
+          "summary": "Review the supplied profile; describe configuration, software revision, file role and units.",
+          "title": "Choose a metadata profile"
         },
         {
           "entities": [
-            "step/regression"
+            "step/coscine/upload"
           ],
-          "id": "compare",
-          "summary": "The comparison script skips missing values.",
-          "title": "Compare with tolerances"
+          "id": "coscine/upload",
+          "summary": "Upload the snapshot to an authorised resource and attach matching metadata.",
+          "title": "Upload files and metadata"
         },
         {
           "entities": [
-            "artifact/regression-report"
+            "step/coscine/check"
           ],
-          "id": "report",
-          "summary": "Saved output includes passes, skips and sensitivity differences.",
-          "title": "Review outcomes"
+          "id": "coscine/check",
+          "summary": "Download a sample, verify checksums and check collaborator access.",
+          "title": "Verify the handover"
         },
         {
           "entities": [
-            "step/validation",
-            "artifact/validation-metrics"
+            "step/coscine/reuse",
+            "coscine/resource"
           ],
-          "id": "boundary",
-          "summary": "Experimental comparison remains a proposed extension.",
-          "title": "Keep validation distinct"
+          "id": "coscine/reuse",
+          "summary": "Record the actual resource PID and snapshot manifest, then open Jupyter or prepare publication.",
+          "title": "Reuse the stored snapshot"
         }
       ],
-      "summary": "Compare simulation results with the committed reference and inspect the saved pass, fail, and skip outcomes.",
-      "title": "Check reproducibility",
-      "useCaseAction": "check simulation results against the committed reference"
+      "start": "A selected snapshot of benchmark inputs, results and provenance.",
+      "summary": "Describe a benchmark snapshot, store it with its metadata and hand it over to a collaborator.",
+      "title": "Manage and hand over data in Coscine",
+      "useCaseAction": "manage and hand over a documented Hele-Shaw dataset"
     },
     {
       "actions": [
         {
-          "label": "Inspect saved RO-Crate output",
-          "url": "notebooks/Simulation_Walkthrough.html#ro-crate-inspection"
+          "label": "Open our RADAR dataset",
+          "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
         },
         {
-          "label": "Read ROHub guide",
-          "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/docs/rohub.md"
+          "label": "Read RADAR4ING upload guide",
+          "url": "data/lifecycle/guide.html#radar"
+        },
+        {
+          "label": "Download dataset package",
+          "url": "data/lifecycle/hele-shaw-recorded-results.zip"
         }
       ],
-      "caveat": "Local packaging is evidenced in the saved walkthrough. No successful ROHub upload is verified.",
+      "artifacts": [
+        {
+          "id": "radar/deposit",
+          "label": "Hele-Shaw dataset in RADAR4ING",
+          "status": "Dataset record available; publication unverified",
+          "type": "dcat:Dataset",
+          "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
+        }
+      ],
+      "betty": "Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.",
+      "caveat": "Dataset record available (29 November 2026): the user reports importing the prepared XML and supplied the linked RADAR record. Open our RADAR dataset below; login and workspace permissions may be required. File upload, curator approval and publication remain unverified. No dataset DOI has been recorded.",
       "edges": [
         {
           "asserted": true,
-          "id": "relation/03f5e5405564417a2d27",
-          "label": "writes RO-Crate",
+          "id": "relation/0f95f80149850d9f7989",
+          "label": "dataset record",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/package",
+          "source": "step/radar/publish",
           "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/ro-crate"
+          "status": "Documented plan",
+          "target": "radar/deposit"
         },
         {
           "asserted": true,
-          "id": "relation/33893ed7732bfe33c62b",
-          "label": "packages fields",
+          "id": "relation/1cff6290d4f220afaa2c",
+          "label": "reviews deposit",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/package",
+          "source": "step/radar/review",
           "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/simulation-fields"
+          "status": "Documented plan",
+          "target": "radar/deposit"
         },
         {
           "asserted": true,
-          "id": "relation/b66469d6325a74b4f69e",
-          "label": "packages parameters",
+          "id": "relation/390c2a68b8d353594bf4",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/radar/upload",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/radar/review"
+        },
+        {
+          "asserted": true,
+          "id": "relation/52fefa190e431f36ff73",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/radar/describe",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/radar/upload"
+        },
+        {
+          "asserted": true,
+          "id": "relation/7c10359355b82c35cecc",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/radar/review",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/radar/publish"
+        },
+        {
+          "asserted": true,
+          "id": "relation/d292c38b652575040b99",
+          "label": "expected input",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/package",
+          "source": "step/radar/upload",
           "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "configuration/1"
+          "status": "Documented plan",
+          "target": "artifact/publication-package"
         },
         {
           "asserted": true,
-          "id": "relation/b8b4407401d4d202d596",
-          "label": "packages metrics",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/package",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/simulation-metrics"
-        },
-        {
-          "asserted": true,
-          "id": "relation/c97ca00fa1a4a7f7ebe6",
-          "label": "contains metadata inspection",
-          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#documents",
-          "source": "notebook/walkthrough",
-          "sourceDiagramIds": [],
-          "status": "Repository mapping",
-          "target": "artifact/ro-crate"
-        },
-        {
-          "asserted": true,
-          "id": "relation/846dce3550646b160d00",
-          "label": "enables queries after upload",
+          "id": "relation/dc9a63881f222e5eb65c",
+          "label": "expected deposit",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
-          "source": "step/rohub-upload",
+          "source": "step/radar/upload",
           "sourceDiagramIds": [],
-          "status": "Optional; upload unverified",
-          "target": "artifact/rohub-query"
+          "status": "Documented plan",
+          "target": "radar/deposit"
         },
         {
           "asserted": true,
-          "id": "relation/9953943d586a71734c49",
-          "label": "accepts package",
+          "id": "relation/e71d78159bc5d0c38898",
+          "label": "reviews package",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
-          "source": "step/rohub-upload",
+          "source": "step/radar/select",
           "sourceDiagramIds": [],
-          "status": "Optional; upload unverified",
-          "target": "artifact/ro-crate"
+          "status": "Documented plan",
+          "target": "artifact/publication-package"
+        },
+        {
+          "asserted": true,
+          "id": "relation/f17c0dfb8b7a2f091f02",
+          "label": "uses metadata XML",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+          "source": "step/radar/describe",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/radar-metadata"
+        },
+        {
+          "asserted": true,
+          "id": "relation/f8aad57062cf88e9cd9f",
+          "label": "next planned step",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
+          "source": "step/radar/select",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "step/radar/describe"
         }
       ],
       "entities": [
-        "configuration/1",
-        "artifact/simulation-fields",
-        "artifact/simulation-metrics",
-        "step/package",
-        "artifact/ro-crate",
-        "notebook/walkthrough",
-        "step/rohub-upload",
-        "artifact/rohub-query"
+        "step/radar/select",
+        "artifact/publication-package",
+        "step/radar/describe",
+        "artifact/radar-metadata",
+        "step/radar/upload",
+        "step/radar/review",
+        "step/radar/publish",
+        "radar/deposit"
       ],
-      "graphKey": "diagram/package-share",
-      "previewUrl": "notebooks/Simulation_Walkthrough.html#ro-crate-inspection",
-      "slug": "package-share",
+      "graphKey": "diagram/publish-radar",
+      "handover": "Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.",
+      "outcome": "A curator-approved dataset with a real DOI linked to the software and analysis.",
+      "persona": "Benchmark developer",
+      "previewUrl": "data/lifecycle/guide.html#radar",
+      "question": "Can another researcher cite the evidence and reproduce the recorded comparisons?",
+      "semanticId": "workflow/publish-radar",
+      "slug": "publish-radar",
       "stages": [
         {
           "entities": [
-            "configuration/1",
-            "artifact/simulation-fields",
-            "artifact/simulation-metrics"
+            "step/radar/select",
+            "artifact/publication-package"
           ],
-          "id": "collect",
-          "summary": "Bundle parameters and simulation outputs.",
-          "title": "Collect evidence"
+          "id": "radar/select",
+          "summary": "Select the recorded results package and review its scope and missing measurements.",
+          "title": "Select a dataset snapshot"
         },
         {
           "entities": [
-            "step/package"
+            "step/radar/describe",
+            "artifact/radar-metadata"
           ],
-          "id": "package",
-          "summary": "The current writer creates its documented RO-Crate profile.",
-          "title": "Describe provenance"
+          "id": "radar/describe",
+          "summary": "Confirm creators, dataset licence, title, related software and scientific description.",
+          "title": "Review publication metadata"
         },
         {
           "entities": [
-            "artifact/ro-crate",
-            "notebook/walkthrough"
+            "step/radar/upload"
           ],
-          "id": "crate",
-          "summary": "A saved notebook cell inspects local metadata.",
-          "title": "Inspect the package"
+          "id": "radar/upload",
+          "summary": "Sign in with NFDI4ING AAI; a curator must assign a workspace and suitable role.",
+          "title": "Create and upload a dataset"
         },
         {
           "entities": [
-            "step/rohub-upload"
+            "step/radar/review"
           ],
-          "id": "upload",
-          "summary": "The upload script requires a separate configured account.",
-          "title": "Upload optionally"
+          "id": "radar/review",
+          "summary": "Submit the prepared deposit and address feedback from RADAR4ING curators.",
+          "title": "Submit for curator review"
         },
         {
           "entities": [
-            "artifact/rohub-query"
+            "step/radar/publish",
+            "radar/deposit"
           ],
-          "id": "query",
-          "summary": "Use the guide after a successful upload.",
-          "title": "Explore query guidance"
+          "id": "radar/publish",
+          "summary": "After approval, record the actual DOI and landing page in the atlas and cite the dataset.",
+          "title": "Link the published dataset"
         }
       ],
-      "summary": "Follow inputs and outputs into a local RO-Crate, then explore the optional ROHub publication route.",
-      "title": "Package and share",
-      "useCaseAction": "share a packaged simulation run and query its provenance"
+      "start": "A reviewed dataset snapshot and its evaluation report.",
+      "summary": "Turn the selected results and evaluation into a reviewed, citable data publication.",
+      "title": "Publish a benchmark dataset in RADAR4ING",
+      "useCaseAction": "publish a citable dataset of recorded Hele-Shaw benchmark results"
     }
   ]
 }

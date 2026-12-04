@@ -1,0 +1,10 @@
+DATASET LICENCE
+
+Dataset rights holders: Zhang, Yao; Seibert, Vasiliy.
+Dataset content is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+Licence: https://creativecommons.org/licenses/by/4.0/
+
+This covers the recorded tables, figures, configuration data, provenance and evaluation prose.
+Credit the dataset creators, link to the licence and indicate changes when reusing the content.
+Included software and accompanying software documentation retain their existing licences and notices.
+The original MIT software notice is preserved in LICENSE; no relicensing of OpenFOAM is implied.

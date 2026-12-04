@@ -207,7 +207,7 @@ def main():
     payload = {'xml':source_xml, 'meta':meta, 'links':links}
     (OUT/'data').mkdir(exist_ok=True)
     (OUT/'source').mkdir(exist_ok=True)
-    (OUT/'data/drawio.js').write_text('window.HELE_SHAW_DRAWIO = ' + json.dumps(payload, ensure_ascii=False,sort_keys=True,separators=(',',':')) + ';\n')
+    (OUT/'data/drawio.js').write_text('window.HELE_SHAW_DRAWIO = ' + json.dumps(payload, ensure_ascii=False,sort_keys=True,separators=(',',':')) + ';\n', encoding='utf-8', newline='\n')
     (OUT/'source/drawio-links.json').write_bytes(canonical_json({'meta':meta,'links':links}))
     (OUT/'source/Validation.linked.drawio').write_bytes(linked_bytes)
     assert SOURCE.read_bytes() == source_bytes, 'Original source was modified'

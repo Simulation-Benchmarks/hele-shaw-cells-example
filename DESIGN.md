@@ -10,6 +10,7 @@ colors:
   literature: "#72568e"
   config: "#846114"
   warning: "#8b4c28"
+  blocked: "#a32121"
   background: "#ffffff"
   surface: "#ffffff"
   border: "#d6e0e3"
@@ -55,6 +56,10 @@ their MIT attribution. Hele-Shaw content is generated independently.
 ## Colors
 
 White canvas, dark readable labels, pastel category fills, thin borders.
+Blocked workflow evidence uses the red `blocked` token and an explicit text
+label, so the reason remains understandable without colour perception.
+The published atlas and lifecycle guide use content hashes on local CSS/JS
+URLs, applied by `tools/build_site.py`, to keep cached data and styling in sync.
 Category colors retain FAIR4SD's semantic roles: blue model, white numerical
 variables, pale blue files/datasets, green processing steps, orange methods,
 yellow tools/configurations, and purple fields/bindings. `tools/build_graphs.py`
@@ -89,13 +94,26 @@ cell ID. Source links open evidence; conceptual nodes open related entities;
 arrows open bookmarkable relationship details. Original and linked `.drawio`
 downloads are available. Search reaches every semantic entity.
 
-Workflows is a naturally scrolling document with contents and five sections:
-prepare/simulate, scale/simulate in parallel, inspect saved results in NFDI4Ing
-Jupyter, check reproducibility, package/share. Each
+Workflows is a naturally scrolling document with contents and four sections:
+analyze parallelization of the simulation code, evaluate recorded results in NFDI4Ing Jupyter, manage data in Coscine, and publish
+through RADAR4ING. Each has a persona, start, intended outcome, Betty mapping,
+and expandable text instructions. Coscine and RADAR are explicitly pending
+service execution. A shared dataset package, report and metadata profile support
+the handover. Workflow plans and service use cases are queryable RDF entities.
+Each
 has an action-sentence title, evidence note, artifact links and five numbered
 stages. Stage numbers encode reading order; arrows retain relationship direction.
 Inline diagrams scroll horizontally at narrow widths. Explore diagram opens
 the shared canvas; Back to workflows restores the originating section.
+
+Each workflow ends with a distinct research artifact in the fifth diagram
+column and an always-visible artifact link below the diagram. These are outputs,
+not additional numbered actions. Files use pale-blue `cr:FileObject` nodes;
+repository datasets use pale-blue `dcat:Dataset` nodes. Plans are `prov:Plan`,
+planned actions are local process concepts, and only documented executions use
+`m4i:ProcessingStep`. Artifact nodes reuse the shared source-link behavior;
+the RADAR dataset node opens its actual record, with publication status shown
+separately. Coscine's expected artifact remains visibly blocked.
 
 NFDI4Ing Use Cases uses the reference two-column service/workflow pairs with
 pale-blue service columns, stacking on phones. Service status appears before
@@ -104,7 +122,7 @@ action].” Jupyter has a verified, same-tab launch into a dedicated notebook
 workspace, a first-use setup guide and an account-free saved reading view. Each
 of its five numbered diagram stages opens the matching notebook heading.
 Launches are gated by the tested notebook hash and recorded Hub verification.
-ROHub upload remains optional and unverified. The original saved notebook remains a continuous document with
+Coscine resource creation and RADAR deposit/curation remain pending. No service identifiers are fabricated. Legacy workflow anchors map to the corresponding new workflow. ROHub upload remains optional and unverified. The original saved notebook remains a continuous document with
 heading links, exact saved outputs and collapsible long logs. A separate five-cell
 inspection notebook computes tables and plots from committed saved evidence; it
 does not execute OpenFOAM. Nine missing values and the original pass/fail/skip
@@ -137,6 +155,7 @@ Detailed mapping status is available on focus and in relationship pages.
 | Graph generation | tools/build_graphs.py | Deterministic entity IDs, RDF-backed arrows, visible evidence status |
 | Workflow catalog | app.js + model.workflows | Contents, section anchors, five stages, contextual return links |
 | Service catalog | app.js + nfdi4ing-services.json | Service status, existing workflow references, responsive pairs |
+| Lifecycle guide and report | data/lifecycle/lifecycle.css + tools/build_lifecycle_package.py | Shared document layout, inherited tokens, checksum downloads, explicit pending service states |
 | Original notebook | tools/notebook_view.py | Saved content only; section anchors, source links, output fidelity |
 | Jupyter inspection | tools/build_inspection.py + tools/jupyter_service.py | Five tested cells; explicit execution only; verified same-tab notebook/heading destinations; preserved missing data |
 | Scrollbars | style.css | Global thumb/track/hover/active and forced-colors behavior |

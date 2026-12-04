@@ -1,0 +1,178 @@
+{
+  "title": "Hele-Shaw benchmark: recorded results and reproducible analysis for three parameter configurations",
+  "scientificSourceRevision": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b",
+  "state": "prepared",
+  "uploadExecuted": false,
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "bytes": 3421,
+      "sha256": "0acc73d5f31d3c2d7a5649167944132dbfe5a70146eab68884ed69aabf216fbe"
+    },
+    {
+      "path": "DATA-LICENSE.txt",
+      "bytes": 610,
+      "sha256": "ce3e6d614b7847f88586e0c137399ca4d29210c22db8e67946af4ed754e5a185"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1319,
+      "sha256": "c13e6e6bcf4ab365ca08eb345208e9595b85edef13c8fbe48bba966dc215c2d0"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1025,
+      "sha256": "6663d1337da4cd675db835a9054ec271cbe679b96627ce2654b1d4ea8339cb5d"
+    },
+    {
+      "path": "analysis/inspect_results.ipynb",
+      "bytes": 244856,
+      "sha256": "b241521ff20c32129840be94a0e4abbe88b381fca63b65f222445f6e12e31c15"
+    },
+    {
+      "path": "analysis/requirements-jupyter.txt",
+      "bytes": 266,
+      "sha256": "82111a97a50dd0ff53f01f30d499e6bd80a1c085237a4d3eafba90b667c3968b"
+    },
+    {
+      "path": "coscine-example.ttl",
+      "bytes": 764,
+      "sha256": "d335ebe1f9d22fb96d2babfcea714c042d8ae6fee0f835a94b4a7e5cf900e416"
+    },
+    {
+      "path": "coscine-profile.ttl",
+      "bytes": 1762,
+      "sha256": "3e50228939489fd9e9135cc7ec77af5493acd83fb46c0a229ca8b7b3b2270b11"
+    },
+    {
+      "path": "evaluation-report.html",
+      "bytes": 2136,
+      "sha256": "961b2ca03a24936e7c9daf1323a7bc6a529d2ae7f7da75523baf6a61c0618c7a"
+    },
+    {
+      "path": "evaluation-report.json",
+      "bytes": 623,
+      "sha256": "f884e5e20e2807b3733e1e19dcc23571d500b85322dd0a393d343ff7aef52912"
+    },
+    {
+      "path": "inspection/comparison-summary.csv",
+      "bytes": 53,
+      "sha256": "8c85f9a5618eb46101cbcb7303b0b1c449ac47f7a5c24f7b9ccfe9924a2b94aa"
+    },
+    {
+      "path": "inspection/original-regression-transcript.txt",
+      "bytes": 2086,
+      "sha256": "490da38b860bbddb5e23a32513a9a3321241a4a1f3e3ccf8e3c1c3425a6c4a84"
+    },
+    {
+      "path": "inspection/parameters.csv",
+      "bytes": 199,
+      "sha256": "5ba347767bd9ae1deae6e02e3c124b41a63ce0b65bf39aee01e68b1e697073f0"
+    },
+    {
+      "path": "inspection/provenance.json",
+      "bytes": 2743,
+      "sha256": "07475413addd61285a2a73a61f934dfd2a2a85dc3a82553d8096e14687940c5f"
+    },
+    {
+      "path": "inspection/recomputed-comparisons.csv",
+      "bytes": 1313,
+      "sha256": "ffe4a01bee8c75ed75fc2cbe467a6b5fb1339256b217e3d89ddf6206a67c1c31"
+    },
+    {
+      "path": "inspection/recorded-metrics.csv",
+      "bytes": 260,
+      "sha256": "0fc888d51042890d0feebc20f27dc3801a1eebda1c956b4824b7078289df5050"
+    },
+    {
+      "path": "inspection/recorded-outcomes.png",
+      "bytes": 48626,
+      "sha256": "efb1d58b13ca69fdcf36dc5d609d87e2e404593c7f74819beb0fe8633b0da2d4"
+    },
+    {
+      "path": "inspection/saved-config-1-final-mask.png",
+      "bytes": 2851,
+      "sha256": "ddb90cda3799c9e31e99a8487a9228607ead023a92d0303e8104391093cb01b3"
+    },
+    {
+      "path": "inspection/saved-config-1-finger-count-curve.png",
+      "bytes": 27798,
+      "sha256": "0dc3b5e566826e87651aaa545e334abeb29c59323796491ad774f355e424abaa"
+    },
+    {
+      "path": "inspection/saved-config-2-final-mask.png",
+      "bytes": 2988,
+      "sha256": "bd9c8ea9ff6686cfdf36b80829f75801ad9fb2f5ff9919b48cf0fedca5b756cf"
+    },
+    {
+      "path": "inspection/saved-config-2-finger-count-curve.png",
+      "bytes": 33166,
+      "sha256": "8555ac4b935e08812e1b81a2cd281b84edb412a92faf740c04324e72884b20f6"
+    },
+    {
+      "path": "inspection/saved-config-3-final-mask.png",
+      "bytes": 3208,
+      "sha256": "7c54b66175e09eb44d177434697d5976ae7d5254d62b7029d7e5ca513b07a15e"
+    },
+    {
+      "path": "inspection/saved-config-3-finger-count-curve.png",
+      "bytes": 29492,
+      "sha256": "a0a3cf11f17308bff19e0bb315d38a17a34d0796511ba67c5d6d3b5a90737010"
+    },
+    {
+      "path": "lifecycle.css",
+      "bytes": 1523,
+      "sha256": "bb2f84ac7cd836a0999d09c524f7f410a27767edc11858c312904637387c5e59"
+    },
+    {
+      "path": "notebooks/Simulation_Walkthrough.ipynb",
+      "bytes": 667769,
+      "sha256": "453b3a86d7cf7fb128437617936cfb6e55301a792b57691d9cfd7e03fbc0ba16"
+    },
+    {
+      "path": "parameters_1.json",
+      "bytes": 696,
+      "sha256": "f782185f028fdf7a71d609f8e545dae566d41a326eef8a63b4fc4a657d454c79"
+    },
+    {
+      "path": "parameters_2.json",
+      "bytes": 696,
+      "sha256": "e3a3931663876bc3344cb8665509cafca6266c045f4391dcf44472ccbbb71692"
+    },
+    {
+      "path": "parameters_3.json",
+      "bytes": 696,
+      "sha256": "a6dafc64cfd6f36e65dcf8571bbf91c17164cc8b423a048abb7414a0072f0549"
+    },
+    {
+      "path": "radar-metadata-draft.json",
+      "bytes": 4505,
+      "sha256": "33cb53cdef7f8c06edc90f68fd995ca6c81651fceaee23709a0000b5134dd475"
+    },
+    {
+      "path": "radar-metadata.txt",
+      "bytes": 1929,
+      "sha256": "258233e86610136f67a6cf68c1681de0ccce92f45a770938b9fb88d7cb212971"
+    },
+    {
+      "path": "tests/baseline/metrics_baseline.json",
+      "bytes": 905,
+      "sha256": "b0193c2d400248d24169b470174abaffcd80e7b9d7e979e3fde1639d5dc5780d"
+    },
+    {
+      "path": "tests/baseline/metrics_tolerances.json",
+      "bytes": 447,
+      "sha256": "a9692fb18ae24801af40d902dc793639e440b30b979d1287bb9dc64638c49f4e"
+    },
+    {
+      "path": "tests/compare.py",
+      "bytes": 11367,
+      "sha256": "99c16f64e0e1192e67993282b910f6caf1020e185b39e0e865585fcb2de2852b"
+    },
+    {
+      "path": "tokens.css",
+      "bytes": 755,
+      "sha256": "4af5cca2b497979bd6d09c35bf1480c3112ecc2b4f41fc643cf9a8ede51a3402"
+    }
+  ]
+}

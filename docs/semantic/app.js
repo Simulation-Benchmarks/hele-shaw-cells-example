@@ -186,18 +186,23 @@ function bindGraph(container, graph, label, owner = '', prefix = 'canvas') {
 function buildCatalog() {
   $('workflow-page').innerHTML = `<div id="workflows" class="workflow-intro"><p class="eyebrow">Repository examples</p>
     <h1 id="workflows-title" tabindex="-1">Workflows</h1>
-    <p>Follow artifacts through the repository, from model inputs to results and analysis.</p></div>
+    <p>Evaluate results in Jupyter, manage a working dataset in Coscine, and publish a selected snapshot through RADAR4ING. <a href="data/lifecycle/guide.html#betty">How these workflows map to Betty</a>.</p></div>
     <nav class="workflow-contents" aria-label="Workflow contents"><h2>Contents</h2><ol>
     ${m.workflows.map(w => `<li><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a><p>${esc(w.summary)}</p></li>`).join('')}
     </ol></nav><div class="workflow-sections">${m.workflows.map((workflow, index) => `
       <article class="workflow-section" id="workflow-${esc(workflow.slug)}" aria-labelledby="heading-${esc(workflow.slug)}">
         <div class="workflow-heading"><div><p class="eyebrow">Workflow ${index + 1}</p>
         <h2 id="heading-${esc(workflow.slug)}" tabindex="-1">${esc(workflow.title)}</h2></div><a class="back-contents" href="#workflows">↑ Contents</a></div>
-        <p class="workflow-summary">${esc(workflow.summary)}</p><p class="workflow-evidence">${esc(workflow.caveat)}</p>
+        <p class="workflow-summary">${esc(workflow.summary)}</p>
+        <dl class="workflow-contract"><dt>For</dt><dd>${esc(workflow.persona)}</dd><dt>Start</dt><dd>${esc(workflow.start)}</dd><dt>Outcome</dt><dd>${esc(workflow.outcome)}</dd></dl>
+        <p class="workflow-evidence${workflow.evidenceState === 'blocked' ? ' workflow-evidence-blocked' : ''}">${esc(workflow.caveat)}</p>
         <div class="workflow-actions"><a class="diagram-link" href="#workflows/${workflow.graphKey}">Explore diagram</a>
         ${(workflow.actions || []).map(action => `<a href="${esc(action.url)}" target="${action.sameTab ? '_self' : '_blank'}" rel="noopener noreferrer">${esc(action.label)} ${action.sameTab ? '→' : '↗'}</a>`).join('')}</div>
         <div class="inline-diagram" tabindex="0" role="region" aria-label="${esc(workflow.title)} diagram; scroll horizontally if needed"><div class="semantic-graph" data-workflow="${esc(workflow.slug)}"></div></div>
         <div class="inline-legend" aria-label="Entity colours">${legendMarkup(graphs[workflow.graphKey])}</div>
+        <section class="workflow-artifacts" aria-labelledby="artifacts-${esc(workflow.slug)}"><h3 id="artifacts-${esc(workflow.slug)}">Research artifacts</h3>
+        <ul>${(workflow.artifacts || []).map(artifact => `<li><a href="${esc(artifact.url)}" target="_blank" rel="noopener noreferrer">${esc(artifact.label)} ↗</a><p>${esc(artifact.status)} · <code>${esc(artifact.type)}</code></p><a class="artifact-model-link" href="#overview/${encodeURIComponent(artifact.id)}">Explore artifact in the semantic model →</a></li>`).join('')}</ul></section>
+        <details class="workflow-details"><summary>Step-by-step instructions</summary><ol>${workflow.stages.map(stage => `<li><strong>${esc(stage.title)}</strong><p>${esc(stage.summary)}</p></li>`).join('')}</ol><p>${esc(workflow.handover)}</p><p class="workflow-mapping">Betty: ${esc(workflow.betty)}</p><a href="#overview/${encodeURIComponent(workflow.semanticId)}">Explore this workflow in the semantic model</a></details>
         ${workflow.note ? `<div class="workflow-notes"><p>${esc(workflow.note)}</p></div>` : ''}
       </article>`).join('')}</div>`;
   $('workflow-page').querySelectorAll('[data-workflow]').forEach(container => {
@@ -209,7 +214,7 @@ function buildCatalog() {
 function buildUseCases() {
   $('use-cases-page').innerHTML = `<div class="workflow-intro"><p class="eyebrow">Services in practice</p>
     <h1 id="use-cases-title" tabindex="-1">NFDI4Ing Use Cases</h1>
-    <p>Use NFDI4Ing services to prepare a benchmark, inspect its results and share its provenance.</p></div>
+    <p>Three research questions, three services, and a shared dataset: evaluate, collaborate, publish. <a href="data/lifecycle/guide.html#model">Explore the lifecycle and semantic model</a>.</p></div>
     <div class="service-list">${(m.services || []).map(service => `
       <section class="service-entry" aria-labelledby="service-${esc(service.id)}">
         <div class="service-heading"><p class="eyebrow">Service</p>
@@ -220,9 +225,9 @@ function buildUseCases() {
           <a href="${esc(service.url)}" target="_blank" rel="noopener noreferrer">Visit service ↗</a></div>
         <div class="service-use-cases">${service.workflowSlugs.map(slug => {
           const workflow = workflows.get(slug);
-          return `<article class="service-use-case"><p class="eyebrow">Use case</p>
+          return `<article class="service-use-case"><p class="eyebrow">${esc(workflow.persona)}</p><h3 class="use-case-question">${esc(workflow.question)}</h3>
             <p class="use-case-statement">Use the ${esc(service.serviceName || service.name)} to <a href="#workflow-${esc(slug)}">${esc(workflow.useCaseAction || workflow.title.charAt(0).toLowerCase() + workflow.title.slice(1))}</a>.</p>
-            <div class="workflow-actions">${service.launchUrl ? `<a class="diagram-link" href="${esc(service.launchUrl)}">Open notebook in NFDI4Ing JupyterLab →</a>` : ''}<a ${service.launchUrl ? '' : 'class="diagram-link"'} href="#workflow-${esc(slug)}">View workflow →</a>${service.setupUrl ? `<a href="${esc(service.setupUrl)}" target="_blank" rel="noopener noreferrer">First-time setup ↗</a>` : ''}</div>
+            <p><strong>Start:</strong> ${esc(workflow.start)}</p><p><strong>Outcome:</strong> ${esc(workflow.outcome)}</p><div class="workflow-actions">${service.launchUrl ? `<a class="diagram-link" href="${esc(service.launchUrl)}">Open notebook in NFDI4Ing JupyterLab →</a>` : ''}<a ${service.launchUrl ? '' : 'class="diagram-link"'} href="#workflow-${esc(slug)}">View workflow →</a>${service.setupUrl ? `<a href="${esc(service.setupUrl)}" target="_blank" rel="noopener noreferrer">First-time setup ↗</a>` : ''}</div>
           </article>`;
         }).join('')}</div>
       </section>`).join('') || '<p>No service use cases are listed yet.</p>'}</div>`;
@@ -231,6 +236,11 @@ function buildUseCases() {
 function render() {
   const [rawPath, query = ''] = location.hash.slice(1).split('?');
   let route; try { route = decodeURIComponent(rawPath); } catch { route = 'overview'; }
+  const legacy = {'prepare-simulate':'inspect-results', 'check-reproducibility':'inspect-results', 'package-share':'publish-radar'};
+  for (const [oldSlug, newSlug] of Object.entries(legacy)) {
+    if (route === 'workflow-' + oldSlug) route = 'workflow-' + newSlug;
+    if (route === 'workflows/diagram/' + oldSlug) route = 'workflows/diagram/' + newSlug;
+  }
   const anchor = route.startsWith('workflow-') ? route.slice('workflow-'.length) : '';
   const useCasesView = route === 'nfdi4ing';
   const relationshipView = route.startsWith('relationship/');

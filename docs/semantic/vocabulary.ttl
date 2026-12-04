@@ -10,6 +10,14 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Configuration> <http://www.w3.org/2000/01/rdf-schema#comment> "A configuration described by source parameters or a diagram proposal." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Configuration> <http://www.w3.org/2000/01/rdf-schema#label> "Configuration" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Configuration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWork> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DatasetSnapshot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DatasetSnapshot> <http://www.w3.org/2000/01/rdf-schema#comment> "A selected immutable set of files identified by checksums." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DatasetSnapshot> <http://www.w3.org/2000/01/rdf-schema#label> "DatasetSnapshot" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DatasetSnapshot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/Dataset> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Deposit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Deposit> <http://www.w3.org/2000/01/rdf-schema#comment> "A dataset deposit description; lifecycle state records whether submission occurred." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Deposit> <http://www.w3.org/2000/01/rdf-schema#label> "Deposit" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Deposit> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWork> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DiagramNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DiagramNote> <http://www.w3.org/2000/01/rdf-schema#comment> "A heading or annotation in the source diagram." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#DiagramNote> <http://www.w3.org/2000/01/rdf-schema#label> "DiagramNote" .
@@ -46,10 +54,18 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#SavedRun> <http://www.w3.org/2000/01/rdf-schema#comment> "A historic execution documented by saved notebook outputs; not a newly executed run." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#SavedRun> <http://www.w3.org/2000/01/rdf-schema#label> "SavedRun" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#SavedRun> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/nfdi4ing/metadata4ing#ProcessingStep> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#StorageResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#StorageResource> <http://www.w3.org/2000/01/rdf-schema#comment> "A planned or actual storage resource; evidence status distinguishes them." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#StorageResource> <http://www.w3.org/2000/01/rdf-schema#label> "StorageResource" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#StorageResource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWork> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Task> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Task> <http://www.w3.org/2000/01/rdf-schema#comment> "A scientific question or task, distinct from its execution." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Task> <http://www.w3.org/2000/01/rdf-schema#label> "Task" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#Task> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWork> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#UseCase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#UseCase> <http://www.w3.org/2000/01/rdf-schema#comment> "A persona, objective and expected outcome for a workflow." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#UseCase> <http://www.w3.org/2000/01/rdf-schema#label> "UseCase" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#UseCase> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/CreativeWork> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#VariableSet> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#VariableSet> <http://www.w3.org/2000/01/rdf-schema#comment> "A local grouping of configured variables; no unverified external class is asserted." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#VariableSet> <http://www.w3.org/2000/01/rdf-schema#label> "VariableSet" .
@@ -58,6 +74,10 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#VocabularyTerm> <http://www.w3.org/2000/01/rdf-schema#comment> "A label in the original diagram legend, retained as source evidence." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#VocabularyTerm> <http://www.w3.org/2000/01/rdf-schema#label> "VocabularyTerm" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#VocabularyTerm> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://schema.org/DefinedTerm> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#WorkflowPlan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#WorkflowPlan> <http://www.w3.org/2000/01/rdf-schema#comment> "A reusable workflow specification, distinct from any execution." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#WorkflowPlan> <http://www.w3.org/2000/01/rdf-schema#label> "WorkflowPlan" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#WorkflowPlan> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Plan> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted> <http://www.w3.org/2000/01/rdf-schema#comment> "Whether a reified edge is also asserted as an RDF triple." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted> <http://www.w3.org/2000/01/rdf-schema#label> "asserted" .
@@ -82,6 +102,9 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "Evidence availability or review status, displayed in the browser." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus> <http://www.w3.org/2000/01/rdf-schema#label> "evidenceStatus" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#expectedOutcome> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#expectedOutcome> <http://www.w3.org/2000/01/rdf-schema#comment> "The intended outcome; not a statement of completed execution." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#expectedOutcome> <http://www.w3.org/2000/01/rdf-schema#label> "expectedOutcome" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#generatedByMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#generatedByMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a dataset description to a method; does not assert a completed execution." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#generatedByMethod> <http://www.w3.org/2000/01/rdf-schema#label> "generatedByMethod" .
@@ -112,6 +135,12 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a local conceptual grouping to a member." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart> <http://www.w3.org/2000/01/rdf-schema#label> "hasPart" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona> <http://www.w3.org/2000/01/rdf-schema#comment> "The intended role of a use case, not an actual run attribution." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona> <http://www.w3.org/2000/01/rdf-schema#label> "hasPersona" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan> <http://www.w3.org/2000/01/rdf-schema#comment> "A use case is addressed by this workflow plan." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan> <http://www.w3.org/2000/01/rdf-schema#label> "hasPlan" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a binding to its versioned source file." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile> <http://www.w3.org/2000/01/rdf-schema#label> "inFile" .
@@ -122,6 +151,9 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#investigatesTask> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#investigatesTask> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a process concept to the scientific task it investigates." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#investigatesTask> <http://www.w3.org/2000/01/rdf-schema#label> "investigatesTask" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState> <http://www.w3.org/2000/01/rdf-schema#comment> "Dataset or deposit lifecycle; independent of evidence availability." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState> <http://www.w3.org/2000/01/rdf-schema#label> "lifecycleState" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#originalLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#originalLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Unmodified plain-text spelling from the source diagram." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#originalLabel> <http://www.w3.org/2000/01/rdf-schema#label> "originalLabel" .
@@ -167,6 +199,9 @@
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a simulation concept to its mathematical model." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesModel> <http://www.w3.org/2000/01/rdf-schema#label> "usesModel" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService> <http://www.w3.org/2000/01/rdf-schema#comment> "A workflow plan uses this service." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService> <http://www.w3.org/2000/01/rdf-schema#label> "usesService" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesTool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesTool> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a process concept to an employed tool." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesTool> <http://www.w3.org/2000/01/rdf-schema#label> "usesTool" .

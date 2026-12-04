@@ -317,7 +317,7 @@ def execute_notebook(notebook, raw):
             "display_name": "Python 3", "language": "python",
             "env": {"MPLCONFIGDIR": str(temp / "mpl"), "IPYTHONDIR": str(temp / "ipython"),
                     "XDG_CACHE_HOME": str(temp / "cache"), "PYDEVD_DISABLE_FILE_VALIDATION": "1",
-                    "MPLBACKEND": "Agg"}}))
+                    "MPLBACKEND": "Agg"}}), encoding='utf-8', newline='\n')
         manager = KernelManager(kernel_name="python3", kernel_spec_manager=KernelSpecManager(
             kernel_dirs=[str(temp / "kernels")], ensure_native_kernel=False))
         try:
@@ -383,16 +383,16 @@ def build(execute=False):
                              sourceLine=next(i for i, line in enumerate(source_lines, 1) if f'"id": "{heading_cell.id}"' in line),
                              pythonStartLine=start, pythonEndLine=len(python_lines)))
         python_lines.append("")
-    (HERE / "notebooks/inspect_results.py").write_text("\n".join(python_lines).rstrip() + "\n")
-    (HERE / "notebooks/inspect_results.html").write_text(render_preview(notebook, sections))
+    (HERE / "notebooks/inspect_results.py").write_text("\n".join(python_lines).rstrip() + "\n", encoding='utf-8', newline='\n')
+    (HERE / "notebooks/inspect_results.html").write_text(render_preview(notebook, sections), encoding='utf-8', newline='\n')
     outputs = ["notebooks/inspect_results.ipynb", "notebooks/inspect_results.py", "notebooks/inspect_results.html"]
-    outputs += [str(p.relative_to(HERE)) for p in sorted((HERE / "data/inspection").iterdir())]
+    outputs += [p.relative_to(HERE).as_posix() for p in sorted((HERE / "data/inspection").iterdir())]
     manifest = dict(revision=REVISION, sources=hashes,
                     outputs={p: digest((HERE / p).read_bytes()) for p in outputs},
                     simulationExecuted=False, originalNotebookExecuted=False, uploadExecuted=False,
                     codeCellsExecuted=5, savedImages=6, newPlots=1, missingMetricEntries=9,
                     sections=sections)
-    (HERE / "data/python-inspection-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (HERE / "data/python-inspection-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding='utf-8', newline='\n')
     action = "Executed" if execute else "Checked and rendered saved"
     print(f"{action} inspection notebook: 5 cells, 6 original figures, 1 scalar plot; SHA256 {manifest['outputs']['notebooks/inspect_results.ipynb']}")
 

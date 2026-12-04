@@ -1,0 +1,13 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hs: <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Configuration 1 input file at the pinned science revision. Creator is the
+# repository contributor identity, not a confirmation of deposit authorship.
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/parameters_1.json>
+    a hs:BenchmarkFile ;
+    dct:title "Hele-Shaw reference configuration" ;
+    dct:creator <https://orcid.org/0000-0002-7121-6816> ;
+    hs:configurationId "1" ; hs:fileRole "input" ;
+    hs:revision "8ec1b34f0a8fdbc103f35f88cba20e12b465800b" ;
+    hs:sha256 "f782185f028fdf7a71d609f8e545dae566d41a326eef8a63b4fc4a657d454c79" .

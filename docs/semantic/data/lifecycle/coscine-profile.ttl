@@ -1,0 +1,20 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hs: <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#> .
+@prefix profile: <https://simulation-benchmarks.github.io/hele-shaw-cells-example/data/lifecycle/coscine-profile.ttl#> .
+
+# Local prototype for file-level metadata. Review in the Coscine profile
+# generator before resource creation; this file is not a registered profile.
+# Mesh/flow metadata refer to the configuration, not inferred file contents.
+profile:HeleShawFile a sh:NodeShape ;
+    sh:targetClass hs:BenchmarkFile ;
+    sh:property [ sh:path dct:title ; sh:name "Title" ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:creator ; sh:name "Creator" ; sh:minCount 1 ] ;
+    sh:property [ sh:path hs:configurationId ; sh:name "Configuration" ; sh:in ("1" "2" "3" "collection") ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hs:fileRole ; sh:name "File role" ; sh:in ("input" "metrics" "figure" "report" "provenance" "notebook") ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hs:revision ; sh:name "Source Git revision" ; sh:pattern "^[0-9a-f]{40}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hs:sha256 ; sh:name "SHA-256" ; sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hs:flowRateM3PerSecond ; sh:name "Flow rate (m³/s)" ; sh:datatype xsd:double ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path hs:meshNPA ; sh:name "Mesh NPA" ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path hs:meshNPZ ; sh:name "Mesh NPZ" ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
