@@ -36,7 +36,7 @@ def main() -> None:
     marker.touch()
     files = ("index.html", "app.js", "drawio-viewer.js", "tokens.css", "style.css", "model.ttl", "model.jsonld",
              "vocabulary.ttl", "shapes.ttl", "validation.json", "nfdi4ing-services.json",
-             "ATTRIBUTION.md", "JUPYTER.md", "jupyter.json", "jupyter-validation.json", ".nojekyll")
+             "ATTRIBUTION.md", "WORKFLOWS.md", "JUPYTER.md", "jupyter.json", "jupyter-validation.json", ".nojekyll")
     for name in files:
         source = SITE / name
         if not source.is_file():

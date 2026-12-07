@@ -1,5 +1,19 @@
 # Attribution
 
+## NFDI4ING archetype illustrations
+
+The Betty and Doris badges use unchanged 300 × 300 illustrations from the
+official NFDI4ING website, retrieved on 7 December 2026:
+
+- Betty: https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg
+- Doris: https://nfdi4ing.de/wp-content/uploads/2024/09/Doris_mitHintergrund-300x300.jpg
+
+Source and definitions: https://nfdi4ing.de/home/25_aboutus/25_workprogramme/
+The illustrations are credited to NFDI4ING and are not relicensed under this
+repository's MIT license. The badges link to the official archetype pages.
+Assignment of these four example workflows to archetypes is a project annotation,
+not an endorsement or execution verification by NFDI4ING.
+
 The viewer, CSS, token generator and SVG rendering approach are adapted from
 [FAIR4SD's semantic atlas](https://github.com/FAIR-systemDynamics/fair-hunter-prey-simulation/tree/main/docs/semantic),
 © 2026 Vasiliy Seibert, under the MIT license. The repository's `LICENSE` contains

@@ -41,6 +41,16 @@ body:is([data-view="workflows"],[data-view="nfdi4ing"]) footer span:first-child{
 .workflow-section+.workflow-section{margin-top:64px;padding-top:38px;border-top:1px solid var(--color-border)}
 .workflow-heading{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .workflow-heading h2{font-size:24px;font-weight:600;letter-spacing:-.3px;margin:0;line-height:1.35}
+.archetype-badge{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid var(--color-border);border-radius:12px;background:#f8fbfb;text-decoration:none;color:var(--color-text);margin-left:auto;max-width:330px;flex-shrink:0}
+.archetype-badge img{width:64px;height:64px;border-radius:9px;object-fit:cover}
+.archetype-badge>span{display:flex;flex-direction:column;gap:2px}
+.archetype-badge small{font-size:9px;letter-spacing:1.1px;color:var(--color-muted)}
+.archetype-badge strong{font-size:19px;line-height:1.2}
+.archetype-badge span span{font-size:11px;line-height:1.4;color:var(--color-muted);max-width:210px}
+.archetype-doris{border-color:#cbc5e1;background:#f7f5fc}
+.archetype-betty{border-color:#bfdbce;background:#f3faf6}
+.workflow-artifacts ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+@media(max-width:760px){.workflow-heading{flex-wrap:wrap}.archetype-badge{margin-left:0;order:3;max-width:100%}.workflow-heading .back-contents{margin-left:auto}.workflow-artifacts ul{grid-template-columns:1fr}}
 .back-contents{color:var(--color-primary);font-size:12px;white-space:nowrap;text-decoration:none}
 .back-contents:hover{text-decoration:underline}
 .workflow-summary{font-size:15px;line-height:1.6;margin:16px 0 8px;max-width:950px}

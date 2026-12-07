@@ -43,15 +43,23 @@ class Metadata4IngArtifactTest(unittest.TestCase):
         for workflow in self.model['workflows']:
             plan = URIRef(BASE + '#' + workflow['semanticId'])
             self.assertIn((plan, RDF.type, PROV.Plan), self.graph)
+            self.assertTrue(any(a['id'] in workflow['stages'][-1]['entities']
+                                for a in workflow['artifacts']))
             for artifact in workflow['artifacts']:
                 node = URIRef(BASE + '#' + artifact['id'])
-                self.assertIn(artifact['id'], workflow['stages'][-1]['entities'])
+                stages = [s for s in workflow['stages'] if artifact['id'] in s['entities']]
+                self.assertEqual(len(stages), 1)
                 self.assertIn(f'data-entity="{artifact["id"]}"', graphs[workflow['graphKey']]['svg'])
                 self.assertTrue((node, RDF.type, CR.FileObject) in self.graph or
                                 (node, RDF.type, DCAT.Dataset) in self.graph)
                 self.assertNotIn((node, RDF.type, M4I.ProcessingStep), self.graph)
                 self.assertNotIn((node, RDF.type, PROV.Activity), self.graph)
-                self.assertIn((plan, HS.hasOutput, node), self.graph)
+                if workflow['slug'] == 'scaling-simulation':
+                    step = URIRef(BASE + '#' + stages[0]['entities'][0])
+                    predicate = HS.hasInput if stages[0]['id'] in ('setup', 'configure') else HS.hasOutput
+                    self.assertIn((step, predicate, node), self.graph)
+                else:
+                    self.assertIn((plan, HS.hasOutput, node), self.graph)
                 self.assertTrue(any(e['target'] == artifact['id'] for e in workflow['edges']))
 
     def test_dataset_artifact_opens_the_radar_record(self):

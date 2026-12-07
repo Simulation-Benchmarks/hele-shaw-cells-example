@@ -669,6 +669,8 @@ workflows, services = integrate(globals(), next(w for w in workflows if w['slug'
 
 from scaling_workflow import integrate as integrate_scaling
 workflows = integrate_scaling(globals(), workflows)
+from archetypes import annotate
+annotate(globals(), workflows)
 
 crosswalk = {'meta':{'source':'Validation.drawio','sha256':diagram_hash,'vertexCount':len(vertices),'edgeCount':len(diagram_edges),'policy':'Every original vertex and edge is retained. Duplicate labels keep distinct entity identities. Unlabelled, uncertain, and direction-conflicted edges are proposals, not asserted domain triples.'}, 'vertices':vertices, 'edges':diagram_edges}
 manifest = {'revision':REV, 'implementationRevision':IMPLEMENTATION_REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}

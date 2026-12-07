@@ -256,6 +256,13 @@ def main():
         path = entity.get('repositoryPath') or entity.get('path')
         digest = entity.get('sha256')
         if path and digest:
+            if entity.get('evidenceScope') == 'current-workflow-draft':
+                assert path.startswith('docs/semantic/data/scaling/'), path
+                assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+                assert entity.get('revision') is None, path
+                assert entity['status'] == 'Placeholder; execution unverified', path
+                assert entity['previewUrl'] == path.removeprefix('docs/semantic/'), path
+                continue
             if entity.get('evidenceScope') == 'current-inspection':
                 assert path in inspection_records, path
                 assert inspection_records[path]['sha256'] == digest, path

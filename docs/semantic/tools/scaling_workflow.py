@@ -1,5 +1,6 @@
 """Register a local scaling plan without inventing a hosted service or a run."""
 from rdflib import Literal, URIRef
+import hashlib
 
 
 def integrate(c, workflows):
@@ -54,7 +55,7 @@ def integrate(c, workflows):
     for key in quantities[2:]:
         edge(steps[4], HS.hasOutput, key, 'expected quantity', 'Documented plan')
     artifact = entity('artifact/scaling-summary', 'Scaling summary (JSON and CSV)', 'Dataset',
-                      'Expected results/scaling_summary.json and .csv, containing process counts, durations and speedup. No completed scaling run is asserted and no result download is published.', [DCAT.Dataset])
+                      'Expected JSON/CSV summary of process counts, durations and speedup. Linked files are empty templates, not measured results; no completed scaling run is asserted.', [DCAT.Dataset])
     edge(steps[4], HS.hasOutput, artifact, 'expected summary', 'Documented plan')
     item = workflow('scaling-simulation', 'Measure simulation scaling',
                     'Compare one fixed Hele-Shaw configuration with 1, 2 and 4 processes over the same simulation interval.',
@@ -65,7 +66,6 @@ def integrate(c, workflows):
     item.update(persona='Benchmark developer', question='How does the same simulation scale with the number of processes?',
                 start='A Linux environment with a configured runtime, one parameter configuration and at least four allocated CPU cores.',
                 outcome='Per-process result packages, logs and a timing summary with serial-relative speedup.',
-                betty='Prepare & Execute; Visualize & Compare.',
                 handover='Retain the software commit, image identity, parameters, hardware allocation, logs and summaries.',
                 useCaseAction='measure strong scaling for one fixed simulation configuration')
     plan = entity('workflow/scaling-simulation', item['title'], 'Plan', item['summary'], [HS.WorkflowPlan, PROV.Plan])
@@ -77,9 +77,41 @@ def integrate(c, workflows):
     c['g'].add((c['uri'](plan), HS.expectedOutcome, Literal(item['outcome'])))
     edge(plan, HS.hasOutput, artifact, 'expected deliverable', 'Documented plan')
     item['semanticId'] = plan
-    item['artifacts'] = [dict(id=artifact, label='Scaling summary — output specification', url=guide + '#outputs',
-                              type='dcat:Dataset', status='Expected output; execution unverified')]
+    item['artifacts'] = []
     item['stages'][-1]['entities'].append(artifact)
-    item['entities'].append(artifact)
+    file_specs = [
+        (0, 'runtime.yml', 'Runtime environment', 'Record the actual OS, Python, container, OpenFOAM, MPI and CPU environment.'),
+        (1, 'scaling_config.yml', 'Scaling configuration', 'Draft CLI settings for a fixed configuration and 1/2/4-process sweep; not read automatically by the runner.'),
+        (2, 'run_metadata.json', 'Run provenance', 'Record the software commit, image identity, host allocation, command and individual runs.'),
+        (2, 'run_logs.txt', 'Solver logs', 'Replace the placeholder with actual serial/parallel solver log references and exit codes.'),
+        (3, 'validation_report.md', 'Validation report', 'Record completion, reconstruction and serial/parallel numerical agreement with justified tolerances.'),
+        (4, 'scaling_summary.json', 'Scaling summary · JSON', 'Empty JSON template; replace with the generated summary after verified execution.'),
+        (4, 'scaling_summary.csv', 'Scaling summary · CSV', 'Header-only CSV template; no measurements are present.'),
+    ]
+    for index, filename, label, description in file_specs:
+        url = 'data/scaling/' + filename
+        data = (c['OUT'] / url).read_bytes()
+        key = 'artifact/scaling/' + filename
+        state = 'Placeholder; execution unverified'
+        c['add'](key, label, 'Artifact', description, [CR.FileObject],
+                 [{'url': url, 'label': filename + ' (placeholder)'}], state,
+                 previewUrl=url, sourceAction='open placeholder file',
+                 evidenceScope='current-workflow-draft', path='docs/semantic/' + url,
+                 sha256=hashlib.sha256(data).hexdigest(), revision=None)
+        c['g'].add((c['uri'](key), HS.sha256, Literal(hashlib.sha256(data).hexdigest())))
+        c['g'].add((c['uri'](key), HS.path, Literal('docs/semantic/' + url)))
+        c['g'].add((c['uri'](key), SCHEMA.url, URIRef(c['BASE'] + url)))
+        edge(steps[index], HS.hasInput if index < 2 else HS.hasOutput, key,
+             'template input' if index < 2 else 'expected file', 'Documented plan')
+        if index == 4:
+            edge(artifact, HS.hasPart, key, 'summary format', 'Documented plan')
+        c['entities'][steps[index]].setdefault('primaryFileUrl', url)
+        c['entities'][steps[index]]['sourceAction'] = 'open step file (placeholder)'
+        c['entities'][steps[index]]['sources'].append({'url': url, 'label': filename + ' (placeholder)'})
+        c['g'].add((c['uri'](steps[index]), c['DCT'].source, URIRef(c['BASE'] + url)))
+        item['stages'][index]['entities'].append(key)
+        item['artifacts'].append(dict(id=key, label=label, url=url, type='cr:FileObject',
+                                      status=state, stage=definitions[index][1]))
+    item['entities'] = [key for row in item['stages'] for key in row['entities']]
     item['edges'] = c['curated_edges'](item['entities'])
     return [item, *workflows]

@@ -17,6 +17,34 @@ PROV = Namespace('http://www.w3.org/ns/prov#')
 
 
 class LifecycleTest(unittest.TestCase):
+    def test_archetype_assignments_and_scaling_step_files(self):
+        model = json.loads((SITE / 'data/model.json').read_text())
+        entities = {e['id']: e for e in model['entities']}
+        for workflow in model['workflows']:
+            expected = 'doris' if workflow['slug'] == 'scaling-simulation' else 'betty'
+            self.assertEqual(workflow['archetype']['id'], expected)
+            self.assertTrue((SITE / workflow['archetype']['image']).is_file())
+            self.assertTrue(workflow['archetype']['url'].startswith('https://nfdi4ing.de/'))
+        scaling = model['workflows'][0]
+        self.assertEqual(len(scaling['artifacts']), 7)
+        for stage in scaling['stages']:
+            step = entities[stage['entities'][0]]
+            self.assertTrue((SITE / step['primaryFileUrl']).is_file())
+            files = [entities[key] for key in stage['entities']
+                     if entities[key].get('evidenceScope') == 'current-workflow-draft']
+            self.assertTrue(files, stage['id'])
+            for entry in files:
+                self.assertEqual(entry['status'], 'Placeholder; execution unverified')
+                self.assertIsNone(entry['revision'])
+                data = (SITE / entry['previewUrl']).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), entry['sha256'])
+                self.assertTrue(any(e['source'] == step['id'] and e['target'] == entry['id']
+                                    for e in scaling['edges']))
+        summary = json.loads((SITE / 'data/scaling/scaling_summary.json').read_text())
+        self.assertFalse(summary['execution_verified'])
+        self.assertEqual(summary['rows'], [])
+        self.assertEqual(len((SITE / 'data/scaling/scaling_summary.csv').read_text().splitlines()), 1)
+
     def test_local_and_service_workflows_are_rdf_plans(self):
         model = json.loads((SITE / 'data/model.json').read_text())
         graph = Graph().parse(SITE / 'model.ttl')
@@ -27,7 +55,7 @@ class LifecycleTest(unittest.TestCase):
             plan = URIRef(BASE + '#' + workflow['semanticId'])
             self.assertIn((plan, RDF.type, PROV.Plan), graph)
             self.assertNotIn((plan, RDF.type, PROV.Activity), graph)
-            for field in ('persona', 'question', 'start', 'outcome', 'betty'):
+            for field in ('persona', 'question', 'start', 'outcome', 'archetype', 'archetypeMapping'):
                 self.assertTrue(workflow[field])
         actual = URIRef(BASE + '#run/verified-inspection')
         self.assertIn((actual, RDF.type, PROV.Activity), graph)

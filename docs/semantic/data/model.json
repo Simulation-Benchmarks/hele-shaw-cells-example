@@ -447,6 +447,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/19249305a1b471f49d01",
+      "label": "expected file",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/scaling/execute",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/run_metadata.json"
+    },
+    {
+      "asserted": true,
       "id": "relation/1926fb9573d5321504a8",
       "label": "maps to diagram quantity",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#represents",
@@ -586,6 +596,26 @@
       "sourceDiagramIds": [],
       "status": "Repository mapping",
       "target": "diagram-cell/TBgv5Hgd8a8wxE1-uLRW-8"
+    },
+    {
+      "asserted": true,
+      "id": "relation/2076eeff06e75ccc98bf",
+      "label": "template input",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/scaling/configure",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/scaling_config.yml"
+    },
+    {
+      "asserted": true,
+      "id": "relation/212cfb187485407ba782",
+      "label": "expected file",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/scaling/summarize",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/scaling_summary.json"
     },
     {
       "asserted": false,
@@ -761,6 +791,16 @@
       ],
       "status": "Diagram mapping",
       "target": "step/experiment"
+    },
+    {
+      "asserted": true,
+      "id": "relation/2a6def76dfbb82613595",
+      "label": "assigned archetype",
+      "predicate": "http://purl.org/dc/terms/subject",
+      "source": "workflow/scaling-simulation",
+      "sourceDiagramIds": [],
+      "status": "Project classification",
+      "target": "archetype/doris"
     },
     {
       "asserted": true,
@@ -1165,6 +1205,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/3fc3f3379d2543e45708",
+      "label": "assigned archetype",
+      "predicate": "http://purl.org/dc/terms/subject",
+      "source": "workflow/publish-radar",
+      "sourceDiagramIds": [],
+      "status": "Project classification",
+      "target": "archetype/betty"
+    },
+    {
+      "asserted": true,
       "id": "relation/403faad81c4c0a5d11eb",
       "label": "then",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
@@ -1528,6 +1578,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-2/initial_condition.bubble_z_max"
+    },
+    {
+      "asserted": true,
+      "id": "relation/56269542dbffba36eee4",
+      "label": "expected file",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/scaling/check",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/validation_report.md"
     },
     {
       "asserted": true,
@@ -1959,6 +2019,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-1/solver.writeInterval"
+    },
+    {
+      "asserted": true,
+      "id": "relation/6fec7aaf3bf2bf12610c",
+      "label": "template input",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+      "source": "step/scaling/setup",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/runtime.yml"
     },
     {
       "asserted": true,
@@ -3033,6 +3103,16 @@
       "target": "file/parameters_2.json"
     },
     {
+      "asserted": true,
+      "id": "relation/acd970c803ef1270d101",
+      "label": "assigned archetype",
+      "predicate": "http://purl.org/dc/terms/subject",
+      "source": "workflow/manage-data",
+      "sourceDiagramIds": [],
+      "status": "Project classification",
+      "target": "archetype/betty"
+    },
+    {
       "asserted": false,
       "id": "relation/adbc5f166b6bf076709e",
       "label": "conceptual image input",
@@ -3130,6 +3210,16 @@
       ],
       "status": "Proposed",
       "target": "diagram-cell/gINPJ2q_6kqyxV_ifaUd-30"
+    },
+    {
+      "asserted": true,
+      "id": "relation/b1c1e97c4dc43c37d0b8",
+      "label": "summary format",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "artifact/scaling-summary",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/scaling_summary.json"
     },
     {
       "asserted": false,
@@ -4054,6 +4144,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/e46cee193d76149aa175",
+      "label": "assigned archetype",
+      "predicate": "http://purl.org/dc/terms/subject",
+      "source": "workflow/inspect-results",
+      "sourceDiagramIds": [],
+      "status": "Project classification",
+      "target": "archetype/betty"
+    },
+    {
+      "asserted": true,
       "id": "relation/e4f88ea41e19c1ab6fb2",
       "label": "includes planned stage",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
@@ -4061,6 +4161,16 @@
       "sourceDiagramIds": [],
       "status": "Documented plan",
       "target": "step/scaling/setup"
+    },
+    {
+      "asserted": true,
+      "id": "relation/e59d071fc8295e167c98",
+      "label": "expected file",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/scaling/summarize",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/scaling_summary.csv"
     },
     {
       "asserted": true,
@@ -4126,6 +4236,16 @@
       "sourceDiagramIds": [],
       "status": "Source",
       "target": "binding/configuration-3/domain.b"
+    },
+    {
+      "asserted": true,
+      "id": "relation/e82be7f7e6937b3ae322",
+      "label": "expected file",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+      "source": "step/scaling/execute",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/run_logs.txt"
     },
     {
       "asserted": true,
@@ -4498,6 +4618,16 @@
     },
     {
       "asserted": true,
+      "id": "relation/fed654ba3722d8aa7396",
+      "label": "summary format",
+      "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+      "source": "artifact/scaling-summary",
+      "sourceDiagramIds": [],
+      "status": "Documented plan",
+      "target": "artifact/scaling/scaling_summary.csv"
+    },
+    {
+      "asserted": true,
       "id": "relation/ff0340f90c1b92a37e07",
       "label": "in file",
       "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#inFile",
@@ -4518,6 +4648,42 @@
     }
   ],
   "entities": [
+    {
+      "definition": "Research software engineering. Workflow assignment is the project maintainers' classification.",
+      "id": "archetype/betty",
+      "kind": "Concept",
+      "label": "NFDI4ING archetype Betty",
+      "previewUrl": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/",
+      "sources": [
+        {
+          "label": "Official NFDI4ING archetype",
+          "url": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/"
+        }
+      ],
+      "status": "Project classification",
+      "types": [
+        "schema:DefinedTerm"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/betty"
+    },
+    {
+      "definition": "High-performance measurement & computation. Workflow assignment is the project maintainers' classification.",
+      "id": "archetype/doris",
+      "kind": "Concept",
+      "label": "NFDI4ING archetype Doris",
+      "previewUrl": "https://nfdi4ing.de/home/25_services/25_highperformancecomputing/",
+      "sources": [
+        {
+          "label": "Official NFDI4ING archetype",
+          "url": "https://nfdi4ing.de/home/25_services/25_highperformancecomputing/"
+        }
+      ],
+      "status": "Project classification",
+      "types": [
+        "schema:DefinedTerm"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/doris"
+    },
     {
       "definition": "Configuration 1 reference alpha fields, log, metric values and tolerances. This is simulation-regression evidence, not an experimental observation.",
       "id": "artifact/baseline",
@@ -4881,7 +5047,7 @@
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/saved-run"
     },
     {
-      "definition": "Expected results/scaling_summary.json and .csv, containing process counts, durations and speedup. No completed scaling run is asserted and no result download is published.",
+      "definition": "Expected JSON/CSV summary of process counts, durations and speedup. Linked files are empty templates, not measured results; no completed scaling run is asserted.",
       "id": "artifact/scaling-summary",
       "kind": "Dataset",
       "label": "Scaling summary (JSON and CSV)",
@@ -4898,6 +5064,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -4905,6 +5099,167 @@
         "dcat:Dataset"
       ],
       "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling-summary"
+    },
+    {
+      "definition": "Replace the placeholder with actual serial/parallel solver log references and exit codes.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/run_logs.txt",
+      "kind": "Artifact",
+      "label": "Solver logs",
+      "path": "docs/semantic/data/scaling/run_logs.txt",
+      "previewUrl": "data/scaling/run_logs.txt",
+      "revision": null,
+      "sha256": "0c3b747c3c5f5c04fdcce4f0fd36c7f444f366ed7d9b09cdbb5073f6eabd7d95",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/run_logs.txt"
+    },
+    {
+      "definition": "Record the software commit, image identity, host allocation, command and individual runs.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/run_metadata.json",
+      "kind": "Artifact",
+      "label": "Run provenance",
+      "path": "docs/semantic/data/scaling/run_metadata.json",
+      "previewUrl": "data/scaling/run_metadata.json",
+      "revision": null,
+      "sha256": "50e3a24cbe2da0bc0f192a818db05073ff981c67d000c30a0e43b57367cf1a00",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/run_metadata.json"
+    },
+    {
+      "definition": "Record the actual OS, Python, container, OpenFOAM, MPI and CPU environment.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/runtime.yml",
+      "kind": "Artifact",
+      "label": "Runtime environment",
+      "path": "docs/semantic/data/scaling/runtime.yml",
+      "previewUrl": "data/scaling/runtime.yml",
+      "revision": null,
+      "sha256": "13123295bf89f696deb72f389c285bb7e01039aaadc5ea1bf7c264ad3ba913f0",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/runtime.yml"
+    },
+    {
+      "definition": "Draft CLI settings for a fixed configuration and 1/2/4-process sweep; not read automatically by the runner.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/scaling_config.yml",
+      "kind": "Artifact",
+      "label": "Scaling configuration",
+      "path": "docs/semantic/data/scaling/scaling_config.yml",
+      "previewUrl": "data/scaling/scaling_config.yml",
+      "revision": null,
+      "sha256": "4ef590cf84d02edc22e812462dd04088df9fb84232d3ae834d6d14c3ff1e2df6",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/scaling_config.yml"
+    },
+    {
+      "definition": "Header-only CSV template; no measurements are present.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/scaling_summary.csv",
+      "kind": "Artifact",
+      "label": "Scaling summary · CSV",
+      "path": "docs/semantic/data/scaling/scaling_summary.csv",
+      "previewUrl": "data/scaling/scaling_summary.csv",
+      "revision": null,
+      "sha256": "f0faba69c8852510e6ebeeacb13f97d2b312c01851db60d99525c24d7e704e8e",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/scaling_summary.csv"
+    },
+    {
+      "definition": "Empty JSON template; replace with the generated summary after verified execution.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/scaling_summary.json",
+      "kind": "Artifact",
+      "label": "Scaling summary · JSON",
+      "path": "docs/semantic/data/scaling/scaling_summary.json",
+      "previewUrl": "data/scaling/scaling_summary.json",
+      "revision": null,
+      "sha256": "ffb7c69ff4ad4f9892b321f90cdc4cbac0331308a50a4154681cbf2f10eea68c",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/scaling_summary.json"
+    },
+    {
+      "definition": "Record completion, reconstruction and serial/parallel numerical agreement with justified tolerances.",
+      "evidenceScope": "current-workflow-draft",
+      "id": "artifact/scaling/validation_report.md",
+      "kind": "Artifact",
+      "label": "Validation report",
+      "path": "docs/semantic/data/scaling/validation_report.md",
+      "previewUrl": "data/scaling/validation_report.md",
+      "revision": null,
+      "sha256": "08fdb9c55ee527514d71ae7c7357d5a600c24cf8d5fe96be4d82b0cf4218afed",
+      "sourceAction": "open placeholder file",
+      "sources": [
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        }
+      ],
+      "status": "Placeholder; execution unverified",
+      "types": [
+        "cr:FileObject"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling/validation_report.md"
     },
     {
       "definition": "Time-resolved solver fields are documented in saved notebook outputs; committed baseline alpha.air fields are also available.",
@@ -9734,6 +10089,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -9760,6 +10143,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -10417,6 +10828,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -10815,6 +11254,8 @@
       "label": "Check execution evidence",
       "navigation": "explore",
       "previewUrl": "guides/scaling.html#check",
+      "primaryFileUrl": "data/scaling/validation_report.md",
+      "sourceAction": "open step file (placeholder)",
       "sources": [
         {
           "label": "docs/semantic/guides/scaling.html",
@@ -10827,6 +11268,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -10842,6 +11311,8 @@
       "label": "Select fixed inputs",
       "navigation": "explore",
       "previewUrl": "guides/scaling.html#configure",
+      "primaryFileUrl": "data/scaling/scaling_config.yml",
+      "sourceAction": "open step file (placeholder)",
       "sources": [
         {
           "label": "docs/semantic/guides/scaling.html",
@@ -10854,6 +11325,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -10869,6 +11368,8 @@
       "label": "Run serial and parallel cases",
       "navigation": "explore",
       "previewUrl": "guides/scaling.html#run",
+      "primaryFileUrl": "data/scaling/run_metadata.json",
+      "sourceAction": "open step file (placeholder)",
       "sources": [
         {
           "label": "docs/semantic/guides/scaling.html",
@@ -10881,6 +11382,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -10896,6 +11425,8 @@
       "label": "Prepare the runtime",
       "navigation": "explore",
       "previewUrl": "guides/scaling.html#setup",
+      "primaryFileUrl": "data/scaling/runtime.yml",
+      "sourceAction": "open step file (placeholder)",
       "sources": [
         {
           "label": "docs/semantic/guides/scaling.html",
@@ -10908,6 +11439,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -10923,6 +11482,8 @@
       "label": "Compare and retain timings",
       "navigation": "explore",
       "previewUrl": "guides/scaling.html#outputs",
+      "primaryFileUrl": "data/scaling/scaling_summary.json",
+      "sourceAction": "open step file (placeholder)",
       "sources": [
         {
           "label": "docs/semantic/guides/scaling.html",
@@ -10935,6 +11496,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11154,6 +11743,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11180,6 +11797,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11207,6 +11852,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11234,6 +11907,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11261,6 +11962,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11348,6 +12077,34 @@
         {
           "label": "openfoam/case_template/system/decomposeParDict.template",
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+        },
+        {
+          "label": "runtime.yml (placeholder)",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "label": "scaling_config.yml (placeholder)",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "label": "run_metadata.json (placeholder)",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "label": "run_logs.txt (placeholder)",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "label": "validation_report.md (placeholder)",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "label": "scaling_summary.json (placeholder)",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "label": "scaling_summary.csv (placeholder)",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
       "status": "Documented plan; execution unverified",
@@ -11417,7 +12174,7 @@
     ],
     "sourceManifestSha256": "a8f26545781493259650726fb799c009e6f5351dc99266e2412724d1362257da",
     "title": "Hele-Shaw semantic atlas",
-    "triples": 6245,
+    "triples": 6433,
     "variableCount": 34,
     "version": "1.0.0-review"
   },
@@ -11723,16 +12480,73 @@
           "url": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
         }
       ],
+      "archetype": {
+        "focus": "High-performance measurement & computation",
+        "id": "doris",
+        "image": "assets/archetypes/doris.jpg",
+        "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Doris_mitHintergrund-300x300.jpg",
+        "name": "Doris",
+        "url": "https://nfdi4ing.de/home/25_services/25_highperformancecomputing/"
+      },
+      "archetypeMapping": "Prepare the HPC runtime; execute and compare parallel simulations.",
       "artifacts": [
         {
-          "id": "artifact/scaling-summary",
-          "label": "Scaling summary — output specification",
-          "status": "Expected output; execution unverified",
-          "type": "dcat:Dataset",
-          "url": "guides/scaling.html#outputs"
+          "id": "artifact/scaling/runtime.yml",
+          "label": "Runtime environment",
+          "stage": "Prepare the runtime",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/runtime.yml"
+        },
+        {
+          "id": "artifact/scaling/scaling_config.yml",
+          "label": "Scaling configuration",
+          "stage": "Select fixed inputs",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/scaling_config.yml"
+        },
+        {
+          "id": "artifact/scaling/run_metadata.json",
+          "label": "Run provenance",
+          "stage": "Run serial and parallel cases",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/run_metadata.json"
+        },
+        {
+          "id": "artifact/scaling/run_logs.txt",
+          "label": "Solver logs",
+          "stage": "Run serial and parallel cases",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/run_logs.txt"
+        },
+        {
+          "id": "artifact/scaling/validation_report.md",
+          "label": "Validation report",
+          "stage": "Check execution evidence",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/validation_report.md"
+        },
+        {
+          "id": "artifact/scaling/scaling_summary.json",
+          "label": "Scaling summary · JSON",
+          "stage": "Compare and retain timings",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/scaling_summary.json"
+        },
+        {
+          "id": "artifact/scaling/scaling_summary.csv",
+          "label": "Scaling summary · CSV",
+          "stage": "Compare and retain timings",
+          "status": "Placeholder; execution unverified",
+          "type": "cr:FileObject",
+          "url": "data/scaling/scaling_summary.csv"
         }
       ],
-      "betty": "Prepare & Execute; Visualize & Compare.",
       "caveat": "Executable procedure; parallel solver execution remains unverified. Historical notebook results are not evidence of this scaling sweep.",
       "edges": [
         {
@@ -11757,6 +12571,56 @@
         },
         {
           "asserted": true,
+          "id": "relation/19249305a1b471f49d01",
+          "label": "expected file",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+          "source": "step/scaling/execute",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/run_metadata.json"
+        },
+        {
+          "asserted": true,
+          "id": "relation/2076eeff06e75ccc98bf",
+          "label": "template input",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+          "source": "step/scaling/configure",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/scaling_config.yml"
+        },
+        {
+          "asserted": true,
+          "id": "relation/212cfb187485407ba782",
+          "label": "expected file",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+          "source": "step/scaling/summarize",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/scaling_summary.json"
+        },
+        {
+          "asserted": true,
+          "id": "relation/56269542dbffba36eee4",
+          "label": "expected file",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+          "source": "step/scaling/check",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/validation_report.md"
+        },
+        {
+          "asserted": true,
+          "id": "relation/6fec7aaf3bf2bf12610c",
+          "label": "template input",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput",
+          "source": "step/scaling/setup",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/runtime.yml"
+        },
+        {
+          "asserted": true,
           "id": "relation/a842c34debd88009d8e7",
           "label": "next planned step",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
@@ -11767,6 +12631,36 @@
         },
         {
           "asserted": true,
+          "id": "relation/b1c1e97c4dc43c37d0b8",
+          "label": "summary format",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+          "source": "artifact/scaling-summary",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/scaling_summary.json"
+        },
+        {
+          "asserted": true,
+          "id": "relation/e59d071fc8295e167c98",
+          "label": "expected file",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+          "source": "step/scaling/summarize",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/scaling_summary.csv"
+        },
+        {
+          "asserted": true,
+          "id": "relation/e82be7f7e6937b3ae322",
+          "label": "expected file",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput",
+          "source": "step/scaling/execute",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/run_logs.txt"
+        },
+        {
+          "asserted": true,
           "id": "relation/ed67e029c43c73959ecc",
           "label": "next planned step",
           "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes",
@@ -11774,6 +12668,16 @@
           "sourceDiagramIds": [],
           "status": "Documented plan",
           "target": "step/scaling/summarize"
+        },
+        {
+          "asserted": true,
+          "id": "relation/fed654ba3722d8aa7396",
+          "label": "summary format",
+          "predicate": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart",
+          "source": "artifact/scaling-summary",
+          "sourceDiagramIds": [],
+          "status": "Documented plan",
+          "target": "artifact/scaling/scaling_summary.csv"
         },
         {
           "asserted": true,
@@ -11788,11 +12692,18 @@
       ],
       "entities": [
         "step/scaling/setup",
+        "artifact/scaling/runtime.yml",
         "step/scaling/configure",
+        "artifact/scaling/scaling_config.yml",
         "step/scaling/execute",
+        "artifact/scaling/run_metadata.json",
+        "artifact/scaling/run_logs.txt",
         "step/scaling/check",
+        "artifact/scaling/validation_report.md",
         "step/scaling/summarize",
-        "artifact/scaling-summary"
+        "artifact/scaling-summary",
+        "artifact/scaling/scaling_summary.json",
+        "artifact/scaling/scaling_summary.csv"
       ],
       "graphKey": "diagram/scaling-simulation",
       "handover": "Retain the software commit, image identity, parameters, hardware allocation, logs and summaries.",
@@ -11805,7 +12716,8 @@
       "stages": [
         {
           "entities": [
-            "step/scaling/setup"
+            "step/scaling/setup",
+            "artifact/scaling/runtime.yml"
           ],
           "id": "setup",
           "summary": "Install dependencies and build the selected container image; record software and image identity.",
@@ -11813,7 +12725,8 @@
         },
         {
           "entities": [
-            "step/scaling/configure"
+            "step/scaling/configure",
+            "artifact/scaling/scaling_config.yml"
           ],
           "id": "configure",
           "summary": "Select one configuration, process counts and a fixed end time; hold the physical problem and CPU allocation constant.",
@@ -11821,7 +12734,9 @@
         },
         {
           "entities": [
-            "step/scaling/execute"
+            "step/scaling/execute",
+            "artifact/scaling/run_metadata.json",
+            "artifact/scaling/run_logs.txt"
           ],
           "id": "execute",
           "summary": "Generate a missing mesh, render dictionaries, initialize fields, run the solver and reconstruct parallel fields.",
@@ -11829,7 +12744,8 @@
         },
         {
           "entities": [
-            "step/scaling/check"
+            "step/scaling/check",
+            "artifact/scaling/validation_report.md"
           ],
           "id": "check",
           "summary": "Inspect logs and reconstructed fields; verify completion and compare serial/parallel results with stated tolerances.",
@@ -11838,7 +12754,9 @@
         {
           "entities": [
             "step/scaling/summarize",
-            "artifact/scaling-summary"
+            "artifact/scaling-summary",
+            "artifact/scaling/scaling_summary.json",
+            "artifact/scaling/scaling_summary.csv"
           ],
           "id": "summarize",
           "summary": "Write JSON/CSV summaries and retain parameters, runtime identity and logs; repeat runs to assess variability.",
@@ -11878,6 +12796,15 @@
           "url": "data/lifecycle/evaluation-report.html"
         }
       ],
+      "archetype": {
+        "focus": "Research software engineering",
+        "id": "betty",
+        "image": "assets/archetypes/betty.jpg",
+        "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg",
+        "name": "Betty",
+        "url": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/"
+      },
+      "archetypeMapping": "Prepare & Execute; Visualize & Compare (slide 6, stations 4–5).",
       "artifacts": [
         {
           "id": "artifact/evaluation-report",
@@ -11887,7 +12814,6 @@
           "url": "data/lifecycle/evaluation-report.html"
         }
       ],
-      "betty": "Prepare & Execute; Visualize & Compare (slide 6, stations 4–5).",
       "caveat": "Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.",
       "edges": [
         {
@@ -12019,6 +12945,15 @@
           "url": "data/lifecycle/hele-shaw-recorded-results.zip"
         }
       ],
+      "archetype": {
+        "focus": "Research software engineering",
+        "id": "betty",
+        "image": "assets/archetypes/betty.jpg",
+        "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg",
+        "name": "Betty",
+        "url": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/"
+      },
+      "archetypeMapping": "Store & Document (slide 6, station 6).",
       "artifacts": [
         {
           "id": "coscine/resource",
@@ -12028,7 +12963,6 @@
           "url": "data/lifecycle/guide.html#coscine"
         }
       ],
-      "betty": "Store & Document (slide 6, station 6).",
       "caveat": "Upload blocked (29 November 2026): Coscine login and project creation succeeded, but the project has 0 GB of Web storage allocated. JARDS requires a PI with a PhD or equivalent qualification. The PI qualification/title, institute and NFDI4ING participation details remain unconfirmed, so the storage application is saved as a draft and has not been submitted. No dataset was uploaded and no storage resource PID is available.",
       "edges": [
         {
@@ -12184,6 +13118,15 @@
           "url": "data/lifecycle/hele-shaw-recorded-results.zip"
         }
       ],
+      "archetype": {
+        "focus": "Research software engineering",
+        "id": "betty",
+        "image": "assets/archetypes/betty.jpg",
+        "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg",
+        "name": "Betty",
+        "url": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/"
+      },
+      "archetypeMapping": "Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.",
       "artifacts": [
         {
           "id": "radar/deposit",
@@ -12193,7 +13136,6 @@
           "url": "https://radar4ing.scc.kit.edu/radar/de/dataset/rn142j3zkrm11gm6"
         }
       ],
-      "betty": "Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.",
       "caveat": "Dataset record available (29 November 2026): the user reports importing the prepared XML and supplied the linked RADAR record. Open our RADAR dataset below; login and workspace permissions may be required. File upload, curator approval and publication remain unverified. No dataset DOI has been recorded.",
       "edges": [
         {
