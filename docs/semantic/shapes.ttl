@@ -25,7 +25,7 @@ hs:WorkflowPlanShape a sh:NodeShape ;
   sh:targetClass hs:WorkflowPlan ;
   sh:not [ sh:class prov:Activity ] ;
   sh:not [ sh:class m4i:ProcessingStep ] ;
-  sh:property [ sh:path hs:usesService ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Service ] ;
+  sh:property [ sh:path hs:usesService ; sh:maxCount 1 ; sh:class schema:Service ] ;
   sh:property [ sh:path hs:hasPart ; sh:minCount 5 ; sh:maxCount 5 ] ;
   sh:property [ sh:path hs:expectedOutcome ; sh:minCount 1 ; sh:datatype xsd:string ] .
 

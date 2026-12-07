@@ -36,13 +36,13 @@ def main() -> None:
     marker.touch()
     files = ("index.html", "app.js", "drawio-viewer.js", "tokens.css", "style.css", "model.ttl", "model.jsonld",
              "vocabulary.ttl", "shapes.ttl", "validation.json", "nfdi4ing-services.json",
-             "ATTRIBUTION.md", "JUPYTER.md", "jupyter.json", "jupyter-validation.json", ".nojekyll")
+             "ATTRIBUTION.md", "WORKFLOWS.md", "JUPYTER.md", "jupyter.json", "jupyter-validation.json", ".nojekyll")
     for name in files:
         source = SITE / name
         if not source.is_file():
             raise FileNotFoundError(source)
         shutil.copy2(source, output / name)
-    for name in ("data", "assets", "notebooks", "source", "vendor"):
+    for name in ("data", "assets", "notebooks", "source", "vendor", "guides"):
         source = SITE / name
         if source.is_dir():
             shutil.copytree(source, output / name)

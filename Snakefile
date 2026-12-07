@@ -33,8 +33,11 @@ rule all:
 rule create_mesh:
     input: "parameters_{config}.json"
     output: "mesh_{config}.tar.gz"
+    params:
+        runtime=config.get("runtime", "auto"),
+        image=config.get("image", "hele-shaw:latest"),
     shell:
-        "python create_mesh.py {wildcards.config}"
+        "python create_mesh.py {wildcards.config} --runtime {params.runtime:q} --docker-image {params.image:q}"
 
 
 rule run_openfoam:
@@ -45,13 +48,17 @@ rule run_openfoam:
         metrics="results/{config}/solution_metrics.json",
         zip="results/{config}/solution_field_data.zip",
     log: "results/{config}/snakemake.log"
+    threads: config.get("parallel", {}).get("nProcs", 1)
+    params:
+        runtime=config.get("runtime", "auto"),
+        image=config.get("image", "hele-shaw:latest"),
     shell:
-        "cd openfoam && "
-        "snakemake --cores 1 "
-        "--snakefile Snakefile "
-        "--config configuration={wildcards.config} "
-        "--directory .. "
-        "2>&1 | tee ../{log}"
+        "python openfoam/run_simulation.py "
+        "--input-parameter-file {input.params:q} --input-mesh-file {input.mesh:q} "
+        "--output-metrics-file {output.metrics:q} --output-solution-file-zip {output.zip:q} "
+        "--workdir results/{wildcards.config} --n-processes {threads} "
+        "--runtime {params.runtime:q} --docker-image {params.image:q} 2>&1 | tee {log:q}"
+
 
 
 rule summarize:

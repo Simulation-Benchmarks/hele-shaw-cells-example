@@ -1,0 +1,10 @@
+# DRAFT TEMPLATE — proposed inputs, not evidence of an executed run.
+# Pass these values as CLI flags; the runner does not read this YAML.
+status: placeholder
+configuration: 1
+process_counts: [1, 2, 4]
+end_time_seconds: 0.2
+decomposition_method: scotch
+mesh_sha256: null
+parameter_file_sha256: null
+command_line: null

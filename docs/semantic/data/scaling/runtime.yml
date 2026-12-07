@@ -1,0 +1,13 @@
+# PLACEHOLDER — fill in the environment actually used before running.
+# Documentation template; not automatically read by the runner.
+status: placeholder
+operating_system: null
+python_version: null
+container_runtime: null
+container_runtime_version: null
+image_reference: null
+image_digest_or_sif_sha256: null
+openfoam_version: null
+mpi_version: null
+cpu_model: null
+allocated_cores: null

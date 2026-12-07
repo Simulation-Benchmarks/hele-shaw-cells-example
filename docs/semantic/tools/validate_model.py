@@ -126,11 +126,12 @@ def main():
           and hashlib.sha256(diagram_bytes).hexdigest() == manifest['diagram']['sha256']
           == model['meta']['diagramSha256'] == crosswalk['meta']['sha256'])
     for record in manifest['files']:
-        assert record['revision'] == model['meta']['revision'] == manifest['revision'], record['path']
+        assert model['meta']['revision'] == manifest['revision']
+        assert record['revision'] in {manifest['revision'], manifest['implementationRevision']}, record['path']
         data = subprocess.check_output(['git', 'show', f'{record["revision"]}:{record["path"]}'], cwd=ROOT)
         assert hashlib.sha256(data).hexdigest() == record['sha256'] and len(data) == record['bytes'], record['path']
         assert record['url'] == f'{manifest["repository"]}/blob/{record["revision"]}/{record["path"]}', record['path']
-    checks.append(f'All {len(manifest["files"])} source hashes and links match the pinned Git revision')
+    checks.append(f'All {len(manifest["files"])} source hashes and links match their declared Git revisions')
     bindings = json.loads((HERE / 'source/parameter-bindings.json').read_text())
     parameter_sources = {str(number): json.loads(subprocess.check_output(
         ['git', 'show', f'{manifest["revision"]}:parameters_{number}.json'], cwd=ROOT)) for number in (1, 2, 3)}
@@ -174,8 +175,8 @@ def main():
     check('Negative test: a proposal cannot be marked as an asserted fact', not negative)
 
     workflow_slugs = [workflow['slug'] for workflow in model['workflows']]
-    check('All three service workflows exist with stable unique section anchors',
-          workflow_slugs == ['inspect-results', 'manage-data', 'publish-radar'])
+    check('All four service workflows exist with stable unique section anchors',
+          workflow_slugs == ['scaling-simulation', 'inspect-results', 'manage-data', 'publish-radar'])
     canonical = {(edge['source'], edge['target'], edge['predicate'], edge.get('id')) for edge in edges}
     for view in [model['overview'], *model['workflows']]:
         assert set(view['entities']) <= entities.keys()
@@ -255,6 +256,13 @@ def main():
         path = entity.get('repositoryPath') or entity.get('path')
         digest = entity.get('sha256')
         if path and digest:
+            if entity.get('evidenceScope') == 'current-workflow-draft':
+                assert path.startswith('docs/semantic/data/scaling/'), path
+                assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+                assert entity.get('revision') is None, path
+                assert entity['status'] == 'Placeholder; execution unverified', path
+                assert entity['previewUrl'] == path.removeprefix('docs/semantic/'), path
+                continue
             if entity.get('evidenceScope') == 'current-inspection':
                 assert path in inspection_records, path
                 assert inspection_records[path]['sha256'] == digest, path

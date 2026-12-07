@@ -27,7 +27,7 @@ const canvas = $('canvas'), drawing = $('drawing'), tip = $('tip');
 let key = 'overview', section = 'overview', context = '', documentView = false;
 let scale = 1, x = 0, y = 0, w = 100, h = 100, drag = null, tipTimer, originalSvg;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sourceFor = e => e.navigation === 'explore' ? null : (e.launchUrl || e.previewUrl) ? {url: e.launchUrl || e.previewUrl, target: e.launchUrl ? '_self' : '_blank'} : e.sources?.[0];
+const sourceFor = e => e.primaryFileUrl ? {url: e.primaryFileUrl, target: '_blank'} : e.navigation === 'explore' ? null : (e.launchUrl || e.previewUrl) ? {url: e.launchUrl || e.previewUrl, target: e.launchUrl ? '_self' : '_blank'} : e.sources?.[0];
 const entityLink = (id, owner = context) => '#' + (section === 'workflows' ? 'workflows' : 'overview') + '/' + encodeURIComponent(id)
   + (section === 'workflows' && owner ? '?from=' + encodeURIComponent(owner) : '');
 const legendMarkup = graph => (graph.legend || []).map(item =>
@@ -186,13 +186,17 @@ function bindGraph(container, graph, label, owner = '', prefix = 'canvas') {
 function buildCatalog() {
   $('workflow-page').innerHTML = `<div id="workflows" class="workflow-intro"><p class="eyebrow">Repository examples</p>
     <h1 id="workflows-title" tabindex="-1">Workflows</h1>
-    <p>Evaluate results in Jupyter, manage a working dataset in Coscine, and publish a selected snapshot through RADAR4ING. <a href="data/lifecycle/guide.html#betty">How these workflows map to Betty</a>.</p></div>
+    <p>Measure simulation scaling locally, evaluate results in Jupyter, manage a working dataset in Coscine, and publish a selected snapshot through RADAR4ING. <a href="https://nfdi4ing.de/home/25_aboutus/25_workprogramme/" target="_blank" rel="noopener noreferrer">About the NFDI4ING archetypes</a>.</p></div>
     <nav class="workflow-contents" aria-label="Workflow contents"><h2>Contents</h2><ol>
     ${m.workflows.map(w => `<li><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a><p>${esc(w.summary)}</p></li>`).join('')}
     </ol></nav><div class="workflow-sections">${m.workflows.map((workflow, index) => `
       <article class="workflow-section" id="workflow-${esc(workflow.slug)}" aria-labelledby="heading-${esc(workflow.slug)}">
         <div class="workflow-heading"><div><p class="eyebrow">Workflow ${index + 1}</p>
-        <h2 id="heading-${esc(workflow.slug)}" tabindex="-1">${esc(workflow.title)}</h2></div><a class="back-contents" href="#workflows">↑ Contents</a></div>
+        <h2 id="heading-${esc(workflow.slug)}" tabindex="-1">${esc(workflow.title)}</h2></div>
+        <a class="archetype-badge archetype-${esc(workflow.archetype.id)}" href="${esc(workflow.archetype.url)}" target="_blank" rel="noopener noreferrer" aria-label="NFDI4ING archetype ${esc(workflow.archetype.name)} — official description">
+          <img src="${esc(workflow.archetype.image)}" alt="NFDI4ING archetype ${esc(workflow.archetype.name)}" width="64" height="64">
+          <span><small>NFDI4ING ARCHETYPE</small><strong>${esc(workflow.archetype.name)}</strong><span>${esc(workflow.archetype.focus)}</span></span>
+        </a><a class="back-contents" href="#workflows">↑ Contents</a></div>
         <p class="workflow-summary">${esc(workflow.summary)}</p>
         <dl class="workflow-contract"><dt>For</dt><dd>${esc(workflow.persona)}</dd><dt>Start</dt><dd>${esc(workflow.start)}</dd><dt>Outcome</dt><dd>${esc(workflow.outcome)}</dd></dl>
         <p class="workflow-evidence${workflow.evidenceState === 'blocked' ? ' workflow-evidence-blocked' : ''}">${esc(workflow.caveat)}</p>
@@ -201,8 +205,8 @@ function buildCatalog() {
         <div class="inline-diagram" tabindex="0" role="region" aria-label="${esc(workflow.title)} diagram; scroll horizontally if needed"><div class="semantic-graph" data-workflow="${esc(workflow.slug)}"></div></div>
         <div class="inline-legend" aria-label="Entity colours">${legendMarkup(graphs[workflow.graphKey])}</div>
         <section class="workflow-artifacts" aria-labelledby="artifacts-${esc(workflow.slug)}"><h3 id="artifacts-${esc(workflow.slug)}">Research artifacts</h3>
-        <ul>${(workflow.artifacts || []).map(artifact => `<li><a href="${esc(artifact.url)}" target="_blank" rel="noopener noreferrer">${esc(artifact.label)} ↗</a><p>${esc(artifact.status)} · <code>${esc(artifact.type)}</code></p><a class="artifact-model-link" href="#overview/${encodeURIComponent(artifact.id)}">Explore artifact in the semantic model →</a></li>`).join('')}</ul></section>
-        <details class="workflow-details"><summary>Step-by-step instructions</summary><ol>${workflow.stages.map(stage => `<li><strong>${esc(stage.title)}</strong><p>${esc(stage.summary)}</p></li>`).join('')}</ol><p>${esc(workflow.handover)}</p><p class="workflow-mapping">Betty: ${esc(workflow.betty)}</p><a href="#overview/${encodeURIComponent(workflow.semanticId)}">Explore this workflow in the semantic model</a></details>
+        <ul>${(workflow.artifacts || []).map(artifact => `<li><a href="${esc(artifact.url)}" target="_blank" rel="noopener noreferrer">${esc(artifact.label)} ↗</a><p>${artifact.stage ? esc(artifact.stage) + ' · ' : ''}${esc(artifact.status)} · <code>${esc(artifact.type)}</code></p><a class="artifact-model-link" href="#overview/${encodeURIComponent(artifact.id)}">Explore artifact in the semantic model →</a></li>`).join('')}</ul></section>
+        <details class="workflow-details"><summary>Step-by-step instructions</summary><ol>${workflow.stages.map(stage => `<li><strong>${esc(stage.title)}</strong><p>${esc(stage.summary)}</p></li>`).join('')}</ol><p>${esc(workflow.handover)}</p><p class="workflow-mapping">${esc(workflow.archetype.name)}: ${esc(workflow.archetypeMapping)}</p><a href="#overview/${encodeURIComponent(workflow.semanticId)}">Explore this workflow in the semantic model</a></details>
         ${workflow.note ? `<div class="workflow-notes"><p>${esc(workflow.note)}</p></div>` : ''}
       </article>`).join('')}</div>`;
   $('workflow-page').querySelectorAll('[data-workflow]').forEach(container => {
@@ -215,6 +219,8 @@ function buildUseCases() {
   $('use-cases-page').innerHTML = `<div class="workflow-intro"><p class="eyebrow">Services in practice</p>
     <h1 id="use-cases-title" tabindex="-1">NFDI4Ing Use Cases</h1>
     <p>Three research questions, three services, and a shared dataset: evaluate, collaborate, publish. <a href="data/lifecycle/guide.html#model">Explore the lifecycle and semantic model</a>.</p></div>
+    <div class="local-use-cases">${m.workflows.filter(w => !(m.services || []).some(s => s.workflowSlugs.includes(w.slug))).map(w => `
+      <article class="local-use-case"><h2>${esc(w.question)}</h2><p>${esc(w.persona)} · ${esc(w.outcome)}</p><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a></article>`).join('')}</div>
     <div class="service-list">${(m.services || []).map(service => `
       <section class="service-entry" aria-labelledby="service-${esc(service.id)}">
         <div class="service-heading"><p class="eyebrow">Service</p>

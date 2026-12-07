@@ -1,0 +1,38 @@
+# Consolidated dependencies for the Hele-Shaw cells workflow.
+# Reflected in environment.yml (conda) but usable with plain `venv` + `pip`.
+# Install with:
+#   python3 -m venv .venv
+#   .venv/bin/pip install --upgrade pip
+#   .venv/bin/pip install -r requirements.txt
+#   source .venv/bin/activate
+
+# --- Core workflow (top-level: generate_config.py, create_mesh.py, Snakefile) ---
+jinja2
+pyyaml
+snakemake>=7
+
+# --- Post-processing / finger pipeline / plotting (openfoam/ scripts) ---
+numpy
+scipy
+pandas
+scikit-image
+pillow
+matplotlib
+
+# --- Reference-frame extraction (scripts/extract_reference_frame.py) ---
+imageio[ffmpeg]
+
+# --- Walkthrough notebook & execution ---
+jupyterlab
+nbformat
+nbclient
+nbconvert
+
+# --- Semantic docs build tools (docs/semantic/tools) ---
+pyshacl
+rdflib
+beautifulsoup4
+latex2mathml
+
+# --- Testing (tests/test_finger_pipeline.py) ---
+pytest

@@ -39,8 +39,13 @@ git clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example.git
 cd hele-shaw-cells-example
 
 # 2. Set up the workflow Python env (one-time)
+# Option A — conda/mamba:
 mamba env create -n hs-workflow -f environment.yml
 conda activate hs-workflow
+# Option B — plain Python venv (no conda; requires Python >= 3.10):
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
 
 # 3. Open the walkthrough notebook and run the cells
 jupyter lab notebooks/Simulation_Walkthrough.ipynb
@@ -81,6 +86,107 @@ ls results/{1,2,3}/solution_metrics.json
 ls results/{1,2,3}/fingers.png
 ```
 
+### Running without Docker (Apptainer / Singularity)
+
+The whole benchmark can also run with **Apptainer** (or the older
+**Singularity**) instead of Docker — useful on HPC clusters and other
+machines where Docker is not available. The repo ships an
+[`openfoam/apptainer.def`](openfoam/apptainer.def) definition file plus a
+build helper, and the workflow scripts auto-detect the runtime:
+
+```bash
+# 1. Install Apptainer (HPC clusters usually already have it):
+# Debian/Ubuntu: sudo apt-get install -y apptainer
+#   or the official installer: https://apptainer.org/docs/admin/latest/installation.html
+
+# 2. Clone + set up the Python env (same as above)
+
+git clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example.git
+cd hele-shaw-cells-example
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# 3. Build the Apptainer SIF (pulls the same opencfd/openfoam-default:2112
+#    base from Docker Hub natively — no Docker daemon required):
+openfoam/build_apptainer.sh openfoam/hele-shaw.sif
+
+# 4. Run the sweep. The scripts pick `apptainer` over `docker` automatically,
+#    or you can pass --runtime apptainer explicitly.
+python generate_config.py
+python create_mesh.py 1 --runtime apptainer --docker-image openfoam/hele-shaw.sif
+cd openfoam
+python run_benchmark.py --runtime apptainer --docker-image hele-shaw.sif
+cd ..
+```
+
+The image behaves identically to the Docker one: same OpenFOAM-v2112, same
+`heleShawFoam` solver, same mesh, fluid properties, and numerics. The only
+difference is the container runtime used to launch it. See
+[`docs/getting_started.md`](docs/getting_started.md) for the full
+Apptainer install + usage notes.
+
+### Scaling the simulation across cores (parallel execution)
+
+The `scaling-simulation` workflow measures how the solver scales with the
+number of processes. It runs the **reference configuration (1)** across a
+set of process counts — default `1, 2 and 4` — for a **short solve up to a
+small end time**, times each process count, and writes a scaling summary.
+
+```bash
+# Run the 1/2/4-process scaling sweep for configuration 1, up to 0.2 s each
+cd openfoam
+python run_benchmark.py --scaling --no-snakemake \
+    --n-processes 1 2 4 --endtime 0.2
+# for apptainer: python run_benchmark.py --scaling --no-snakemake --runtime apptainer --n-processes 1 2 4 --endtime 0.2 --docker-image hele-shaw.sif
+cd ..
+```
+
+This launches three independent short runs into isolated per-process
+directories (`results/1/scale_p1/`, `results/1/scale_p2/`,
+`results/1/scale_p4/`) so their logs and metrics never overwrite each
+other. After the sweep it writes:
+
+- `results/scaling_summary.json` — one row per process count with the
+  wall-clock time of the whole invocation (`wall_time_seconds_total`),
+  the OpenFOAM solver's own `ExecutionTime`
+  (`solver_execution_time_seconds`), and the computed
+  `speedup_vs_serial` relative to the single-process baseline.
+- `results/scaling_summary.csv` — the same table for spreadsheets/plotting.
+
+And prints a compact timing table showing wall time, solver time and
+speedup for `n_procs ∈ {1, 2, 4}`.
+
+To pick a different process set or a different configuration:
+
+```bash
+python run_benchmark.py --scaling --no-snakemake \
+    --configurations 1 --n-processes 1 2 4 --endtime 0.2 \
+    --scaling-config 1
+```
+
+Timing is measured twice per run for confidence: the runner's own
+`wall_time_seconds_total` (wall clock around the whole solve) and the OF
+log's `ExecutionTime` (`metrics.wall_time_seconds`). Both are recorded in
+each `results/1/scale_pN/solution_metrics.json` and carried into the
+scaling summary.
+
+Notes:
+
+- A process count of `1` (the default, and the serial baseline of the
+  sweep) keeps the original serial behaviour; the
+  `decomposePar`/`mpirun`/`reconstructPar` chain is only invoked when an
+  `nProcs > 1` run is requested.
+- `system/decomposeParDict` is rendered from
+  `openfoam/case_template/system/decomposeParDict.template` using the `scotch`
+  decomposition method. The reconstructed case is written back into the
+  top-level `Timesteps/` time directories, so post-processing and metrics are
+  unchanged.
+- The resolved process count is recorded in each per-process
+  `solution_metrics.json` under `n_processes`, and `endtime` records
+  the short-run end time in seconds (`null` for full-duration runs) for provenance.
+- For a plain single run at a fixed process count (`--n-processes 4`
+  without `--endtime`), the runner falls back to the full duration from
+  the parameter JSON, exactly as before.
+
 ## What's in this repo
 
 ```
@@ -105,6 +211,7 @@ hele-shaw-cells-example/
 │
 ├── openfoam/                         # the one simulation tool
 │   ├── Dockerfile, docker-compose.yml, docker-entrypoint.sh
+│   ├── apptainer.def, build_apptainer.sh   # Apptainer/Singularity image (no Docker)
 │   ├── Snakefile                     # sub-workflow
 │   ├── run_simulation.py             # the tool's arg contract
 │   ├── run_benchmark.py              # the direct runner (mirrors fenics/run_benchmark.py)
@@ -125,6 +232,7 @@ hele-shaw-cells-example/
 │   │   ├── 0/{alpha.air, U, p_rgh}.template
 │   │   ├── constant/{g, transportProperties, turbulenceProperties}.template
 │   │   ├── system/{controlDict, setFieldsDict}.template
+│   │   ├── system/decomposeParDict.template   # parallel scaling config (scotch)
 │   │   ├── system/{fvSchemes, fvSolution}      # verbatim (no parameters)
 │   │   ├── Allrun, Allclean, case2D.foam
 │   │   └── Results/sim_*.avi          # the original reference AVI
@@ -145,6 +253,7 @@ hele-shaw-cells-example/
 ├── tests/
 │   ├── compare.py                    # alpha-field diff AND metrics smoke test (7 metrics)
 │   ├── test_finger_pipeline.py       # unit test for the finger pipeline
+│   ├── test_scaling_summary.py       # unit test for the scaling timing/speedup summary
 │   ├── baseline/                     # captured from a verified run
 │   │   ├── alpha.air_t0.05, alpha.air_t15, log.heleShawFoam
 │   │   ├── metrics_baseline.json     # the 5 reference values

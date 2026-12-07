@@ -39,8 +39,14 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--output", type=Path, default=None,
                     help="Output tarball path (default: mesh_<id>.tar.gz at repo root)")
     ap.add_argument("--docker-image", default=DEFAULT_DOCKER_IMAGE)
+    ap.add_argument("--runtime", default="auto",
+                    choices=["auto", "docker", "apptainer", "singularity", "native"],
+                    help="Container runtime. auto detects apptainer/singularity "
+                         "when docker is unavailable; native runs blockMesh directly "
+                         "without a container (requires OF v2112 on PATH)")
     ap.add_argument("--native", action="store_true",
-                    help="Use a host OF v2112 install instead of docker")
+                    help="Deprecated shorthand for --runtime native "
+                         "(use a host OF v2112 install instead of docker)")
     ap.add_argument("--keep-tmp", action="store_true",
                     help="Don't delete the temporary case dir after the run")
     return ap.parse_args()
@@ -106,10 +112,56 @@ writeInterval   1;
     (workdir / "system" / "controlDict").write_text(control_dict_stub)
 
 
-def run_blockmesh(workdir: Path, docker_image: str, native: bool) -> int:
-    if native:
+def _resolve_runtime(args) -> str:
+    """Pick the container runtime from the parsed args / environment.
+
+    - `--runtime native` (or the deprecated `--native`) -> 'native'
+    - `--runtime docker|apptainer|singularity` -> that runtime
+    - `--runtime auto` (default): prefer docker if present, else fall back
+      to apptainer then singularity. This lets the same command line work
+      on machines with or without Docker.
+    """
+    if getattr(args, "native", False) and args.runtime == "auto":
+        return "native"
+    if args.runtime != "auto":
+        return args.runtime
+
+    if shutil.which("docker"):
+        return "docker"
+    if shutil.which("apptainer"):
+        return "apptainer"
+    if shutil.which("singularity"):
+        return "singularity"
+    # No container runtime at all; fall back to native OF (may fail, but we
+    # surface a clear message in run_blockmesh).
+    return "native"
+
+
+def run_blockmesh(workdir: Path, docker_image: str, runtime: str) -> int:
+    if runtime == "native":
         env = os.environ.copy()
         return subprocess.call(["blockMesh"], cwd=workdir, env=env)
+    if runtime in ("apptainer", "singularity"):
+        # Apptainer/Singularity: use `run` so the image's %runscript sources
+        # the OpenFOAM env, then exec's the given command (here blockMesh).
+        # We mount the workdir at /case and set the working dir to /case,
+        # mirroring `docker run -w /case <image> blockMesh`.
+        if shutil.which(runtime) is None:
+            print(
+                f"[create_mesh] ERROR: '{runtime}' not found on PATH. "
+                f"Install it or use --runtime docker / --native.",
+                file=sys.stderr,
+            )
+            return 127
+        cmd = [
+            runtime, "run",
+            "--bind", f"{workdir}:/case",
+            "--pwd", "/case",
+            docker_image,
+            "blockMesh",
+        ]
+        print(f"[create_mesh] {' '.join(cmd)}", flush=True)
+        return subprocess.call(cmd)
     cmd = [
         "docker", "run", "--rm",
         "-v", f"{workdir}:/case",
@@ -119,6 +171,7 @@ def run_blockmesh(workdir: Path, docker_image: str, native: bool) -> int:
     ]
     print(f"[create_mesh] {' '.join(cmd)}", flush=True)
     return subprocess.call(cmd)
+
 
 
 def tar_poly_mesh(workdir: Path, output_tar: Path) -> None:
@@ -169,7 +222,10 @@ def main() -> int:
     workdir.mkdir(parents=True, exist_ok=True)
 
     render_blockmesh_dict(parameters, workdir)
-    rc = run_blockmesh(workdir, args.docker_image, args.native)
+    runtime = _resolve_runtime(args)
+    print(f"[create_mesh] runtime        = {runtime}")
+    print(f"[create_mesh] docker_image   = {args.docker_image}")
+    rc = run_blockmesh(workdir, args.docker_image, runtime)
     if rc != 0:
         print(f"ERROR: blockMesh exited with code {rc}", file=sys.stderr)
         return rc

@@ -21,6 +21,59 @@ it runs on.
 
 The Docker image is the same on every platform (`opencfd/openfoam-default:2112` + our custom `heleShawFoam` solver). What differs is how you install Docker.
 
+### No Docker? Use Apptainer / Singularity instead
+
+If your machine or HPC cluster does not allow Docker, you can run the
+exact same simulation with **Apptainer** (or the older **Singularity**).
+The repo ships [`openfoam/apptainer.def`](../openfoam/apptainer.def) which
+pulls the identical `opencfd/openfoam-default:2112` base image (natively,
+from Docker Hub — no Docker daemon required), compiles the same
+`heleShawFoam` solver, and produces a self-contained `.sif` image.
+
+| Runtime | Cost | When to use |
+|---|---|---|
+| **Apptainer** | Free | **Recommended on Linux/HPC where Docker is unavailable.** |
+| Singularity (older CLI) | Free | Systems still on the legacy `singularity` binary. |
+
+Steps (Linux):
+
+```bash
+# 1. Install Apptainer (Debian/Ubuntu):
+sudo apt-get install -y apptainer
+#    https://apptainer.org/docs/admin/latest/installation.html
+
+# 2. Clone + Python env
+git clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example.git
+cd hele-shaw-cells-example
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# 3. Build the image (this needs network + a writable build dir; on a
+#    shared cluster you may need `sudo` or a fakeroot build):
+openfoam/build_apptainer.sh openfoam/hele-shaw.sif
+
+# 4. Run the workflow (auto-detects apptainer; or pass --runtime apptainer):
+python3 openfoam/run_benchmark.py --runtime apptainer \
+    --docker-image openfoam/hele-shaw.sif
+```
+
+Manual run of a single case (mirrors the Docker command):
+
+```bash
+apptainer run --bind "$PWD/results/1:/case" --pwd /case openfoam/hele-shaw.sif
+```
+
+**Notes**
+
+- Building a `.sif` requires root or `--fakeroot`; on a cluster log into the
+  build/login node (or use `sudo apptainer build ...`). Once built, the
+  `.sif` can be copied to any node and run normally.
+- Apptainer mounts host directories by path, so the case directory you bind
+  at `/case` behaves exactly like the Docker volume mount.
+- The scripts (`create_mesh.py`, `run_simulation.py`, `run_benchmark.py`)
+  accept `--runtime {auto,docker,apptainer,singularity,native}` and default
+  to `auto`, which picks Apptainer/Singularity when Docker is absent.
+
+
 ## 2. macOS + Colima (recommended for Macs)
 
 This is what we recommend for Apple Silicon and Intel Macs. Colima
@@ -53,8 +106,16 @@ git clone https://github.com/Simulation-Benchmarks/hele-shaw-cells-example.git
 cd hele-shaw-cells-example
 
 # 2. Set up the workflow Python env (one-time)
+#
+# Option A — conda/mamba (recommended, matches environment.yml):
 mamba env create -n hs-workflow -f environment.yml
 conda activate hs-workflow
+#
+# Option B — plain Python venv (no conda needed; requires Python >= 3.10):
+python3 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
 
 # 3. (Optional, but speeds up the build) pre-pull the base image
 docker pull opencfd/openfoam-default:2112

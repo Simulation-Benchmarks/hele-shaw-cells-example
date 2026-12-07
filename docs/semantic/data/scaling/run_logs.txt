@@ -1,0 +1,6 @@
+PLACEHOLDER — no solver execution is recorded in this file.
+
+After running, replace this placeholder with log references or captured logs
+for each process count (1, 2, 4). Include exit codes and repository-relative
+paths to log.heleShawFoam, and to log.decomposePar / log.reconstructPar for
+parallel cases. Preserve the original logs alongside the summary.

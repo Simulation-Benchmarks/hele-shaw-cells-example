@@ -1,5 +1,33 @@
 # Verification
 
+## Scaling workflow integration — 7 December 2026
+
+The fourth workflow is now registered after the service-workflow projection,
+with a local use case, five planned stages, explicit method/tool/quantity
+entities, a guide and an expected summary artifact. No hosted service or
+completed MPI execution is invented. M4I terms follow the pinned ontology;
+planned steps remain separate from `m4i:ProcessingStep` execution records.
+
+Historical scientific evidence remains pinned to `8ec1b34`; implementation
+files and the scaling guide use the separate `IMPLEMENTATION_REV` in
+`tools/build_model.py`. Every manifest record and source URL uses its own
+revision, and the validator checks the corresponding Git bytes and hashes.
+When changing implementation files, commit them first, then advance this pin
+and regenerate the site in a follow-up commit. Do not advance the historical
+evidence revision merely to make a new implementation file available.
+
+Validated locally: full site build and 41 structural checks; 59 Python
+documentation tests; JavaScript catalog rendering of four workflows and
+three service use cases plus a local use case; four runner/real-Snakemake
+contract tests (stub solver); scaling-summary checks. Historical notebook
+outputs and the original draw.io source retain their verified hashes.
+
+OpenFOAM/MPI and Apptainer execution are not verified by these checks. Docker's
+daemon was unavailable locally. Browser preview could not reach the local
+HTTP server (connection timeout), so visual/keyboard inspection is not claimed.
+Before merging, execute the guide on the target Linux/HPC system, retain
+1/2/4-process logs and summaries, and check serial/parallel numerical agreement.
+
 ## Workflow artifacts and Metadata4Ing review — 29 November 2026
 
 The workflow projection previously selected the five stages without their
@@ -213,7 +241,7 @@ The inspection workflow now has five numbered notebook stages, linked to an
 actual authenticated NFDI4Ing JupyterLab destination. Service use cases follow
 FAIR4SD’s “Use the service to [user action]” formulation. The Jupyter case has a
 direct notebook action, setup guide, workflow link and saved reading alternative.
-All four workflow slugs remain available.
+All five workflow slugs remain available and build reproducibly.
 
 A fresh repository clone was created in the authenticated service's persistent
 work folder. The source notebook checksum matched the committed notebook before

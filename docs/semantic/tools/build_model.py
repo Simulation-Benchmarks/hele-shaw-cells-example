@@ -21,7 +21,21 @@ from jupyter_service import notebook_url, setup_url
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'docs/semantic'
+# Historic data stay pinned; implementation sources have an independent commit.
 REV = '8ec1b34f0a8fdbc103f35f88cba20e12b465800b'
+IMPLEMENTATION_REV = 'a95dd317182335567e173913e562f26dfd187f2a'
+IMPLEMENTATION_PATHS = {
+    'Snakefile', 'generate_config.py', 'create_mesh.py', 'openfoam/Snakefile',
+    'openfoam/run_benchmark.py', 'openfoam/run_simulation.py',
+    'openfoam/case_template/Allrun', 'openfoam/case_template/system/decomposeParDict.template',
+    'openfoam/apptainer.def', 'openfoam/apptainer-entrypoint.sh', 'openfoam/build_apptainer.sh',
+    'docs/semantic/guides/scaling.html',
+}
+
+
+def revision_for(path):
+    return IMPLEMENTATION_REV if path in IMPLEMENTATION_PATHS else REV
+
 REPO = 'https://github.com/Simulation-Benchmarks/hele-shaw-cells-example'
 BASE = 'https://simulation-benchmarks.github.io/hele-shaw-cells-example/'
 HS = Namespace(BASE + 'vocabulary.ttl#')
@@ -50,13 +64,13 @@ def digest(data: bytes) -> str:
 
 
 def read(path: str) -> bytes:
-    data = subprocess.check_output(['git', 'show', f'{REV}:{path}'], cwd=ROOT)
-    source_manifest[path] = {'path': path, 'revision': REV, 'sha256': digest(data), 'bytes': len(data), 'url': source_url(path)}
+    data = subprocess.check_output(['git', 'show', f'{revision_for(path)}:{path}'], cwd=ROOT)
+    source_manifest[path] = {'path': path, 'revision': revision_for(path), 'sha256': digest(data), 'bytes': len(data), 'url': source_url(path)}
     return data
 
 
 def source_url(path: str) -> str:
-    return f'{REPO}/blob/{REV}/{path}'
+    return f'{REPO}/blob/{revision_for(path)}/{path}'
 
 
 def source(path: str, label: str | None = None, target: str | None = None) -> dict:
@@ -194,6 +208,7 @@ paths = [
     'parameters_1.json', 'parameters_2.json', 'parameters_3.json', 'Snakefile', 'generate_config.py', 'create_mesh.py',
     'openfoam/Snakefile', 'openfoam/Dockerfile', 'openfoam/run_benchmark.py', 'openfoam/run_simulation.py',
     'openfoam/_render_templates.py', 'openfoam/solver/heleShawFoam.C', 'openfoam/solver/UEqn.H',
+    'openfoam/case_template/Allrun', 'openfoam/case_template/system/decomposeParDict.template',
     'openfoam/case_template/constant/transportProperties.template', 'openfoam/case_template/constant/turbulenceProperties.template',
     'openfoam/case_template/0/U.template', 'openfoam/case_template/system/controlDict.template',
     'openfoam/metrics.py', 'openfoam/finger_pipeline.py', 'openfoam/finger_binarise.py', 'openfoam/finger_count_tips.py',
@@ -203,11 +218,12 @@ paths = [
     'notebooks/Simulation_Walkthrough.ipynb', 'notebooks/RoCrate.ipynb', 'scripts/extract_reference_frame.py',
     '.github/workflows/run-benchmark.yml',
 ]
-contents = {path: read(path) for path in sorted(paths)}
+paths = sorted(set(paths) | IMPLEMENTATION_PATHS)
+contents = {path: read(path) for path in paths}
 for path in sorted(contents):
     item = source_manifest[path]
-    add('file/' + path, Path(path).name, 'File', f'Versioned repository source: {path}', [SCHEMA.MediaObject], [source(path)], 'Source', path=path, revision=REV, sha256=item['sha256'])
-    for prop, value in [(HS.path, path), (HS.revision, REV), (HS.sha256, item['sha256'])]:
+    add('file/' + path, Path(path).name, 'File', f'Versioned repository source: {path}', [SCHEMA.MediaObject], [source(path)], 'Source', path=path, revision=item['revision'], sha256=item['sha256'])
+    for prop, value in [(HS.path, path), (HS.revision, item['revision']), (HS.sha256, item['sha256'])]:
         g.add((uri('file/' + path), prop, Literal(value)))
 
 diagram_bytes = (ROOT / 'Validation.drawio').read_bytes()
@@ -235,7 +251,7 @@ IDS = {
 NORMALIZE = {'OpenFoam':'OpenFOAM', 'Hele Shaw Cell':'Hele-Shaw cell', 'm4i:onfiguration':'Configuration (diagram legend)', 'turbulanceProperties':'turbulenceProperties', 'exp. metrics':'Experimental metrics', 'sim. metrics':'Simulation metrics', 'exp. images':'Experimental images', 'sim. images':'Simulation images', 'validation metrics':'Validation metrics', 'testcase.foam':'OpenFOAM case file', 'hele-shaw.md':'Model documentation', 'time series data':'Simulation field time series'}
 COLORS = {'#d5e8d4':('Process', HS.ProcessConcept), '#dae8fc':('Artifact', HS.Artifact), '#fff2cc':('Tool', M4I.Tool), '#ffe6cc':('Method', M4I.Method), '#d0cee2':('Software', SCHEMA.SoftwareApplication), '#f5f5f5':('Material', HS.Material), '#bac8d3':('Formula', HS.Formula), '#e1d5e7':('Binding', HS.FileBinding), '#b1ddf0':('Model', HS.Model), '#fad9d5':('Task', HS.Task), '#ffff88':('Configuration', HS.Configuration), '#f9f7ed':('Variable set', HS.VariableSet), '#008a00':('Dataset', SCHEMA.Dataset), 'none':('Note', HS.DiagramNote)}
 MAPPED = {
-    'step/simulation': ('Implemented', 'Simulation of radial viscous fingering using the repository runner and heleShawFoam.', ['openfoam/run_simulation.py']),
+    'step/simulation': ('Implemented', 'Simulation of radial viscous fingering using the repository runner and heleShawFoam. When a process count > 1 is configured, the runner chains decomposePar, mpirun heleShawFoam -parallel and reconstructPar for the parallel scaling workflow.', ['openfoam/run_simulation.py', 'openfoam/case_template/Allrun', 'openfoam/case_template/system/decomposeParDict.template']),
     'step/simulation-postprocessing': ('Implemented', 'Finger counts, critical radii and the interface proxy are extracted from alpha.air fields; phase fraction, continuity error and execution time are parsed from solver logs. Image processing is a separate presentation path.', ['openfoam/finger_pipeline.py', 'openfoam/metrics.py']),
     'step/visualisation': ('Implemented', 'Python renders saved fields into Cartesian plots and tip overlays. ParaView is represented in the diagram but is not required by the automated path.', ['openfoam/plot_fingers.py']),
     'step/preparation': ('Implemented', 'Prepare parameter configurations, meshes, and rendered OpenFOAM dictionaries.', ['generate_config.py', 'create_mesh.py', 'openfoam/_render_templates.py']),
@@ -596,10 +612,25 @@ workflows = [
         [stage(f'inspection-{section["number"]}', re.sub(r'^\d+\.\s*', '', section['heading']), summary,
                [f'notebook-section/inspection/stage-{section["number"]}'])
          for section, summary in zip(inspection_sections, inspection_summaries)],
-        'inspection-stage-1', inspection_actions, preview=inspection_preview)
+        'inspection-stage-1', inspection_actions, preview=inspection_preview),
+    workflow('check-reproducibility', 'Check reproducibility', 'Compare simulation results with the committed reference and inspect the saved pass, fail, and skip outcomes.', 'Regression against a simulation baseline is not experiment-versus-simulation validation. Changed configurations are sensitivity cases.', [
+        stage('reference','Select the reference','Configuration 1 is the regression reference.',['configuration/1','artifact/baseline']),
+        stage('results','Choose result evidence','Use saved metrics or outputs from a separate fresh run.',['artifact/simulation-metrics','artifact/saved-run']),
+        stage('compare','Compare with tolerances','The comparison script skips missing values.',['step/regression']),
+        stage('report','Review outcomes','Saved output includes passes, skips and sensitivity differences.',['artifact/regression-report']),
+        stage('boundary','Keep validation distinct','Experimental comparison remains a proposed extension.',['step/validation','artifact/validation-metrics']),
+    ], 'regression-checks'),
+    workflow('package-share', 'Package and share', 'Follow inputs and outputs into a local RO-Crate, then explore the optional ROHub publication route.', 'Local packaging is evidenced in the saved walkthrough. No successful ROHub upload is verified.', [
+        stage('collect','Collect evidence','Bundle parameters and simulation outputs.',['configuration/1','artifact/simulation-fields','artifact/simulation-metrics']),
+        stage('package','Describe provenance','The current writer creates its documented RO-Crate profile.',['step/package']),
+        stage('crate','Inspect the package','A saved notebook cell inspects local metadata.',['artifact/ro-crate','notebook/walkthrough']),
+        stage('upload','Upload optionally','The upload script requires a separate configured account.',['step/rohub-upload']),
+        stage('query','Explore query guidance','Use the guide after a successful upload.',['artifact/rohub-query']),
+    ], 'ro-crate-inspection', [{'label':'Inspect saved RO-Crate output','url':'notebooks/Simulation_Walkthrough.html#ro-crate-inspection'}, {'label':'Read ROHub guide','url':source_url('docs/rohub.md')}]),
 ]
 use_case_actions = {
     'prepare-simulate':'prepare and run the three Hele-Shaw parameter configurations',
+    'scaling-simulation':'set up parallelization and run the three Hele-Shaw parameter configurations at scale',
     'inspect-results':'compare saved Hele-Shaw results across mesh and flow-rate configurations',
     'check-reproducibility':'check simulation results against the committed reference',
     'package-share':'share a packaged simulation run and query its provenance',
@@ -636,8 +667,13 @@ from lifecycle_workflows import integrate
 workflows, services = integrate(globals(), next(w for w in workflows if w['slug'] == 'inspect-results'),
                                 next(s for s in services if s['id'] == 'jupyter'))
 
+from scaling_workflow import integrate as integrate_scaling
+workflows = integrate_scaling(globals(), workflows)
+from archetypes import annotate
+annotate(globals(), workflows)
+
 crosswalk = {'meta':{'source':'Validation.drawio','sha256':diagram_hash,'vertexCount':len(vertices),'edgeCount':len(diagram_edges),'policy':'Every original vertex and edge is retained. Duplicate labels keep distinct entity identities. Unlabelled, uncertain, and direction-conflicted edges are proposals, not asserted domain triples.'}, 'vertices':vertices, 'edges':diagram_edges}
-manifest = {'revision':REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}
+manifest = {'revision':REV, 'implementationRevision':IMPLEMENTATION_REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}
 manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
 metrics = ['phase1_volume_fraction','cumulative_continuity_error','interface_length_proxy','wall_time_seconds','time_step_count','final_number_of_fingers','critical_radius_m']
 for item in entities.values():

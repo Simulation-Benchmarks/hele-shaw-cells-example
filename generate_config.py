@@ -22,6 +22,10 @@ def parse_args() -> argparse.Namespace:
                     help="Output config path (default: workflow_config.json)")
     ap.add_argument("--repo-root", type=Path, default=Path("."),
                     help="Repo root for the parameter glob (default: cwd)")
+    ap.add_argument("--n-processes", type=int, default=None,
+                    help="Parallel solver process count for the scaling workflow. "
+                         "Written to workflow_config.json under parallel.nProcs. "
+                         "Defaults to 1 (serial).")
     return ap.parse_args()
 
 
@@ -45,12 +49,16 @@ def main() -> int:
     out = {
         "configurations": config_ids,
         "tools": list(args.tools),
+        "parallel": {
+            "nProcs": args.n_processes if args.n_processes and args.n_processes > 1 else 1,
+        },
     }
     args.output.write_text(json.dumps(out, indent=2) + "\n")
     print(f"generate_config: {len(config_ids)} configurations, {len(args.tools)} tool(s)")
     for cfg in config_ids:
         print(f"  - configuration = {cfg}")
     print(f"  - tools         = {args.tools}")
+    print(f"  - nProcs        = {out['parallel']['nProcs']}")
     print(f"wrote {args.output}")
     return 0
 

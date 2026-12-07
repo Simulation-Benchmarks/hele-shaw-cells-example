@@ -61,10 +61,25 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--output-metrics-file", required=True, type=Path)
     ap.add_argument("--case-template-dir", type=Path, default=DEFAULT_CASE_TEMPLATE)
     ap.add_argument("--docker-image", default=DEFAULT_DOCKER_IMAGE)
+    ap.add_argument("--runtime", default="auto",
+                    choices=["auto", "docker", "apptainer", "singularity", "native"],
+                    help="Container runtime. auto detects apptainer/singularity "
+                         "when docker is unavailable; native runs Allrun directly "
+                         "without a container (requires OF v2112 on PATH)")
     ap.add_argument("--native", action="store_true",
-                    help="Run Allrun natively (requires OF v2112 on PATH)")
+                    help="Deprecated shorthand for --runtime native "
+                         "(Run Allrun without a container, requires OF v2112 on PATH)")
     ap.add_argument("--workdir", type=Path, default=None,
                     help="Working case directory; default = ./results/<configuration>/")
+    ap.add_argument("--n-processes", type=int, default=None,
+                    help="Run the solver across this many processes (domain "
+                         "decomposition via decomposePar/mpirun/reconstructPar). "
+                         "Defaults to 1 (serial) unless set by the workflow config.")
+    ap.add_argument("--endtime", type=float, default=None,
+                    help="Run a short solve and stop at this simulation end "
+                         "time in seconds (overrides solver.endTime). Only used "
+                         "for quick scaling runs; the full simulation uses the "
+                         "parameter JSON duration.")
     return ap.parse_args()
 
 
@@ -113,25 +128,77 @@ def extract_mesh(mesh_tarball: Path, workdir: Path) -> None:
             tf.extract(member, timesteps_dir)
 
 
-def run_simulation(workdir: Path, docker_image: str, native: bool) -> int:
-    """Run Allrun in workdir, either via docker or natively. Returns exit code.
+def _resolve_runtime(args) -> str:
+    """Pick the container runtime from the parsed args / environment.
+
+    - `--runtime native` (or the deprecated `--native`) -> 'native'
+    - `--runtime docker|apptainer|singularity` -> that runtime
+    - `--runtime auto` (default): prefer docker if present, else fall back
+      to apptainer then singularity. This lets the same command line work
+      on machines with or without Docker.
+    """
+    if getattr(args, "native", False) and args.runtime == "auto":
+        return "native"
+    if args.runtime != "auto":
+        return args.runtime
+
+    if shutil.which("docker"):
+        return "docker"
+    if shutil.which("apptainer"):
+        return "apptainer"
+    if shutil.which("singularity"):
+        return "singularity"
+    # No container runtime at all; fall back to native OF (may fail, but we
+    # surface a clear message in run_simulation).
+    return "native"
+
+
+def run_simulation(workdir: Path, docker_image: str, runtime: str,
+                   n_processes: int = 1) -> int:
+    """Run Allrun in workdir, via Apptainer/Singularity, Docker, or natively.
 
     Allrun lives at workdir/Allrun and does ``cd Timesteps`` to enter
     the OF case before running blockMesh / setFields / heleShawFoam.
-    The docker entrypoint cd's to the workdir root (the default
+    The container entrypoint cd's to the workdir root (the default
     ``WORKDIR=/case``); Allrun then cd's into Timesteps/.
+
+    If ``n_processes > 1``, HELE_SHAW_NPROCS is exported so Allrun runs
+    the solver in parallel (decomposePar -> mpirun -> reconstructPar).
     """
-    if native:
-        env = os.environ.copy()
-        return subprocess.call([str(workdir / "Allrun")], cwd=workdir, env=env)
+    env = os.environ.copy()
+    env["HELE_SHAW_NPROCS"] = str(n_processes)
+    if runtime in ("apptainer", "singularity"):
+        # Apptainer/Singularity: use `run` so the image's %runscript sources
+        # the OpenFOAM env and (with no args) defaults to ./Allrun. We mount
+        # the workdir at /case and set the working directory to /case, which
+        # mirrors `docker run -v <workdir>:/case`.
+        cmd = [
+            runtime, "run",
+            "--bind", f"{workdir}:/case",
+            "--pwd", "/case",
+            "--env", f"HELE_SHAW_NPROCS={n_processes}",
+            docker_image,
+        ]
+        print(f"[run_simulation] {' '.join(cmd)}", flush=True)
+        if shutil.which(runtime) is None:
+            print(
+                f"[run_simulation] ERROR: '{runtime}' not found on PATH. "
+                f"Install it or use --runtime docker / --native.",
+                file=sys.stderr,
+            )
+            return 127
+        return subprocess.call(cmd, env=env)
+    if runtime == "native":
+        return subprocess.call(["sh", str(workdir / "Allrun")], cwd=workdir, env=env)
     # Docker mode
     cmd = [
         "docker", "run", "--rm",
         "-v", f"{workdir}:/case",
+        "-e", f"HELE_SHAW_NPROCS={n_processes}",
         docker_image,
     ]
     print(f"[run_simulation] {' '.join(cmd)}", flush=True)
-    return subprocess.call(cmd)
+    return subprocess.call(cmd, env=env)
 
 
 def make_solution_zip(
@@ -209,6 +276,38 @@ def main() -> int:
     print(f"[run_simulation] case_template = {args.case_template_dir}")
     print(f"[run_simulation] workdir        = {workdir}")
 
+    # The "scaling-simulation" workflow decomposes the domain across cores.
+    # Prefer an explicit --n-processes; otherwise honour parallel.nProcs from
+    # the parameter file / workflow config (default 1 = serial). We inject the
+    # resolved count into the parameters so the rendered case_template (which
+    # binds {{ parallel.nProcs }} into decomposeParDict) stays valid even for
+    # parameter files that do not declare a parallel block. Values <= 1 mean
+    # no domain decomposition.
+    n_processes = args.n_processes or int(parameters.get("parallel", {}).get("nProcs", 1))
+    if n_processes < 1:
+        n_processes = 1
+    parameters.setdefault("parallel", {})["nProcs"] = n_processes
+
+    # The scaling-simulation short run solves only until a given end time so
+    # the 1/2/4-process comparison is quick. Override solver.endTime here so
+    # the parameter files stay pristine (their pinned hashes are unchanged).
+    # When --endtime is not given the parameter JSON values are used unchanged.
+    endtime = args.endtime
+    if endtime is not None:
+        if endtime <= 0:
+            print(f"ERROR: --endtime must be > 0 (got {endtime})",
+                  file=sys.stderr)
+            return 2
+        parameters.setdefault("solver", {})["endTime"] = endtime
+        print(f"[run_simulation] short run: endTime={parameters['solver']['endTime']} s")
+    else:
+        # Ensure the template always has bindings for the parameterised controlDict
+        # entries, using the parameter JSON values (or OpenFOAM defaults).
+        parameters.setdefault("solver", {}).update({
+            "writeControl": parameters.get("solver", {}).get("writeControl", "adjustableRunTime"),
+            "adjustTimeStep": parameters.get("solver", {}).get("adjustTimeStep", "yes"),
+        })
+
     # 1. Render templates
     written = render_case(parameters, args.case_template_dir, workdir)
     print(f"[run_simulation] rendered {len(written)} files")
@@ -218,8 +317,16 @@ def main() -> int:
     print(f"[run_simulation] extracted mesh from {mesh_file}")
 
     # 3. Run
+    # Resolve the container runtime (auto-detect docker/apptainer/singularity)
+    # so the same CLI works with or without Docker.
+    runtime = _resolve_runtime(args)
+    # If the user didn't pass an explicit --runtime but passed the deprecated
+    # --native flag, --runtime was already coerced to 'native' by _resolve_runtime.
+    print(f"[run_simulation] runtime         = {runtime}")
+    print(f"[run_simulation] docker_image    = {args.docker_image}")
+    print(f"[run_simulation] n_processes     = {n_processes}")
     t0 = time.monotonic()
-    rc = run_simulation(workdir, args.docker_image, args.native)
+    rc = run_simulation(workdir, args.docker_image, runtime, n_processes)
     wall_time = time.monotonic() - t0
     if rc != 0:
         print(f"ERROR: simulation exited with code {rc}", file=sys.stderr)
@@ -253,11 +360,14 @@ def main() -> int:
         )
 
     # 5. Build metrics JSON
-    tool_image_sha = _docker_image_sha(args.docker_image)
+    tool_image_sha = _docker_image_sha(args.docker_image, runtime)
     metrics_doc = {
         "configuration": configuration,
         "tool": "openfoam",
         "tool_version": f"OF v2112 + heleShawFoam (image: {args.docker_image})",
+        "runtime": runtime,
+        "n_processes": n_processes,
+        "endtime": endtime,
         "docker_image": args.docker_image,
         "docker_image_sha": tool_image_sha,
         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -331,7 +441,22 @@ def main() -> int:
     return 0
 
 
-def _docker_image_sha(image: str) -> str | None:
+def _docker_image_sha(image: str, runtime: str = "docker") -> str | None:
+    """Return a stable identifier for the container image under the runtime.
+
+    For Docker this is the image's digest/ID; for Apptainer/Singularity it
+    is the SIF's sha256 of the file (a reasonable provenance fingerprint).
+    Returns None if we cannot determine one (e.g. runtime=native).
+    """
+    if runtime in ("apptainer", "singularity"):
+        # Apptainer/Singularity: report the SIF file's sha256 as a
+        # reproducible provenance fingerprint.
+        try:
+            import hashlib
+            with open(image, "rb") as fh:
+                return "sha256:" + hashlib.sha256(fh.read()).hexdigest()
+        except (OSError, ValueError, TypeError):
+            return None
     try:
         out = subprocess.run(
             ["docker", "inspect", "--format={{index .Id}}", image],
