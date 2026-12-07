@@ -166,8 +166,7 @@ def run_simulation(workdir: Path, docker_image: str, runtime: str,
     the solver in parallel (decomposePar -> mpirun -> reconstructPar).
     """
     env = os.environ.copy()
-    if n_processes > 1:
-        env["HELE_SHAW_NPROCS"] = str(n_processes)
+    env["HELE_SHAW_NPROCS"] = str(n_processes)
     if runtime in ("apptainer", "singularity"):
         # Apptainer/Singularity: use `run` so the image's %runscript sources
         # the OpenFOAM env and (with no args) defaults to ./Allrun. We mount
@@ -177,6 +176,7 @@ def run_simulation(workdir: Path, docker_image: str, runtime: str,
             runtime, "run",
             "--bind", f"{workdir}:/case",
             "--pwd", "/case",
+            "--env", f"HELE_SHAW_NPROCS={n_processes}",
             docker_image,
         ]
         print(f"[run_simulation] {' '.join(cmd)}", flush=True)
@@ -189,7 +189,7 @@ def run_simulation(workdir: Path, docker_image: str, runtime: str,
             return 127
         return subprocess.call(cmd, env=env)
     if runtime == "native":
-        return subprocess.call([str(workdir / "Allrun")], cwd=workdir, env=env)
+        return subprocess.call(["sh", str(workdir / "Allrun")], cwd=workdir, env=env)
     # Docker mode
     cmd = [
         "docker", "run", "--rm",

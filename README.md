@@ -134,13 +134,13 @@ small end time**, times each process count, and writes a scaling summary.
 ```bash
 # Run the 1/2/4-process scaling sweep for configuration 1, up to 0.2 s each
 cd openfoam
-python run_benchmark.py --no-snakemake \
-    --n-processes 1 2 4 --endtime 2
-# for apptainer: python run_benchmark.py --no-snakemake --runtime apptainer --n-processes 1 2 4 --endtime 3 --docker-image hele-shaw.sif
+python run_benchmark.py --scaling --no-snakemake \
+    --n-processes 1 2 4 --endtime 0.2
+# for apptainer: python run_benchmark.py --scaling --no-snakemake --runtime apptainer --n-processes 1 2 4 --endtime 0.2 --docker-image hele-shaw.sif
 cd ..
 ```
 
-This launches three independent short runs into isolate per-procedss
+This launches three independent short runs into isolated per-process
 directories (`results/1/scale_p1/`, `results/1/scale_p2/`,
 `results/1/scale_p4/`) so their logs and metrics never overwrite each
 other. After the sweep it writes:
@@ -158,7 +158,7 @@ speedup for `n_procs ∈ {1, 2, 4}`.
 To pick a different process set or a different configuration:
 
 ```bash
-python run_benchmark.py --no-snakemake \
+python run_benchmark.py --scaling --no-snakemake \
     --configurations 1 --n-processes 1 2 4 --endtime 0.2 \
     --scaling-config 1
 ```

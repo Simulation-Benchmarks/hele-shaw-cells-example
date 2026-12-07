@@ -25,6 +25,12 @@
 
 set -e
 
+# Resolve the output relative to the caller before changing directory.
+IMAGE="${1:-openfoam/hele-shaw.sif}"
+case "$IMAGE" in
+    /*) ;;
+    *) IMAGE="$PWD/$IMAGE" ;;
+esac
 cd "$(dirname "$0")" || exit 1   # openfoam/
 
 if command -v apptainer >/dev/null 2>&1; then
@@ -39,7 +45,6 @@ else
     exit 1
 fi
 
-IMAGE="${1:-hele-shaw.sif}"
 
 echo "build_apptainer.sh: building '$IMAGE' with $RUNTIME from apptainer.def ..."
 
