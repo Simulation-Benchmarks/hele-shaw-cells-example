@@ -17,11 +17,11 @@ PROV = Namespace('http://www.w3.org/ns/prov#')
 
 
 class LifecycleTest(unittest.TestCase):
-    def test_three_persona_workflows_are_rdf_plans(self):
+    def test_local_and_service_workflows_are_rdf_plans(self):
         model = json.loads((SITE / 'data/model.json').read_text())
         graph = Graph().parse(SITE / 'model.ttl')
         self.assertEqual([w['slug'] for w in model['workflows']],
-                         ['inspect-results', 'manage-data', 'publish-radar'])
+                         ['scaling-simulation', 'inspect-results', 'manage-data', 'publish-radar'])
         self.assertEqual([s['id'] for s in model['services']], ['jupyter', 'coscine', 'radar'])
         for workflow in model['workflows']:
             plan = URIRef(BASE + '#' + workflow['semanticId'])
@@ -32,6 +32,26 @@ class LifecycleTest(unittest.TestCase):
         actual = URIRef(BASE + '#run/verified-inspection')
         self.assertIn((actual, RDF.type, PROV.Activity), graph)
         self.assertTrue(list(graph.objects(actual, PROV.used)))
+
+    def test_scaling_sources_and_expected_outputs_are_not_historic_run_evidence(self):
+        model = json.loads((SITE / 'data/model.json').read_text())
+        manifest = json.loads((SITE / 'source/source-manifest.json').read_text())
+        files = {f['path']: f for f in manifest['files']}
+        self.assertNotEqual(manifest['revision'], manifest['implementationRevision'])
+        for path in ('openfoam/run_simulation.py', 'openfoam/run_benchmark.py',
+                     'openfoam/case_template/system/decomposeParDict.template'):
+            self.assertEqual(files[path]['revision'], manifest['implementationRevision'])
+            self.assertIn(manifest['implementationRevision'], files[path]['url'])
+        self.assertEqual(files['notebooks/Simulation_Walkthrough.ipynb']['revision'], manifest['revision'])
+        graph = Graph().parse(SITE / 'model.ttl')
+        plan = URIRef(BASE + '#workflow/scaling-simulation')
+        self.assertFalse(list(graph.objects(plan, HS.usesService)))
+        scaling = model['workflows'][0]
+        self.assertNotIn('artifact/saved-run', scaling['entities'])
+        for entity in model['entities']:
+            if entity['id'].startswith(('step/scaling/', 'variable/scaling/')):
+                self.assertTrue(entity['sources'] and entity['uri'] and entity['definition'])
+                self.assertNotIn('prov:Activity', entity['types'])
 
     def test_unperformed_remote_operations_do_not_claim_execution_or_identifiers(self):
         graph = Graph().parse(SITE / 'model.ttl')

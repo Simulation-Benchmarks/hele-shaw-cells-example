@@ -1,0 +1,21 @@
+name: Runner contract checks
+on:
+  pull_request:
+    paths: ['openfoam/**', 'tests/**', 'Snakefile', 'create_mesh.py', '.github/workflows/test-runner.yml']
+  push:
+    branches: [main, apptainer]
+    paths: ['openfoam/**', 'tests/**', 'Snakefile', 'create_mesh.py', '.github/workflows/test-runner.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest snakemake==9.27.2
+      - run: python -m pytest tests/test_runner_contract.py tests/test_snakemake_contract.py -q
+      - run: python tests/test_scaling_summary.py

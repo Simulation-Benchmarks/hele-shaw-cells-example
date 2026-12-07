@@ -42,7 +42,7 @@ def main() -> None:
         if not source.is_file():
             raise FileNotFoundError(source)
         shutil.copy2(source, output / name)
-    for name in ("data", "assets", "notebooks", "source", "vendor"):
+    for name in ("data", "assets", "notebooks", "source", "vendor", "guides"):
         source = SITE / name
         if source.is_dir():
             shutil.copytree(source, output / name)

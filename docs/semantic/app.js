@@ -186,7 +186,7 @@ function bindGraph(container, graph, label, owner = '', prefix = 'canvas') {
 function buildCatalog() {
   $('workflow-page').innerHTML = `<div id="workflows" class="workflow-intro"><p class="eyebrow">Repository examples</p>
     <h1 id="workflows-title" tabindex="-1">Workflows</h1>
-    <p>Evaluate results in Jupyter, manage a working dataset in Coscine, and publish a selected snapshot through RADAR4ING. <a href="data/lifecycle/guide.html#betty">How these workflows map to Betty</a>.</p></div>
+    <p>Measure simulation scaling locally, evaluate results in Jupyter, manage a working dataset in Coscine, and publish a selected snapshot through RADAR4ING. <a href="data/lifecycle/guide.html#betty">How these workflows map to Betty</a>.</p></div>
     <nav class="workflow-contents" aria-label="Workflow contents"><h2>Contents</h2><ol>
     ${m.workflows.map(w => `<li><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a><p>${esc(w.summary)}</p></li>`).join('')}
     </ol></nav><div class="workflow-sections">${m.workflows.map((workflow, index) => `
@@ -215,6 +215,8 @@ function buildUseCases() {
   $('use-cases-page').innerHTML = `<div class="workflow-intro"><p class="eyebrow">Services in practice</p>
     <h1 id="use-cases-title" tabindex="-1">NFDI4Ing Use Cases</h1>
     <p>Three research questions, three services, and a shared dataset: evaluate, collaborate, publish. <a href="data/lifecycle/guide.html#model">Explore the lifecycle and semantic model</a>.</p></div>
+    <div class="local-use-cases">${m.workflows.filter(w => !(m.services || []).some(s => s.workflowSlugs.includes(w.slug))).map(w => `
+      <article class="local-use-case"><h2>${esc(w.question)}</h2><p>${esc(w.persona)} · ${esc(w.outcome)}</p><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a></article>`).join('')}</div>
     <div class="service-list">${(m.services || []).map(service => `
       <section class="service-entry" aria-labelledby="service-${esc(service.id)}">
         <div class="service-heading"><p class="eyebrow">Service</p>

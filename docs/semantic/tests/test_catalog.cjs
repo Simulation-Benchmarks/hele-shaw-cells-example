@@ -23,7 +23,7 @@ assert.ok(start > 0 && end > start);
 vm.runInContext(app.slice(start, end) + '\nbuildCatalog(); buildUseCases();', context);
 const workflowPage = pages['workflow-page'].innerHTML;
 const useCasePage = pages['use-cases-page'].innerHTML;
-assert.equal((workflowPage.match(/class="workflow-section"/g) || []).length, 3);
+assert.equal((workflowPage.match(/class="workflow-section"/g) || []).length, 4);
 assert.equal((useCasePage.match(/class="service-entry"/g) || []).length, 3);
 for (const workflow of model.workflows) {
   assert.ok(workflowPage.includes(`id="workflow-${workflow.slug}"`));
@@ -46,4 +46,4 @@ assert.ok(useCasePage.includes(`href="${radarDeposit.datasetUrl}"`));
 assert.ok(useCasePage.includes('Open notebook in NFDI4Ing JupyterLab'));
 assert.ok(!workflowPage.includes('undefined'));
 assert.ok(!useCasePage.includes('undefined'));
-console.log('Catalog rendering passed: three workflows, three persona use cases, actions and evidence labels.');
+console.log('Catalog rendering passed: four workflows, three service use cases and one local use case, actions and evidence labels.');

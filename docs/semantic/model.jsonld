@@ -47,7 +47,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/run_simulation.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_simulation.py"
       },
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/source/Validation.drawio"
@@ -275,7 +275,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/create_mesh.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/create_mesh.py"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -590,6 +590,39 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Saved evidence"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling-summary",
+    "@type": [
+      "http://www.w3.org/ns/dcat#Dataset",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Expected results/scaling_summary.json and .csv, containing process counts, durations and speedup. No completed scaling run is asserted and no result download is published."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Scaling summary (JSON and CSV)"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
       }
     ]
   },
@@ -8106,7 +8139,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/Snakefile"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/Snakefile"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8126,12 +8159,12 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
       {
-        "@value": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b"
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "728874a459f2d602dc94cc1ab57f6921edaa16fe74c74c6de3ac72fe64621e48"
+        "@value": "562f67e22cde302ec4cf7d79fd776ebbcd21af36d930005e7ec8f8ad59dfdfac"
       }
     ]
   },
@@ -8190,7 +8223,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/create_mesh.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/create_mesh.py"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8210,12 +8243,12 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
       {
-        "@value": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b"
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "a8c36eaa9e1e2d6beb045e04dba174f1d827bd9fbb3e41fd3c94c374a1f7a373"
+        "@value": "7f6c6e0ecc20ffb8e3f678915266bd29e43478ce966b1f6e4c0bb715ac8aac10"
       }
     ]
   },
@@ -8388,6 +8421,48 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/docs/semantic/guides/scaling.html",
+    "@type": [
+      "https://schema.org/MediaObject",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Versioned repository source: docs/semantic/guides/scaling.html"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "scaling.html"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Source"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#path": [
+      {
+        "@value": "docs/semantic/guides/scaling.html"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
+      {
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
+      {
+        "@value": "ecc6b27827f9707be786433106ab01862dcdf64004a851e6c0a52d878accd78d"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/generate_config.py",
     "@type": [
       "https://schema.org/MediaObject",
@@ -8400,7 +8475,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/generate_config.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/generate_config.py"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8420,12 +8495,12 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
       {
-        "@value": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b"
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "b1834291910e99771229fe53e0e0f52c15b07d82aa0083c8c9c577db14f89a9f"
+        "@value": "b18415fd655302393ce40b80774a5c38e9fdc4321b0d07d813e3674e40ff9f32"
       }
     ]
   },
@@ -8568,7 +8643,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/Snakefile"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/Snakefile"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8588,12 +8663,12 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
       {
-        "@value": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b"
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "807b5423b910b348d7a4dc6458ccd89e05f49c516ada6f8c3f6b479d01dfa026"
+        "@value": "cc0d03eccada90f7496ed0180c286330f97f6e90f39012a47253fe0516988ffc"
       }
     ]
   },
@@ -8640,6 +8715,132 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/openfoam/apptainer-entrypoint.sh",
+    "@type": [
+      "https://schema.org/MediaObject",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Versioned repository source: openfoam/apptainer-entrypoint.sh"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/apptainer-entrypoint.sh"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "apptainer-entrypoint.sh"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Source"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#path": [
+      {
+        "@value": "openfoam/apptainer-entrypoint.sh"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
+      {
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
+      {
+        "@value": "6a8a515b4f51e6d6b4c3091d4956a49e44813728341a056eec2b9dd07512ffc0"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/openfoam/apptainer.def",
+    "@type": [
+      "https://schema.org/MediaObject",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Versioned repository source: openfoam/apptainer.def"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/apptainer.def"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "apptainer.def"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Source"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#path": [
+      {
+        "@value": "openfoam/apptainer.def"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
+      {
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
+      {
+        "@value": "e4f3bf5a133d6bd5d7dcc99bb4639c2439de40b567decc6db020afd9559e6e65"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/openfoam/build_apptainer.sh",
+    "@type": [
+      "https://schema.org/MediaObject",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Versioned repository source: openfoam/build_apptainer.sh"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/build_apptainer.sh"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "build_apptainer.sh"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Source"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#path": [
+      {
+        "@value": "openfoam/build_apptainer.sh"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
+      {
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
+      {
+        "@value": "e277a7629788957c1fcc1b2aa7799a9da767e15896b6045133df2accb39f4f35"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/openfoam/case_template/0/U.template",
     "@type": [
       "https://schema.org/MediaObject",
@@ -8678,6 +8879,48 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
         "@value": "0ad415948aee393ff2365ed13aa4b7e6dcfbebf75727d31544276981634353b5"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/openfoam/case_template/Allrun",
+    "@type": [
+      "https://schema.org/MediaObject",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Versioned repository source: openfoam/case_template/Allrun"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/Allrun"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Allrun"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Source"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#path": [
+      {
+        "@value": "openfoam/case_template/Allrun"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
+      {
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
+      {
+        "@value": "04fecfb2e8991aca98f10a352fecea84b946cd8a6de8613be153d561672b46a1"
       }
     ]
   },
@@ -8804,6 +9047,48 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
         "@value": "32eb59670e0e5a0b9870c8c1f5cb4192ae5ff887596ab48221cd0bdeeb80de0f"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#file/openfoam/case_template/system/decomposeParDict.template",
+    "@type": [
+      "https://schema.org/MediaObject",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Versioned repository source: openfoam/case_template/system/decomposeParDict.template"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "decomposeParDict.template"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Source"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#path": [
+      {
+        "@value": "openfoam/case_template/system/decomposeParDict.template"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
+      {
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
+      {
+        "@value": "9834c0fab90cbb579f271ad78fc41966b9bd39f6c0d629370ef3b39b13abf89b"
       }
     ]
   },
@@ -9072,7 +9357,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/run_benchmark.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -9092,12 +9377,12 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
       {
-        "@value": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b"
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "18f97be4cdd0b15752c2db87c54a2728fcc521c4a34afbac8f1ab5d868175ae2"
+        "@value": "c952c8063c7efd2b9ddced245568ae49a17ae0d907e9042f6c4ce910a16f6904"
       }
     ]
   },
@@ -9114,7 +9399,7 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/run_simulation.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_simulation.py"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -9134,12 +9419,12 @@
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#revision": [
       {
-        "@value": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b"
+        "@value": "a95dd317182335567e173913e562f26dfd187f2a"
       }
     ],
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sha256": [
       {
-        "@value": "bbfefcd1082781db357f5920b2be5998c8caef1738c1c7de02b3406bb4a87aa5"
+        "@value": "1698d5434c2841fd310b71e1df3ff746200276f3875113748a7f299b682bf3d6"
       }
     ]
   },
@@ -9834,6 +10119,83 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Implemented"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/scotch-decomposition",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#Method",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Partition the mesh using the scotch method configured in decomposeParDict before MPI execution."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Scotch decomposition"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#Method",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Compare elapsed time for one fixed problem and simulation interval across process counts; speedup is serial elapsed time divided by parallel elapsed time."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Strong scaling"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/elapsed-time"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/end-time"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/process-count"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/speedup"
       }
     ]
   },
@@ -10563,6 +10925,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#lifecycleState": [
       {
         "@value": "not-published"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/002cac65016c45d72778",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/setup"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "next planned step"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -11883,6 +12282,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/15de0fef3724f598d101",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/check"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "next planned step"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/15e8dc67dd40a2d20e84",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -12301,6 +12737,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Repository mapping"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/1b1b2016d9d175d2cc0c",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "includes planned stage"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -14951,6 +15424,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/43a8eb9b977498a703a0",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/scotch-decomposition"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#realizesMethod"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "planned decomposition"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/43cef7a8baeda7b5a862",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -15199,6 +15709,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sourceDiagramId": [
       {
         "@value": "eiFgZNk86BmHCPwQhzBy-23"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/47f05042707a48169bfe",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/process-count"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "configures"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -15821,6 +16368,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/53f12a607660d7574ca2",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/speedup"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "expected quantity"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -16879,6 +17463,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/65146455f819ed35832e",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling-summary"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "expected deliverable"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/655bc06ccc34c53b96c5",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -17407,6 +18028,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/6f16739dfca3d92eb1ea",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/end-time"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "configures"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/6f557f5f8cd8aa2e02c8",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -17588,6 +18246,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Repository mapping"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/72613d9686147bb35697",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "includes planned stage"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -17993,6 +18688,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sourceDiagramId": [
       {
         "@value": "ZY6PJmolS8cB0s2s886y-27"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/793a12b2ffe467abca23",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "includes planned stage"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -18415,6 +19147,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/810bc96d3548393ddd6b",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/speedup"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "describes scaling quantity"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -20418,6 +21187,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/9f7ac58b0de36bcfa1f8",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/elapsed-time"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "describes scaling quantity"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/9f9adc38633ecd57cacc",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -20451,6 +21257,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/a07bcd3d15a14971d2b0",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#persona/benchmark-developer"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#use-case/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "intended role"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -20998,6 +21841,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/a842c34debd88009d8e7",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "next planned step"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/a87bd78f1f0b47b1bb17",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -21356,6 +22236,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/b09d14cb10049e072f56",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/end-time"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "describes scaling quantity"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/b0f09499a53d47b7dd7b",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -21524,6 +22441,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/b2fc6d9be360db4f7985",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/elapsed-time"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "expected quantity"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/b31e499baf49e0176e0e",
     "@type": [
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#RelationProposal"
@@ -21683,6 +22637,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/b663f668a8b3ac488b91",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#software/scaling-runner"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesTool"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "planned tool"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -23084,6 +24075,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/cd7b1bb51464191c818c",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/check"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "includes planned stage"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/ce2ad5ae02d81e5fce73",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -23275,6 +24303,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/d0be72c47648341b8f7c",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#configuration/1"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "example configuration"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -24708,6 +25773,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/e4f88ea41e19c1ab6fb2",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/setup"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "includes planned stage"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/e5fbf769b78573f714ca",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -24783,6 +25885,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/e6dccaf77c31aa995025",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/process-count"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "describes scaling quantity"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -25029,6 +26168,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/ed67e029c43c73959ecc",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/check"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "next planned step"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/ee13dbbe229c579eba43",
     "@type": [
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
@@ -25062,6 +26238,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Source"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/ee29c3d90fd2bf92af28",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#use-case/scaling-simulation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "addressed by workflow"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -25299,6 +26512,43 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#sourceDiagramId": [
       {
         "@value": "eiFgZNk86BmHCPwQhzBy-37"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/f1291a9448c3af1137df",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#realizesMethod"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "planned method"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
       }
     ]
   },
@@ -26184,6 +27434,43 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#relation/ff23d497ada1ef45d740",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#object": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling-summary"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "expected summary"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#asserted": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#repository",
     "@type": [
       "https://schema.org/SoftwareSourceCode",
@@ -26505,6 +27792,37 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
       {
         "@value": "Implemented"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#software/scaling-runner",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#Tool",
+      "https://schema.org/SoftwareApplication",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "run_benchmark.py orchestrates case preparation, serial and MPI solver invocations, reconstruction and timing summaries via Docker, Apptainer or a configured native environment."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Scaling runner"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
       }
     ]
   },
@@ -26872,7 +28190,7 @@
         "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/ro_crate.py"
       },
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/run_simulation.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_simulation.py"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -26915,13 +28233,13 @@
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/create_mesh.py"
-      },
-      {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/generate_config.py"
-      },
-      {
         "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/_render_templates.py"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/create_mesh.py"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/generate_config.py"
       },
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/source/Validation.drawio"
@@ -27241,6 +28559,228 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/check",
+    "@type": [
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#ProcessConcept"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Inspect logs and reconstructed fields; verify completion and compare serial/parallel results with stated tolerances."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Check execution evidence"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure",
+    "@type": [
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#ProcessConcept"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Select one configuration, process counts and a fixed end time; hold the physical problem and CPU allocation constant."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Select fixed inputs"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasInput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#configuration/1"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasParameter": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/end-time"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/process-count"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute",
+    "@type": [
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#ProcessConcept"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Generate a missing mesh, render dictionaries, initialize fields, run the solver and reconstruct parallel fields."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Run serial and parallel cases"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/check"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#realizesMethod": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/scotch-decomposition"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#method/strong-scaling"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesTool": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#software/scaling-runner"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/setup",
+    "@type": [
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#ProcessConcept"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Install dependencies and build the selected container image; record software and image identity."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Prepare the runtime"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#precedes": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize",
+    "@type": [
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#ProcessConcept"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Write JSON/CSV summaries and retain parameters, runtime identity and logs; repeat runs to assess variability."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Compare and retain timings"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling-summary"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/elapsed-time"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/speedup"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/simulation",
     "@type": [
       "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
@@ -27248,12 +28788,18 @@
     ],
     "http://purl.org/dc/terms/description": [
       {
-        "@value": "Simulation of radial viscous fingering using the repository runner and heleShawFoam."
+        "@value": "Simulation of radial viscous fingering using the repository runner and heleShawFoam. When a process count > 1 is configured, the runner chains decomposePar, mpirun heleShawFoam -parallel and reconstructPar for the parallel scaling workflow."
       }
     ],
     "http://purl.org/dc/terms/source": [
       {
-        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/8ec1b34f0a8fdbc103f35f88cba20e12b465800b/openfoam/run_simulation.py"
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/Allrun"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_simulation.py"
       },
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/source/Validation.drawio"
@@ -27637,6 +29183,189 @@
     ]
   },
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#use-case/scaling-simulation",
+    "@type": [
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#UseCase"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Per-process result packages, logs and a timing summary with serial-relative speedup."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "How does the same simulation scale with the number of processes?"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPersona": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#persona/benchmark-developer"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPlan": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/elapsed-time",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#NumericalVariable",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Elapsed duration of Allrun, including initialization, decomposition and reconstruction, excluding subsequent Python post-processing."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Invocation elapsed time"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#unitLabel": [
+      {
+        "@value": "s"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/end-time",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#NumericalVariable",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Fixed physical simulation interval ending at 0.2 s in the example; not a fixed number of timesteps."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Simulation end time"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#unitLabel": [
+      {
+        "@value": "s"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/process-count",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#NumericalVariable",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Number of MPI processes; the example compares 1, 2 and 4 while keeping the physical problem fixed."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Process count"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#unitLabel": [
+      {
+        "@value": "dimensionless count"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#variable/scaling/speedup",
+    "@type": [
+      "http://w3id.org/nfdi4ing/metadata4ing#NumericalVariable",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Ratio of the serial invocation elapsed time to the elapsed time at a selected process count, on the same hardware allocation."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Speedup versus serial"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#unitLabel": [
+      {
+        "@value": "dimensionless ratio"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/inspect-results",
     "@type": [
       "http://www.w3.org/ns/prov#Plan",
@@ -27823,6 +29552,67 @@
     "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#usesService": [
       {
         "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#service/radar"
+      }
+    ]
+  },
+  {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#workflow/scaling-simulation",
+    "@type": [
+      "http://www.w3.org/ns/prov#Plan",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#WorkflowPlan"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Compare one fixed Hele-Shaw configuration with 1, 2 and 4 processes over the same simulation interval."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/docs/semantic/guides/scaling.html"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/case_template/system/decomposeParDict.template"
+      },
+      {
+        "@id": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/a95dd317182335567e173913e562f26dfd187f2a/openfoam/run_benchmark.py"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Measure simulation scaling"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Documented plan; execution unverified"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#expectedOutcome": [
+      {
+        "@value": "Per-process result packages, logs and a timing summary with serial-relative speedup."
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasOutput": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#artifact/scaling-summary"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#hasPart": [
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/check"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/configure"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/execute"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/setup"
+      },
+      {
+        "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#step/scaling/summarize"
       }
     ]
   },

@@ -126,11 +126,12 @@ def main():
           and hashlib.sha256(diagram_bytes).hexdigest() == manifest['diagram']['sha256']
           == model['meta']['diagramSha256'] == crosswalk['meta']['sha256'])
     for record in manifest['files']:
-        assert record['revision'] == model['meta']['revision'] == manifest['revision'], record['path']
+        assert model['meta']['revision'] == manifest['revision']
+        assert record['revision'] in {manifest['revision'], manifest['implementationRevision']}, record['path']
         data = subprocess.check_output(['git', 'show', f'{record["revision"]}:{record["path"]}'], cwd=ROOT)
         assert hashlib.sha256(data).hexdigest() == record['sha256'] and len(data) == record['bytes'], record['path']
         assert record['url'] == f'{manifest["repository"]}/blob/{record["revision"]}/{record["path"]}', record['path']
-    checks.append(f'All {len(manifest["files"])} source hashes and links match the pinned Git revision')
+    checks.append(f'All {len(manifest["files"])} source hashes and links match their declared Git revisions')
     bindings = json.loads((HERE / 'source/parameter-bindings.json').read_text())
     parameter_sources = {str(number): json.loads(subprocess.check_output(
         ['git', 'show', f'{manifest["revision"]}:parameters_{number}.json'], cwd=ROOT)) for number in (1, 2, 3)}

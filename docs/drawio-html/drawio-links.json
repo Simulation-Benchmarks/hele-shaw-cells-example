@@ -1474,7 +1474,7 @@
       "url": "#overview/diagram-cell%2FZY6PJmolS8cB0s2s886y-47"
     },
     "ZY6PJmolS8cB0s2s886y-5": {
-      "definition": "Simulation of radial viscous fingering using the repository runner and heleShawFoam.",
+      "definition": "Simulation of radial viscous fingering using the repository runner and heleShawFoam. When a process count > 1 is configured, the runner chains decomposePar, mpirun heleShawFoam -parallel and reconstructPar for the parallel scaling workflow.",
       "diagramId": "ZY6PJmolS8cB0s2s886y-5",
       "entityId": "step/simulation",
       "kind": "Process",
@@ -4546,9 +4546,9 @@
     "edgeCount": 100,
     "linkedDownload": "source/Validation.linked.drawio",
     "linkedSha256": "d224b1a9c86797e60a9fd8610ede86549601577e80baab3283b1146cf3e938e1",
-    "linksSha256": "8a0aeaad912dfdb010749db000f36d8a0bc2ad89b05beb20f8dc8a80198efad1",
+    "linksSha256": "67b53d099f16f0b74e5a8e0aeb7de376a63da26b8785fe8fbc9243b95a5b5de7",
     "modelPath": "data/model.json",
-    "modelSha256": "e27cce6026788cd6087c1263def10d88749699c326fa45b96f322e08b2c87cee",
+    "modelSha256": "8aabdae2baa7cf029d0c495f15db84d12bbc77db70c350cec0ff410e14dc7c66",
     "publishedBaseUrl": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/",
     "repositoryRevision": "8ec1b34f0a8fdbc103f35f88cba20e12b465800b",
     "sourceBytes": 67645,

@@ -21,7 +21,21 @@ from jupyter_service import notebook_url, setup_url
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'docs/semantic'
+# Historic data stay pinned; implementation sources have an independent commit.
 REV = '8ec1b34f0a8fdbc103f35f88cba20e12b465800b'
+IMPLEMENTATION_REV = 'a95dd317182335567e173913e562f26dfd187f2a'
+IMPLEMENTATION_PATHS = {
+    'Snakefile', 'generate_config.py', 'create_mesh.py', 'openfoam/Snakefile',
+    'openfoam/run_benchmark.py', 'openfoam/run_simulation.py',
+    'openfoam/case_template/Allrun', 'openfoam/case_template/system/decomposeParDict.template',
+    'openfoam/apptainer.def', 'openfoam/apptainer-entrypoint.sh', 'openfoam/build_apptainer.sh',
+    'docs/semantic/guides/scaling.html',
+}
+
+
+def revision_for(path):
+    return IMPLEMENTATION_REV if path in IMPLEMENTATION_PATHS else REV
+
 REPO = 'https://github.com/Simulation-Benchmarks/hele-shaw-cells-example'
 BASE = 'https://simulation-benchmarks.github.io/hele-shaw-cells-example/'
 HS = Namespace(BASE + 'vocabulary.ttl#')
@@ -50,13 +64,13 @@ def digest(data: bytes) -> str:
 
 
 def read(path: str) -> bytes:
-    data = subprocess.check_output(['git', 'show', f'{REV}:{path}'], cwd=ROOT)
-    source_manifest[path] = {'path': path, 'revision': REV, 'sha256': digest(data), 'bytes': len(data), 'url': source_url(path)}
+    data = subprocess.check_output(['git', 'show', f'{revision_for(path)}:{path}'], cwd=ROOT)
+    source_manifest[path] = {'path': path, 'revision': revision_for(path), 'sha256': digest(data), 'bytes': len(data), 'url': source_url(path)}
     return data
 
 
 def source_url(path: str) -> str:
-    return f'{REPO}/blob/{REV}/{path}'
+    return f'{REPO}/blob/{revision_for(path)}/{path}'
 
 
 def source(path: str, label: str | None = None, target: str | None = None) -> dict:
@@ -204,11 +218,12 @@ paths = [
     'notebooks/Simulation_Walkthrough.ipynb', 'notebooks/RoCrate.ipynb', 'scripts/extract_reference_frame.py',
     '.github/workflows/run-benchmark.yml',
 ]
-contents = {path: read(path) for path in sorted(paths)}
+paths = sorted(set(paths) | IMPLEMENTATION_PATHS)
+contents = {path: read(path) for path in paths}
 for path in sorted(contents):
     item = source_manifest[path]
-    add('file/' + path, Path(path).name, 'File', f'Versioned repository source: {path}', [SCHEMA.MediaObject], [source(path)], 'Source', path=path, revision=REV, sha256=item['sha256'])
-    for prop, value in [(HS.path, path), (HS.revision, REV), (HS.sha256, item['sha256'])]:
+    add('file/' + path, Path(path).name, 'File', f'Versioned repository source: {path}', [SCHEMA.MediaObject], [source(path)], 'Source', path=path, revision=item['revision'], sha256=item['sha256'])
+    for prop, value in [(HS.path, path), (HS.revision, item['revision']), (HS.sha256, item['sha256'])]:
         g.add((uri('file/' + path), prop, Literal(value)))
 
 diagram_bytes = (ROOT / 'Validation.drawio').read_bytes()
@@ -591,13 +606,6 @@ inspection_actions += [
 ]
 
 workflows = [
-    workflow('scaling-simulation', 'Scale and simulate', 'Extend the simulation to parallel execution, following the same reference, refined-mesh and doubled-flow configurations after setting up parallelization.', 'Parallel scaling (e.g. domain decomposition across cores) is set up by the "Setup Parallelization" step in case preparation. The runner configures decomposePar, runs heleShawFoam across N processes with mpirun, and reconstructs the case with reconstructPar. The solver itself is not executed by the static site.', [
-        stage('configure','Choose parameters','Reference, refined mesh, or doubled flow rate.',['configuration/1','configuration/2','configuration/3']),
-        stage('prepare','Prepare the case and set up parallelization','Generate meshes and bind templates, then run "Setup Parallelization" to configure domain decomposition for scaling.',['step/preparation','artifact/mesh','artifact/rendered-case']),
-        stage('model','Use the model','Connect equations to the OpenFOAM implementation.',['model','software/openfoam','software/solver']),
-        stage('simulate','Run the simulation','The runner invokes the custom solver across the configured number of processes.',['step/simulation']),
-        stage('fields','Inspect field output','Saved notebook evidence records the produced fields.',['artifact/simulation-fields','artifact/saved-run']),
-    ], 'run-simulation'),
     workflow('inspect-results', 'Inspect saved results with NFDI4Ing Jupyter',
         'Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.',
         'Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.',
@@ -659,8 +667,11 @@ from lifecycle_workflows import integrate
 workflows, services = integrate(globals(), next(w for w in workflows if w['slug'] == 'inspect-results'),
                                 next(s for s in services if s['id'] == 'jupyter'))
 
+from scaling_workflow import integrate as integrate_scaling
+workflows = integrate_scaling(globals(), workflows)
+
 crosswalk = {'meta':{'source':'Validation.drawio','sha256':diagram_hash,'vertexCount':len(vertices),'edgeCount':len(diagram_edges),'policy':'Every original vertex and edge is retained. Duplicate labels keep distinct entity identities. Unlabelled, uncertain, and direction-conflicted edges are proposals, not asserted domain triples.'}, 'vertices':vertices, 'edges':diagram_edges}
-manifest = {'revision':REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}
+manifest = {'revision':REV, 'implementationRevision':IMPLEMENTATION_REV, 'repository':REPO, 'diagram':{'path':'Validation.drawio','sha256':diagram_hash,'bytes':len(diagram_bytes),'revision':None}, 'files':[source_manifest[p] for p in sorted(source_manifest)]}
 manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
 metrics = ['phase1_volume_fraction','cumulative_continuity_error','interface_length_proxy','wall_time_seconds','time_step_count','final_number_of_fingers','critical_radius_m']
 for item in entities.values():
