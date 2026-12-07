@@ -1,10 +1,39 @@
 {
-  "status": "placeholder",
-  "execution_verified": false,
-  "software_commit": null,
-  "image_identity": null,
-  "host_and_cpu_allocation": null,
-  "command_line": null,
-  "started_at_utc": null,
-  "runs": []
+  "status": "verified",
+  "execution_verified": true,
+  "software_commit": "7dce1782b2e6fe1ddcbcea2a3e1a504b2d3dcffd",
+  "image_identity": "openfoam/hele-shaw.sif sha256:d7a06e2ef7121d49d2a54c6e08edbb9040f9959e40ad09a38022983c68f3a1f4",
+  "host_and_cpu_allocation": "mms-pc-180, 12th Gen Intel(R) Core(TM) i7-12700, 4 of 20 cores requested",
+  "command_line": ".venv/bin/python3 openfoam/run_benchmark.py --skip-extract --no-snakemake --scaling --configurations 1 --n-processes 1 2 4 --endtime 0.2 --runtime apptainer --docker-image openfoam/hele-shaw.sif",
+  "started_at_utc": "2026-12-07T16:20:02+00:00",
+  "runs": [
+    {
+      "n_processes": 1,
+      "run_timestamp_utc": "2026-12-07T16:20:02.604872+00:00",
+      "wall_time_seconds_total": 2.828329416923225,
+      "solver_execution_time_seconds": null,
+      "log": "results/1/scale_p1/Timesteps/log.heleShawFoam",
+      "exit_code": 0
+    },
+    {
+      "n_processes": 2,
+      "run_timestamp_utc": "2026-12-07T16:20:09.541775+00:00",
+      "wall_time_seconds_total": 4.349905034992844,
+      "solver_execution_time_seconds": null,
+      "log": "results/1/scale_p2/Timesteps/log.heleShawFoam",
+      "decompose_log": "results/1/scale_p2/Timesteps/log.decomposePar",
+      "reconstruct_log": "results/1/scale_p2/Timesteps/log.reconstructPar",
+      "exit_code": 0
+    },
+    {
+      "n_processes": 4,
+      "run_timestamp_utc": "2026-12-07T16:20:17.422877+00:00",
+      "wall_time_seconds_total": 3.8398415939882398,
+      "solver_execution_time_seconds": null,
+      "log": "results/1/scale_p4/Timesteps/log.heleShawFoam",
+      "decompose_log": "results/1/scale_p4/Timesteps/log.decomposePar",
+      "reconstruct_log": "results/1/scale_p4/Timesteps/log.reconstructPar",
+      "exit_code": 0
+    }
+  ]
 }

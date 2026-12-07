@@ -1,6 +1,884 @@
-PLACEHOLDER — no solver execution is recorded in this file.
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2112                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _6e1fca0e-20220610 OPENFOAM=2112 patch=220610 version=2112
+Arch   : "LSB;label=32;scalar=64"
+Exec   : heleShawFoam
+Date   : Dec 07 2026
+Time   : 17:20:00
+Host   : mms-pc-180
+PID    : 2071930
+I/O    : uncollated
+Case   : /case/Timesteps
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
 
-After running, replace this placeholder with log references or captured logs
-for each process count (1, 2, 4). Include exit codes and repository-relative
-paths to log.heleShawFoam, and to log.decomposePar / log.reconstructPar for
-parallel cases. Preserve the original logs alongside the summary.
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+PIMPLE: Operating solver in PISO mode
+
+Reading field p_rgh
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Reading transportProperties
+
+Selecting incompressible transport model powerLaw
+Selecting incompressible transport model powerLaw
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+
+Reading g
+
+Reading hRef
+Calculating field g.h
+
+No finite volume options present
+Selecting reconstructionScheme: isoAlpha
+DICPCG:  Solving for pcorr, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 0, global = 0, cumulative = 0
+Courant Number mean: 0 max: 0
+
+Starting time loop
+
+--> FOAM Warning : 
+Unknown function type residuals
+
+Valid function types :
+6(patchProbes probes psiReactionThermoMoleFractions rhoReactionThermoMoleFractions sets surfaces)
+
+
+    From static Foam::autoPtr<Foam::functionObject> Foam::functionObject::New(const Foam::word&, const Foam::Time&, const Foam::dictionary&)
+    in file db/functionObjects/functionObject/functionObject.C at line 129.
+--> loading function object 'residuals'
+
+Courant Number mean: 0 max: 0
+Interface Courant Number mean: 0 max: 0
+deltaT = 0.05
+Time = 0.05
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 1, Final residual = 0.0323799, No Iterations 50
+time step continuity errors : sum local = 4.96717e-05, global = -1.18494e-06, cumulative = -1.18494e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00541524, Final residual = 0.000238606, No Iterations 77
+time step continuity errors : sum local = 5.42502e-05, global = 4.38212e-07, cumulative = -7.46723e-07
+DICPCG:  Solving for p_rgh, Initial residual = 0.00179613, Final residual = 8.06695e-08, No Iterations 114
+time step continuity errors : sum local = 1.29917e-08, global = 2.79328e-11, cumulative = -7.46695e-07
+ExecutionTime = 0.29 s  ClockTime = 1 s
+
+Courant Number mean: 0.042348 max: 0.899984
+Interface Courant Number mean: 0 max: 0
+deltaT = 0.025
+Time = 0.075
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.89023e-06
+Phase-1 volume fraction = 0.000904886  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.89023e-06
+Phase-1 volume fraction = 0.00102249  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.89023e-06
+Phase-1 volume fraction = 0.0011401  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00427602, Final residual = 0.000201713, No Iterations 61
+time step continuity errors : sum local = 1.60289e-05, global = -8.76901e-08, cumulative = -8.34385e-07
+DICPCG:  Solving for p_rgh, Initial residual = 0.000888599, Final residual = 4.32006e-05, No Iterations 64
+time step continuity errors : sum local = 3.39156e-06, global = 7.59715e-08, cumulative = -7.58414e-07
+DICPCG:  Solving for p_rgh, Initial residual = 0.000553725, Final residual = 8.18274e-08, No Iterations 107
+time step continuity errors : sum local = 6.41245e-09, global = -2.36669e-10, cumulative = -7.58651e-07
+ExecutionTime = 0.4 s  ClockTime = 1 s
+
+Courant Number mean: 0.0211836 max: 0.49659
+Interface Courant Number mean: 0.000357971 max: 0.294934
+deltaT = 0.025
+Time = 0.1
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.38852e-07
+Phase-1 volume fraction = 0.00125771  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.38724e-07
+Phase-1 volume fraction = 0.00137532  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.39476e-07
+Phase-1 volume fraction = 0.00149293  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00571987, Final residual = 0.000277, No Iterations 37
+time step continuity errors : sum local = 2.17936e-05, global = 8.86407e-06, cumulative = 8.10542e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000814607, Final residual = 3.79161e-05, No Iterations 61
+time step continuity errors : sum local = 3.02074e-06, global = -1.90481e-07, cumulative = 7.91494e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000479278, Final residual = 9.32656e-08, No Iterations 104
+time step continuity errors : sum local = 7.22524e-09, global = -2.85399e-10, cumulative = 7.91466e-06
+ExecutionTime = 0.56 s  ClockTime = 1 s
+
+Courant Number mean: 0.021205 max: 0.633918
+Interface Courant Number mean: 0.000369276 max: 0.375509
+deltaT = 0.0166667
+Time = 0.116667
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 7.39376e-07
+Phase-1 volume fraction = 0.00157133  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.20337e-06
+Phase-1 volume fraction = 0.00164974  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.20337e-06
+Phase-1 volume fraction = 0.00172815  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00726118, Final residual = 0.00021068, No Iterations 37
+time step continuity errors : sum local = 1.09834e-05, global = 4.0862e-06, cumulative = 1.20009e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00102094, Final residual = 4.75041e-05, No Iterations 61
+time step continuity errors : sum local = 2.4985e-06, global = -8.41021e-08, cumulative = 1.19168e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.000494228, Final residual = 7.31281e-08, No Iterations 106
+time step continuity errors : sum local = 3.76515e-09, global = -1.93358e-10, cumulative = 1.19166e-05
+ExecutionTime = 0.67 s  ClockTime = 1 s
+
+Courant Number mean: 0.0141787 max: 0.822834
+Interface Courant Number mean: 0.000267163 max: 0.488697
+deltaT = 0.0111111
+Time = 0.127778
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.97373e-06
+Phase-1 volume fraction = 0.00178042  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.97373e-06
+Phase-1 volume fraction = 0.00183269  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.97373e-06
+Phase-1 volume fraction = 0.00188496  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00895254, Final residual = 0.000437594, No Iterations 10
+time step continuity errors : sum local = 1.51346e-05, global = -6.77377e-10, cumulative = 1.19159e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00137405, Final residual = 6.0346e-05, No Iterations 76
+time step continuity errors : sum local = 2.08195e-06, global = 3.39141e-08, cumulative = 1.19498e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.000469686, Final residual = 9.65956e-08, No Iterations 112
+time step continuity errors : sum local = 3.30385e-09, global = 7.73177e-11, cumulative = 1.19499e-05
+ExecutionTime = 0.76 s  ClockTime = 1 s
+
+Courant Number mean: 0.00944948 max: 0.471744
+Interface Courant Number mean: 0.000176493 max: 0.280178
+deltaT = 0.0111111
+Time = 0.138889
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.71777e-06
+Phase-1 volume fraction = 0.00193723  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21438e-05
+Phase-1 volume fraction = 0.0019895  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21438e-05
+Phase-1 volume fraction = 0.00204177  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0167507, Final residual = 0.000650701, No Iterations 10
+time step continuity errors : sum local = 2.25728e-05, global = 1.10154e-09, cumulative = 1.1951e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00116787, Final residual = 3.59682e-05, No Iterations 79
+time step continuity errors : sum local = 1.23498e-06, global = 1.15022e-08, cumulative = 1.19625e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00038652, Final residual = 9.81353e-08, No Iterations 114
+time step continuity errors : sum local = 3.33227e-09, global = -1.23418e-11, cumulative = 1.19625e-05
+ExecutionTime = 0.85 s  ClockTime = 1 s
+
+Courant Number mean: 0.00942868 max: 0.299253
+Interface Courant Number mean: 0.000165745 max: 0.177733
+deltaT = 0.0111111
+Time = 0.15
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.54812e-06
+Phase-1 volume fraction = 0.00209404  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.54321e-06
+Phase-1 volume fraction = 0.00214631  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.54879e-06
+Phase-1 volume fraction = 0.00219858  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0450195, Final residual = 0.00141042, No Iterations 7
+time step continuity errors : sum local = 5.03514e-05, global = -6.0364e-08, cumulative = 1.19021e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00315573, Final residual = 0.000150054, No Iterations 31
+time step continuity errors : sum local = 5.14364e-06, global = 1.58214e-06, cumulative = 1.34842e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.0011329, Final residual = 6.71691e-08, No Iterations 113
+time step continuity errors : sum local = 2.3217e-09, global = 1.73927e-11, cumulative = 1.34843e-05
+ExecutionTime = 1.01 s  ClockTime = 1 s
+
+Courant Number mean: 0.00942052 max: 0.215876
+Interface Courant Number mean: 0.0001583 max: 0.0891814
+deltaT = 0.0125
+Time = 0.1625
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.6979e-06
+Phase-1 volume fraction = 0.0022574  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.6979e-06
+Phase-1 volume fraction = 0.00231623  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.69689e-06
+Phase-1 volume fraction = 0.00237506  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00363277, Final residual = 0.000177444, No Iterations 9
+time step continuity errors : sum local = 6.80765e-06, global = -1.20468e-07, cumulative = 1.33638e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.000376781, Final residual = 1.69906e-05, No Iterations 92
+time step continuity errors : sum local = 6.51111e-07, global = 5.32363e-10, cumulative = 1.33643e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.000151606, Final residual = 9.89954e-08, No Iterations 110
+time step continuity errors : sum local = 3.80625e-09, global = -4.04711e-12, cumulative = 1.33643e-05
+ExecutionTime = 1.11 s  ClockTime = 1 s
+
+Courant Number mean: 0.0106035 max: 0.239452
+Interface Courant Number mean: 0.000181334 max: 0.112912
+deltaT = 0.01875
+Time = 0.18125
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 7.43667e-06
+Phase-1 volume fraction = 0.00246329  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 7.43667e-06
+Phase-1 volume fraction = 0.00255153  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 7.43667e-06
+Phase-1 volume fraction = 0.00263976  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00864943, Final residual = 0.000399546, No Iterations 11
+time step continuity errors : sum local = 2.31585e-05, global = -1.43656e-07, cumulative = 1.32207e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00113487, Final residual = 4.36501e-05, No Iterations 87
+time step continuity errors : sum local = 2.53878e-06, global = 1.57305e-08, cumulative = 1.32364e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.000319561, Final residual = 9.53345e-08, No Iterations 114
+time step continuity errors : sum local = 5.52448e-09, global = -2.30871e-11, cumulative = 1.32364e-05
+ExecutionTime = 1.22 s  ClockTime = 1 s
+
+Courant Number mean: 0.0159985 max: 0.411108
+Interface Courant Number mean: 0.000306544 max: 0.292378
+deltaT = 0.01875
+Time = 0.2
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 9.05243e-06
+Phase-1 volume fraction = 0.00272805  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.53392e-05
+Phase-1 volume fraction = 0.00281633  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.53392e-05
+Phase-1 volume fraction = 0.00290461  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0229912, Final residual = 0.00104529, No Iterations 4
+time step continuity errors : sum local = 6.11874e-05, global = 7.0264e-08, cumulative = 1.33066e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.00376374, Final residual = 0.000154288, No Iterations 33
+time step continuity errors : sum local = 9.10008e-06, global = 2.51726e-06, cumulative = 1.58239e-05
+DICPCG:  Solving for p_rgh, Initial residual = 0.000820962, Final residual = 9.17168e-08, No Iterations 119
+time step continuity errors : sum local = 5.45932e-09, global = 3.87791e-11, cumulative = 1.58239e-05
+ExecutionTime = 1.36 s  ClockTime = 2 s
+
+End
+
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2112                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _6e1fca0e-20220610 OPENFOAM=2112 patch=220610 version=2112
+Arch   : "LSB;label=32;scalar=64"
+Exec   : heleShawFoam -parallel
+Date   : Dec 07 2026
+Time   : 17:20:07
+Host   : mms-pc-180
+PID    : 2072384
+I/O    : uncollated
+Case   : /case/Timesteps
+nProcs : 2
+Hosts  :
+(
+    (mms-pc-180 2)
+)
+Pstream initialized with:
+    floatTransfer      : 0
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+PIMPLE: Operating solver in PISO mode
+
+Reading field p_rgh
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Reading transportProperties
+
+Selecting incompressible transport model powerLaw
+Selecting incompressible transport model powerLaw
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+
+Reading g
+
+Reading hRef
+Calculating field g.h
+
+No finite volume options present
+Selecting reconstructionScheme: isoAlpha
+DICPCG:  Solving for pcorr, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 0, global = 0, cumulative = 0
+Courant Number mean: 0 max: 0
+
+Starting time loop
+
+--> FOAM Warning : 
+Unknown function type residuals
+
+Valid function types :
+6(patchProbes probes psiReactionThermoMoleFractions rhoReactionThermoMoleFractions sets surfaces)
+
+
+    From static Foam::autoPtr<Foam::functionObject> Foam::functionObject::New(const Foam::word&, const Foam::Time&, const Foam::dictionary&)
+    in file db/functionObjects/functionObject/functionObject.C at line 129.
+--> loading function object 'residuals'
+
+Courant Number mean: 0 max: 0
+Interface Courant Number mean: 0 max: 0
+deltaT = 0.05
+Time = 0.05
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 1, Final residual = 0.0465373, No Iterations 63
+time step continuity errors : sum local = 7.13896e-05, global = -2.15574e-06, cumulative = -2.15574e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00542045, Final residual = 0.00022423, No Iterations 92
+time step continuity errors : sum local = 5.09875e-05, global = -1.39381e-06, cumulative = -3.54955e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00178355, Final residual = 7.84673e-08, No Iterations 144
+time step continuity errors : sum local = 1.26358e-08, global = -4.13962e-10, cumulative = -3.54997e-06
+ExecutionTime = 0.18 s  ClockTime = 0 s
+
+Courant Number mean: 0.0423452 max: 0.901043
+Interface Courant Number mean: 0 max: 0
+deltaT = 0.025
+Time = 0.075
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.98758e-06
+Phase-1 volume fraction = 0.000904886  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.9875e-06
+Phase-1 volume fraction = 0.00102249  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.98744e-06
+Phase-1 volume fraction = 0.0011401  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00403703, Final residual = 0.000155605, No Iterations 73
+time step continuity errors : sum local = 1.23679e-05, global = -1.35222e-07, cumulative = -3.68519e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.0008178, Final residual = 4.05129e-05, No Iterations 87
+time step continuity errors : sum local = 3.18174e-06, global = -1.39779e-07, cumulative = -3.82497e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000545771, Final residual = 9.47561e-08, No Iterations 136
+time step continuity errors : sum local = 7.42858e-09, global = 1.27755e-10, cumulative = -3.82484e-06
+ExecutionTime = 0.26 s  ClockTime = 0 s
+
+Courant Number mean: 0.0211819 max: 0.495986
+Interface Courant Number mean: 0.000358168 max: 0.294576
+deltaT = 0.025
+Time = 0.1
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 8.08935e-06
+Phase-1 volume fraction = 0.00125771  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 8.08935e-06
+Phase-1 volume fraction = 0.00137532  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 8.08935e-06
+Phase-1 volume fraction = 0.00149293  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00626501, Final residual = 0.000244087, No Iterations 41
+time step continuity errors : sum local = 1.92101e-05, global = 6.35526e-06, cumulative = 2.53042e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000830188, Final residual = 3.71986e-05, No Iterations 76
+time step continuity errors : sum local = 2.96055e-06, global = -4.42838e-08, cumulative = 2.48613e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000485945, Final residual = 9.22274e-08, No Iterations 133
+time step continuity errors : sum local = 7.13997e-09, global = 3.05828e-11, cumulative = 2.48616e-06
+ExecutionTime = 0.35 s  ClockTime = 0 s
+
+Courant Number mean: 0.021224 max: 0.671255
+Interface Courant Number mean: 0.000379337 max: 0.399017
+deltaT = 0.0166667
+Time = 0.116667
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.74433e-06
+Phase-1 volume fraction = 0.00157133  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.74433e-06
+Phase-1 volume fraction = 0.00164974  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.74433e-06
+Phase-1 volume fraction = 0.00172815  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00892882, Final residual = 0.000358605, No Iterations 35
+time step continuity errors : sum local = 1.87028e-05, global = 1.05362e-06, cumulative = 3.53978e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00144154, Final residual = 5.6859e-05, No Iterations 77
+time step continuity errors : sum local = 2.98862e-06, global = -3.62862e-08, cumulative = 3.5035e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000565711, Final residual = 8.87163e-08, No Iterations 135
+time step continuity errors : sum local = 4.57409e-09, global = -9.44304e-11, cumulative = 3.5034e-06
+ExecutionTime = 0.42 s  ClockTime = 0 s
+
+Courant Number mean: 0.0142277 max: 0.956143
+Interface Courant Number mean: 0.000291517 max: 0.567872
+deltaT = 0.00833333
+Time = 0.125
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 7.28407e-07
+Phase-1 volume fraction = 0.00176735  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.28263e-06
+Phase-1 volume fraction = 0.00180655  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.28263e-06
+Phase-1 volume fraction = 0.00184575  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00918425, Final residual = 0.000341451, No Iterations 10
+time step continuity errors : sum local = 8.83837e-06, global = 1.8218e-09, cumulative = 3.50522e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00158033, Final residual = 7.41828e-05, No Iterations 85
+time step continuity errors : sum local = 1.91458e-06, global = 2.01975e-08, cumulative = 3.52542e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00053694, Final residual = 8.50652e-08, No Iterations 137
+time step continuity errors : sum local = 2.18324e-09, global = 4.04554e-11, cumulative = 3.52546e-06
+ExecutionTime = 0.5 s  ClockTime = 0 s
+
+Courant Number mean: 0.00709446 max: 0.298514
+Interface Courant Number mean: 0.000136139 max: 0.177293
+deltaT = 0.00833333
+Time = 0.133333
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.17543e-06
+Phase-1 volume fraction = 0.00188496  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.17543e-06
+Phase-1 volume fraction = 0.00192416  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.17543e-06
+Phase-1 volume fraction = 0.00196336  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0084918, Final residual = 0.000410548, No Iterations 16
+time step continuity errors : sum local = 1.05969e-05, global = -2.60806e-10, cumulative = 3.5252e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00131601, Final residual = 3.3238e-05, No Iterations 91
+time step continuity errors : sum local = 8.5607e-07, global = -2.15006e-08, cumulative = 3.5037e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000396025, Final residual = 7.93318e-08, No Iterations 135
+time step continuity errors : sum local = 2.02658e-09, global = -3.45708e-11, cumulative = 3.50367e-06
+ExecutionTime = 0.56 s  ClockTime = 0 s
+
+Courant Number mean: 0.00707841 max: 0.232614
+Interface Courant Number mean: 0.000128126 max: 0.138154
+deltaT = 0.00833333
+Time = 0.141667
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.93119e-06
+Phase-1 volume fraction = 0.00200257  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.93119e-06
+Phase-1 volume fraction = 0.00204177  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.93119e-06
+Phase-1 volume fraction = 0.00208097  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0176841, Final residual = 0.000821681, No Iterations 9
+time step continuity errors : sum local = 2.12985e-05, global = 4.57785e-10, cumulative = 3.50412e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00120532, Final residual = 4.09133e-05, No Iterations 104
+time step continuity errors : sum local = 1.04659e-06, global = 1.8037e-09, cumulative = 3.50593e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000350972, Final residual = 8.52466e-08, No Iterations 146
+time step continuity errors : sum local = 2.16221e-09, global = -1.08657e-11, cumulative = 3.50592e-06
+ExecutionTime = 0.63 s  ClockTime = 0 s
+
+Courant Number mean: 0.00706588 max: 0.174985
+Interface Courant Number mean: 0.000121214 max: 0.103918
+deltaT = 0.00833333
+Time = 0.15
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 9.32204e-06
+Phase-1 volume fraction = 0.00212017  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.02838e-05
+Phase-1 volume fraction = 0.00215938  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.02867e-05
+Phase-1 volume fraction = 0.00219858  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0231405, Final residual = 0.0010422, No Iterations 9
+time step continuity errors : sum local = 2.72463e-05, global = -5.02142e-08, cumulative = 3.4557e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00237996, Final residual = 0.000109329, No Iterations 33
+time step continuity errors : sum local = 2.8028e-06, global = 5.51873e-07, cumulative = 4.00758e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000902699, Final residual = 9.27036e-08, No Iterations 141
+time step continuity errors : sum local = 2.38738e-09, global = 1.76845e-12, cumulative = 4.00758e-06
+ExecutionTime = 0.73 s  ClockTime = 0 s
+
+Courant Number mean: 0.0070658 max: 0.160396
+Interface Courant Number mean: 0.000118669 max: 0.0656723
+deltaT = 0.01
+Time = 0.16
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.04609e-05
+Phase-1 volume fraction = 0.00224564  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.04609e-05
+Phase-1 volume fraction = 0.0022927  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 5.04609e-05
+Phase-1 volume fraction = 0.00233977  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00465926, Final residual = 0.000137613, No Iterations 11
+time step continuity errors : sum local = 4.23409e-06, global = -5.6821e-08, cumulative = 3.95076e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000276166, Final residual = 9.99558e-06, No Iterations 21
+time step continuity errors : sum local = 3.0767e-07, global = -9.71382e-08, cumulative = 3.85362e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000136946, Final residual = 9.98273e-08, No Iterations 124
+time step continuity errors : sum local = 3.07268e-09, global = 2.43971e-11, cumulative = 3.85364e-06
+ExecutionTime = 0.8 s  ClockTime = 1 s
+
+Courant Number mean: 0.00848097 max: 0.197251
+Interface Courant Number mean: 0.000142632 max: 0.0805662
+deltaT = 0.0133333
+Time = 0.173333
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.51298e-06
+Phase-1 volume fraction = 0.00240252  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.51256e-06
+Phase-1 volume fraction = 0.00246527  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.51218e-06
+Phase-1 volume fraction = 0.00252803  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00729371, Final residual = 0.000339943, No Iterations 23
+time step continuity errors : sum local = 1.40179e-05, global = 3.97164e-09, cumulative = 3.85762e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000549048, Final residual = 2.32777e-05, No Iterations 101
+time step continuity errors : sum local = 9.59598e-07, global = 1.5738e-08, cumulative = 3.87335e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000225879, Final residual = 7.57365e-08, No Iterations 141
+time step continuity errors : sum local = 3.10837e-09, global = 2.68151e-12, cumulative = 3.87336e-06
+ExecutionTime = 0.87 s  ClockTime = 1 s
+
+Courant Number mean: 0.0113177 max: 0.258204
+Interface Courant Number mean: 0.000194364 max: 0.123566
+deltaT = 0.0133333
+Time = 0.186667
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 6.60257e-06
+Phase-1 volume fraction = 0.00259079  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 6.60257e-06
+Phase-1 volume fraction = 0.00265355  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 6.60257e-06
+Phase-1 volume fraction = 0.0027163  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00728617, Final residual = 0.000323617, No Iterations 28
+time step continuity errors : sum local = 1.33011e-05, global = 5.88071e-08, cumulative = 3.93216e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000810172, Final residual = 3.50397e-05, No Iterations 101
+time step continuity errors : sum local = 1.44016e-06, global = -1.53385e-09, cumulative = 3.93063e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000271186, Final residual = 8.02845e-08, No Iterations 145
+time step continuity errors : sum local = 3.2819e-09, global = -2.45484e-11, cumulative = 3.9306e-06
+ExecutionTime = 0.95 s  ClockTime = 1 s
+
+Courant Number mean: 0.0113366 max: 0.258455
+Interface Courant Number mean: 0.000207666 max: 0.159019
+deltaT = 0.0133333
+Time = 0.2
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.56887e-05
+Phase-1 volume fraction = 0.00277905  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.5687e-05
+Phase-1 volume fraction = 0.00284179  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.56889e-05
+Phase-1 volume fraction = 0.00290453  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0128887, Final residual = 0.000612108, No Iterations 10
+time step continuity errors : sum local = 2.51563e-05, global = -5.76237e-08, cumulative = 3.87298e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00194547, Final residual = 8.72948e-05, No Iterations 35
+time step continuity errors : sum local = 3.60071e-06, global = 1.17585e-06, cumulative = 5.04883e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000551685, Final residual = 9.59561e-08, No Iterations 141
+time step continuity errors : sum local = 3.97938e-09, global = -2.47433e-12, cumulative = 5.04883e-06
+ExecutionTime = 1.04 s  ClockTime = 1 s
+
+End
+
+Finalising parallel run
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2112                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _6e1fca0e-20220610 OPENFOAM=2112 patch=220610 version=2112
+Arch   : "LSB;label=32;scalar=64"
+Exec   : heleShawFoam -parallel
+Date   : Dec 07 2026
+Time   : 17:20:15
+Host   : mms-pc-180
+PID    : 2072811
+I/O    : uncollated
+Case   : /case/Timesteps
+nProcs : 4
+Hosts  :
+(
+    (mms-pc-180 4)
+)
+Pstream initialized with:
+    floatTransfer      : 0
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+PIMPLE: Operating solver in PISO mode
+
+Reading field p_rgh
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Reading transportProperties
+
+Selecting incompressible transport model powerLaw
+Selecting incompressible transport model powerLaw
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+
+Reading g
+
+Reading hRef
+Calculating field g.h
+
+No finite volume options present
+Selecting reconstructionScheme: isoAlpha
+DICPCG:  Solving for pcorr, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 0, global = 0, cumulative = 0
+Courant Number mean: 0 max: 0
+
+Starting time loop
+
+--> FOAM Warning : 
+Unknown function type residuals
+
+Valid function types :
+6(patchProbes probes psiReactionThermoMoleFractions rhoReactionThermoMoleFractions sets surfaces)
+
+
+    From static Foam::autoPtr<Foam::functionObject> Foam::functionObject::New(const Foam::word&, const Foam::Time&, const Foam::dictionary&)
+    in file db/functionObjects/functionObject/functionObject.C at line 129.
+--> loading function object 'residuals'
+
+Courant Number mean: 0 max: 0
+Interface Courant Number mean: 0 max: 0
+deltaT = 0.05
+Time = 0.05
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 0
+Phase-1 volume fraction = 0.000787277  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 1, Final residual = 0.033959, No Iterations 53
+time step continuity errors : sum local = 5.20942e-05, global = -3.13418e-06, cumulative = -3.13418e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00542984, Final residual = 0.000191674, No Iterations 69
+time step continuity errors : sum local = 4.35834e-05, global = -4.48746e-07, cumulative = -3.58293e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00172789, Final residual = 9.34832e-08, No Iterations 94
+time step continuity errors : sum local = 1.50545e-08, global = -2.22643e-11, cumulative = -3.58295e-06
+ExecutionTime = 0.11 s  ClockTime = 0 s
+
+Courant Number mean: 0.0423417 max: 0.897134
+Interface Courant Number mean: 0 max: 0
+deltaT = 0.025
+Time = 0.075
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 8.17126e-07
+Phase-1 volume fraction = 0.000904886  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 8.17125e-07
+Phase-1 volume fraction = 0.00102249  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 8.17123e-07
+Phase-1 volume fraction = 0.0011401  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00387397, Final residual = 0.000182571, No Iterations 68
+time step continuity errors : sum local = 1.45137e-05, global = 4.42224e-07, cumulative = -3.14073e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000837999, Final residual = 3.3016e-05, No Iterations 68
+time step continuity errors : sum local = 2.59385e-06, global = 2.84629e-08, cumulative = -3.11226e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000536785, Final residual = 9.6359e-08, No Iterations 90
+time step continuity errors : sum local = 7.55672e-09, global = 1.86401e-10, cumulative = -3.11208e-06
+ExecutionTime = 0.14 s  ClockTime = 0 s
+
+Courant Number mean: 0.0211744 max: 0.499296
+Interface Courant Number mean: 0.00035503 max: 0.296539
+deltaT = 0.025
+Time = 0.1
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.68003e-06
+Phase-1 volume fraction = 0.00125771  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.43962e-06
+Phase-1 volume fraction = 0.00137532  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.43962e-06
+Phase-1 volume fraction = 0.00149293  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00706081, Final residual = 0.000348336, No Iterations 15
+time step continuity errors : sum local = 2.74046e-05, global = -6.78667e-08, cumulative = -3.17994e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000893401, Final residual = 4.23432e-05, No Iterations 65
+time step continuity errors : sum local = 3.32844e-06, global = -2.24268e-08, cumulative = -3.20237e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000526167, Final residual = 8.16998e-08, No Iterations 86
+time step continuity errors : sum local = 6.3181e-09, global = 8.25912e-11, cumulative = -3.20229e-06
+ExecutionTime = 0.2 s  ClockTime = 0 s
+
+Courant Number mean: 0.0212085 max: 0.648537
+Interface Courant Number mean: 0.000371549 max: 0.385179
+deltaT = 0.0166667
+Time = 0.116667
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.47873e-06
+Phase-1 volume fraction = 0.00157133  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.47873e-06
+Phase-1 volume fraction = 0.00164974  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.47873e-06
+Phase-1 volume fraction = 0.00172815  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00712246, Final residual = 0.000303233, No Iterations 21
+time step continuity errors : sum local = 1.57894e-05, global = 1.19102e-10, cumulative = -3.20217e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00111369, Final residual = 5.4912e-05, No Iterations 66
+time step continuity errors : sum local = 2.86613e-06, global = -1.84212e-09, cumulative = -3.20401e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000522449, Final residual = 6.86611e-08, No Iterations 86
+time step continuity errors : sum local = 3.53541e-09, global = 6.12762e-11, cumulative = -3.20395e-06
+ExecutionTime = 0.24 s  ClockTime = 1 s
+
+Courant Number mean: 0.014195 max: 0.861405
+Interface Courant Number mean: 0.000275476 max: 0.511604
+deltaT = 0.0111111
+Time = 0.127778
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.28419e-06
+Phase-1 volume fraction = 0.00178042  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.28419e-06
+Phase-1 volume fraction = 0.00183269  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.28419e-06
+Phase-1 volume fraction = 0.00188496  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00986638, Final residual = 0.000357626, No Iterations 19
+time step continuity errors : sum local = 1.23715e-05, global = -1.10091e-09, cumulative = -3.20505e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00138579, Final residual = 3.56351e-05, No Iterations 68
+time step continuity errors : sum local = 1.23209e-06, global = 1.89084e-08, cumulative = -3.18614e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000504114, Final residual = 8.22386e-08, No Iterations 84
+time step continuity errors : sum local = 2.81428e-09, global = -6.65067e-11, cumulative = -3.18621e-06
+ExecutionTime = 0.28 s  ClockTime = 1 s
+
+Courant Number mean: 0.00946301 max: 0.497354
+Interface Courant Number mean: 0.000183374 max: 0.295388
+deltaT = 0.0111111
+Time = 0.138889
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21577e-06
+Phase-1 volume fraction = 0.00193723  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21577e-06
+Phase-1 volume fraction = 0.0019895  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21577e-06
+Phase-1 volume fraction = 0.00204177  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0176977, Final residual = 0.000766352, No Iterations 13
+time step continuity errors : sum local = 2.66165e-05, global = 3.97754e-10, cumulative = -3.18581e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00137282, Final residual = 5.73786e-05, No Iterations 68
+time step continuity errors : sum local = 1.97152e-06, global = -5.92431e-08, cumulative = -3.24505e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000433451, Final residual = 9.78335e-08, No Iterations 88
+time step continuity errors : sum local = 3.32265e-09, global = 5.53366e-12, cumulative = -3.24505e-06
+ExecutionTime = 0.32 s  ClockTime = 1 s
+
+Courant Number mean: 0.00942932 max: 0.323878
+Interface Courant Number mean: 0.000166388 max: 0.192356
+deltaT = 0.0111111
+Time = 0.15
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.10246e-06
+Phase-1 volume fraction = 0.00209404  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.10246e-06
+Phase-1 volume fraction = 0.00214631  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 3.10246e-06
+Phase-1 volume fraction = 0.00219858  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0460558, Final residual = 0.00111939, No Iterations 10
+time step continuity errors : sum local = 4.00114e-05, global = -8.74328e-08, cumulative = -3.33248e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00248771, Final residual = 0.000106642, No Iterations 36
+time step continuity errors : sum local = 3.65451e-06, global = 1.58974e-06, cumulative = -1.74274e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000946485, Final residual = 9.16616e-08, No Iterations 87
+time step continuity errors : sum local = 3.1679e-09, global = 6.13891e-11, cumulative = -1.74268e-06
+ExecutionTime = 0.38 s  ClockTime = 1 s
+
+Courant Number mean: 0.00942695 max: 0.219736
+Interface Courant Number mean: 0.000158826 max: 0.0929889
+deltaT = 0.0125
+Time = 0.1625
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.05326e-06
+Phase-1 volume fraction = 0.00225741  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.05326e-06
+Phase-1 volume fraction = 0.00231625  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.05326e-06
+Phase-1 volume fraction = 0.00237509  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00429513, Final residual = 0.000178518, No Iterations 13
+time step continuity errors : sum local = 6.85572e-06, global = -1.29735e-07, cumulative = -1.87241e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000434496, Final residual = 1.00113e-05, No Iterations 77
+time step continuity errors : sum local = 3.84401e-07, global = 1.22642e-10, cumulative = -1.87229e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000176766, Final residual = 9.1434e-08, No Iterations 89
+time step continuity errors : sum local = 3.5227e-09, global = -1.99488e-12, cumulative = -1.87229e-06
+ExecutionTime = 0.42 s  ClockTime = 1 s
+
+Courant Number mean: 0.010633 max: 0.267313
+Interface Courant Number mean: 0.000183284 max: 0.119557
+deltaT = 0.0125
+Time = 0.175
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.94678e-06
+Phase-1 volume fraction = 0.00243392  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.93916e-06
+Phase-1 volume fraction = 0.00249276  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.94678e-06
+Phase-1 volume fraction = 0.00255159  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.00759151, Final residual = 0.000302242, No Iterations 16
+time step continuity errors : sum local = 1.16539e-05, global = 2.15466e-08, cumulative = -1.85074e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000916067, Final residual = 3.86978e-05, No Iterations 35
+time step continuity errors : sum local = 1.49373e-06, global = 8.20718e-07, cumulative = -1.03003e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000213911, Final residual = 8.94016e-08, No Iterations 95
+time step continuity errors : sum local = 3.46152e-09, global = -4.06755e-12, cumulative = -1.03003e-06
+ExecutionTime = 0.46 s  ClockTime = 1 s
+
+Courant Number mean: 0.0106672 max: 0.294464
+Interface Courant Number mean: 0.000203169 max: 0.209422
+deltaT = 0.0125
+Time = 0.1875
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.87952e-05
+Phase-1 volume fraction = 0.00261041  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.87952e-05
+Phase-1 volume fraction = 0.00266924  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 2.87952e-05
+Phase-1 volume fraction = 0.00272807  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0187475, Final residual = 0.000842837, No Iterations 6
+time step continuity errors : sum local = 3.26732e-05, global = -1.32461e-07, cumulative = -1.16249e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.00301696, Final residual = 0.000123081, No Iterations 33
+time step continuity errors : sum local = 4.80648e-06, global = 1.30678e-07, cumulative = -1.03181e-06
+DICPCG:  Solving for p_rgh, Initial residual = 0.000719317, Final residual = 6.20353e-08, No Iterations 91
+time step continuity errors : sum local = 2.43251e-09, global = -1.44052e-11, cumulative = -1.03183e-06
+ExecutionTime = 0.49 s  ClockTime = 1 s
+
+Courant Number mean: 0.0108019 max: 0.514804
+Interface Courant Number mean: 0.000275699 max: 0.366127
+deltaT = 0.0125
+Time = 0.2
+
+PIMPLE: iteration 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 6.7416e-07
+Phase-1 volume fraction = 0.00278692  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21625e-06
+Phase-1 volume fraction = 0.00284577  Min(alpha.air) = 0  Max(alpha.air) = 1
+isoAdvection: After conservative bounding: min(alpha) = 0, max(alpha) = 1 + 1.21615e-06
+Phase-1 volume fraction = 0.00290462  Min(alpha.air) = 0  Max(alpha.air) = 1
+DICPCG:  Solving for p_rgh, Initial residual = 0.0398983, Final residual = 0.00108326, No Iterations 6
+time step continuity errors : sum local = 4.27549e-05, global = 3.97506e-08, cumulative = -9.92077e-07
+DICPCG:  Solving for p_rgh, Initial residual = 0.00606613, Final residual = 0.000214824, No Iterations 33
+time step continuity errors : sum local = 8.51997e-06, global = 7.47912e-07, cumulative = -2.44165e-07
+DICPCG:  Solving for p_rgh, Initial residual = 0.00120613, Final residual = 7.99996e-08, No Iterations 98
+time step continuity errors : sum local = 3.19629e-09, global = 1.43619e-11, cumulative = -2.4415e-07
+ExecutionTime = 0.55 s  ClockTime = 1 s
+
+End
+
+Finalising parallel run

@@ -1,10 +1,14 @@
-# DRAFT TEMPLATE — proposed inputs, not evidence of an executed run.
-# Pass these values as CLI flags; the runner does not read this YAML.
-status: placeholder
+# Fixed inputs actually used for the recorded scaling sweep.
+# Values are passed as CLI flags to openfoam/run_benchmark.py.
+status: verified
 configuration: 1
 process_counts: [1, 2, 4]
 end_time_seconds: 0.2
 decomposition_method: scotch
-mesh_sha256: null
-parameter_file_sha256: null
-command_line: null
+mesh_sha256: 4c45aecc3da219bd8b7bf6041fd0558871420ca7aeb1cd3574aad8bebc773a97
+parameter_file_sha256: f782185f028fdf7a71d609f8e545dae566d41a326eef8a63b4fc4a657d454c79
+command_line: >-
+  .venv/bin/python3 openfoam/run_benchmark.py --skip-extract --no-snakemake
+  --scaling --configurations 1 --n-processes 1 2 4 --endtime 0.2
+  --runtime apptainer --docker-image openfoam/hele-shaw.sif
+
