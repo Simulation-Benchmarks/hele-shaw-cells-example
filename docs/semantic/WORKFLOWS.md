@@ -15,11 +15,20 @@ also documented in `VERIFICATION.md`, section “Scaling workflow integration”
 
 ## Register the workflow
 
-1. Define the workflow in a module under `tools/` and integrate it into the final
-   list in `build_model.py`, after the existing service workflows. Do not replace
-   or silently drop workflows from that list. `scaling_workflow.py` is an example.
-2. Provide five stages, stable entity IDs, descriptions, evidence statuses,
-   persona, question, start, outcome, actions, handover and a `semanticId`.
+[`workflow-registry.json`](workflow-registry.json) is the source of truth for
+workflow membership, display order, titles, summaries, evidence caveats, personas,
+questions, inputs, outcomes, handover and archetype/service assignments. Its
+`archetypes` list also owns the carousel order, descriptions, official URLs and
+image credits. Array order controls display order; there is no separate UI list.
+
+1. Add an entry to `workflows` in the registry. Copy the field structure of an
+   existing entry, choose a unique, stable `slug`, set `archetype` to an ID from
+   `archetypes`, and set `serviceId` to a registered service ID or `null` for a
+   local workflow. `archetypeMapping` explains the project assignment.
+2. Define its semantic plan in a module under `tools/` and integrate it into
+   `build_model.py`. Call `workflow(slug, stages, anchor, actions, preview=...)`;
+   metadata is loaded from the registry. Provide five stages, stable entity IDs,
+   evidence, executable actions, artifacts and a `semanticId`.
 3. Give the plan `prov:Plan` / `hs:WorkflowPlan` types. Planned process concepts
    remain distinct from actual `m4i:ProcessingStep` execution records. Use the
    pinned ontology for method, tool and numerical-variable types.
@@ -30,9 +39,22 @@ also documented in `VERIFICATION.md`, section “Scaling workflow integration”
    local path must be copied into `_site`; a GitHub URL must point to a revision
    that already contains the file. A URI identifies an entity; it does not prove
    that an output was produced.
-6. Assign the archetype in `tools/archetypes.py`: the scaling workflow is Doris;
-   the three existing workflows are Betty. Badges use official NFDI4ING images
-   and link to the corresponding official page. See `ATTRIBUTION.md`.
+6. Rebuild. The catalog, archetype filter, service membership and RDF plan metadata
+   consume the same registry. The build rejects duplicate slugs, missing/extra
+   builders, unknown archetype/service IDs and metadata overridden by a builder.
+   Do not edit generated `data/model.*`, RDF or graph files directly.
+
+To move an existing workflow, change only its `archetype` and `archetypeMapping`
+in the registry and rebuild. To rename or reorder it, edit its title or position
+there. The three current service workflows belong to Betty; scaling belongs to
+Doris. Alex is available but has no registered workflow yet. Empty archetypes
+remain selectable and show an explicit empty state.
+
+Workflow steps, source revisions, evidence and artifact relationships remain in
+the semantic builders: the registry does not replace executable scientific code
+or declare a run successful. New semantic behavior still needs a builder; no
+per-workflow edits to HTML, JavaScript or carousel filters are required. Archetype
+images and official references are credited in `ATTRIBUTION.md`.
 
 ## Local placeholders and completed artifacts
 
@@ -63,7 +85,8 @@ python -m unittest discover -s docs/semantic/tests -p 'test_*.py'
 node docs/semantic/tests/test_catalog.cjs
 ```
 
-Check the browser too: archetype badge, file links, diagram, model navigation and
+Check the browser too: `#archetypes`, `#archetypes/betty`, `#archetypes/doris`,
+carousel arrows and keyboard navigation, empty states, file links, diagrams and
 small-screen layout. The static-site build never executes OpenFOAM. A green
 documentation test is not a successful solver run. PRs provide preview artifacts;
 only a main-branch deployment updates public GitHub Pages.

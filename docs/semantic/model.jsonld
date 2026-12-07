@@ -1,5 +1,37 @@
 [
   {
+    "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex",
+    "@type": [
+      "https://schema.org/DefinedTerm",
+      "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Bespoke experiments. Workflow assignment is the project maintainers' classification."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://nfdi4ing.de/home/25_services/25_bespokeexperiments/"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "NFDI4ING archetype Alex"
+      }
+    ],
+    "https://schema.org/url": [
+      {
+        "@id": "https://nfdi4ing.de/home/25_services/25_bespokeexperiments/"
+      }
+    ],
+    "https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus": [
+      {
+        "@value": "Project classification"
+      }
+    ]
+  },
+  {
     "@id": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/betty",
     "@type": [
       "https://schema.org/DefinedTerm",

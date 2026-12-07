@@ -589,11 +589,15 @@ def curated_edges(ids):
     return [e for key, e in chosen.items() if key not in inverse_pairs]
 
 
-def workflow(slug, title, summary, caveat, stages, anchor, actions=None, preview=None):
+from workflow_registry import WorkflowRegistry
+registry = WorkflowRegistry()
+
+
+def workflow(slug, stages, anchor, actions=None, preview=None):
     ids = [i for s in stages for i in s['entities']]
     assert len(ids) == len(set(ids)), slug
     view_edges = curated_edges(ids)
-    return {'slug':slug, 'graphKey':'diagram/' + slug, 'title':title, 'summary':summary, 'caveat':caveat, 'stages':stages, 'entities':ids, 'edges':view_edges, 'actions':actions or [{'label':'Read saved walkthrough', 'url':'notebooks/Simulation_Walkthrough.html#' + anchor}, {'label':'View source notebook', 'url':source_url('notebooks/Simulation_Walkthrough.ipynb')}], 'previewUrl':preview or 'notebooks/Simulation_Walkthrough.html#' + anchor}
+    return {'slug':slug, 'graphKey':'diagram/' + slug, **registry.metadata(slug), 'stages':stages, 'entities':ids, 'edges':view_edges, 'actions':actions or [{'label':'Read saved walkthrough', 'url':'notebooks/Simulation_Walkthrough.html#' + anchor}, {'label':'View source notebook', 'url':source_url('notebooks/Simulation_Walkthrough.ipynb')}], 'previewUrl':preview or 'notebooks/Simulation_Walkthrough.html#' + anchor}
 
 inspection_actions = []
 if inspection_launch:
@@ -606,41 +610,17 @@ inspection_actions += [
 ]
 
 workflows = [
-    workflow('inspect-results', 'Inspect saved results with NFDI4Ing Jupyter',
-        'Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.',
-        'Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.',
+    workflow('inspect-results',
         [stage(f'inspection-{section["number"]}', re.sub(r'^\d+\.\s*', '', section['heading']), summary,
                [f'notebook-section/inspection/stage-{section["number"]}'])
          for section, summary in zip(inspection_sections, inspection_summaries)],
         'inspection-stage-1', inspection_actions, preview=inspection_preview),
-    workflow('check-reproducibility', 'Check reproducibility', 'Compare simulation results with the committed reference and inspect the saved pass, fail, and skip outcomes.', 'Regression against a simulation baseline is not experiment-versus-simulation validation. Changed configurations are sensitivity cases.', [
-        stage('reference','Select the reference','Configuration 1 is the regression reference.',['configuration/1','artifact/baseline']),
-        stage('results','Choose result evidence','Use saved metrics or outputs from a separate fresh run.',['artifact/simulation-metrics','artifact/saved-run']),
-        stage('compare','Compare with tolerances','The comparison script skips missing values.',['step/regression']),
-        stage('report','Review outcomes','Saved output includes passes, skips and sensitivity differences.',['artifact/regression-report']),
-        stage('boundary','Keep validation distinct','Experimental comparison remains a proposed extension.',['step/validation','artifact/validation-metrics']),
-    ], 'regression-checks'),
-    workflow('package-share', 'Package and share', 'Follow inputs and outputs into a local RO-Crate, then explore the optional ROHub publication route.', 'Local packaging is evidenced in the saved walkthrough. No successful ROHub upload is verified.', [
-        stage('collect','Collect evidence','Bundle parameters and simulation outputs.',['configuration/1','artifact/simulation-fields','artifact/simulation-metrics']),
-        stage('package','Describe provenance','The current writer creates its documented RO-Crate profile.',['step/package']),
-        stage('crate','Inspect the package','A saved notebook cell inspects local metadata.',['artifact/ro-crate','notebook/walkthrough']),
-        stage('upload','Upload optionally','The upload script requires a separate configured account.',['step/rohub-upload']),
-        stage('query','Explore query guidance','Use the guide after a successful upload.',['artifact/rohub-query']),
-    ], 'ro-crate-inspection', [{'label':'Inspect saved RO-Crate output','url':'notebooks/Simulation_Walkthrough.html#ro-crate-inspection'}, {'label':'Read ROHub guide','url':source_url('docs/rohub.md')}]),
 ]
-use_case_actions = {
-    'prepare-simulate':'prepare and run the three Hele-Shaw parameter configurations',
-    'scaling-simulation':'set up parallelization and run the three Hele-Shaw parameter configurations at scale',
-    'inspect-results':'compare saved Hele-Shaw results across mesh and flow-rate configurations',
-    'check-reproducibility':'check simulation results against the committed reference',
-    'package-share':'share a packaged simulation run and query its provenance',
-}
-for item in workflows:
-    item['useCaseAction'] = use_case_actions[item['slug']]
-    if item['slug'] == 'inspect-results' and inspection_launch:
-        item['launchUrl'] = inspection_launch
-        item['setupUrl'] = setup_url()
-        item['note'] = 'Each numbered stage opens its section in NFDI4Ing JupyterLab. Sign in and clone the example once using the setup guide. The saved reading view is available without an account.'
+inspection = workflows[0]
+if inspection_launch:
+    inspection['launchUrl'] = inspection_launch
+    inspection['setupUrl'] = setup_url()
+    inspection['note'] = 'Each numbered stage opens its section in NFDI4Ing JupyterLab. Sign in and clone the example once using the setup guide. The saved reading view is available without an account.'
 
 overview_groups = [
     {'id':'model','title':'Model and configuration','entities':['model','configuration/1','configuration/2','configuration/3']},
@@ -654,13 +634,11 @@ overview_set = set(overview_ids)
 overview = {'entities':overview_ids, 'edges':curated_edges(overview_ids), 'groups':overview_groups, 'summary':'Experiment and simulation meet at validation. Conceptual steps and proposed links are labeled.'}
 
 services = [
-    {'id':'mvp', 'name':'Model Validation Platform', 'serviceName':'NFDI4Ing Model Validation Platform', 'url':'https://github.com/Simulation-Benchmarks/NFDI4IngModelValidationPlatform', 'workflowSlugs':['prepare-simulate','check-reproducibility'], 'logos':[], 'status':'Repository integration documented', 'summary':'The example follows the platform instance-repository layout and benchmark contract; registration is documented by the repository.'},
-    {'id':'jupyter', 'name':'NFDI4Ing Jupyter Service', 'serviceName':'NFDI4Ing Jupyter Service', 'url':'https://jupyter.nfdi4ing.de/', 'workflowSlugs':['inspect-results'], 'logos':[],
+    {'id':'jupyter', 'name':'NFDI4Ing Jupyter Service', 'serviceName':'NFDI4Ing Jupyter Service', 'url':'https://jupyter.nfdi4ing.de/', 'logos':[],
      'status':'Authenticated notebook launch verified' if inspection_launch else 'Authenticated notebook launch not yet verified',
      'summary':'Sign in to NFDI4Ing JupyterLab, clone the example once using the setup guide, then run five Python cells to inspect committed parameters, recorded metrics, baseline comparisons and saved figures.',
      'previewUrl':inspection_preview, 'setupUrl':setup_url(),
      **({'launchUrl':inspection_launch} if inspection_launch else {})},
-    {'id':'rohub', 'name':'ROHub', 'serviceName':'ROHub service', 'url':'https://www.rohub.org/', 'workflowSlugs':['package-share'], 'logos':[], 'status':'Optional; upload unverified', 'summary':'Upload and query scripts are supplied. No successful upload identifier is recorded in the inspected sources.'},
 ]
 
 from lifecycle_workflows import integrate
@@ -669,6 +647,12 @@ workflows, services = integrate(globals(), next(w for w in workflows if w['slug'
 
 from scaling_workflow import integrate as integrate_scaling
 workflows = integrate_scaling(globals(), workflows)
+workflows = registry.assemble(workflows, services)
+services = [service for service in services if service['workflowSlugs']]
+for item in workflows:
+    if item['serviceId']:
+        edge(item['semanticId'], HS.usesService, 'service/' + item['serviceId'],
+             'uses service', 'Documented plan')
 from archetypes import annotate
 annotate(globals(), workflows)
 
@@ -686,7 +670,8 @@ for item in entities.values():
         item['navigation'] = 'explore'
 model = {
     'meta': {'title':'Hele-Shaw semantic atlas', 'revision':REV, 'repository':REPO, 'namespace':BASE, 'ontology':'Metadata4Ing + PROV-O + schema.org + explicit Hele-Shaw extensions', 'version':'1.0.0-review', 'scope':'Source-backed simulation workflows aligned with the complete Validation.drawio crosswalk; experimental acquisition and scientific validation remain conceptual.', 'triples':len(g), 'fileCount':len(source_manifest)+1, 'variableCount':sum(e['kind']=='Variable' for e in entities.values()), 'diagramSha256':diagram_hash, 'sourceManifestSha256':digest(manifest_bytes), 'diagramVertexCount':len(vertices), 'diagramEdgeCount':len(diagram_edges), 'metricNames':metrics, 'seriesNames':['n_fingers_over_time'], 'evidenceNote':'The original notebook records historical simulation output. The new inspection computes comparisons of that saved data without executing a simulation. Experimental observations and completed ROHub uploads are not supplied.', 'inspectionEvidence':{'scope':'Current inspection documents over pinned scientific inputs', 'scientificSourceRevision':REV, 'files':inspection_source_records}},
-    'entities':[entities[k] for k in sorted(entities)], 'edges':sorted(edges, key=lambda e:e['id']), 'overview':overview, 'workflows':workflows, 'services':services,
+    'entities':[entities[k] for k in sorted(entities)], 'edges':sorted(edges, key=lambda e:e['id']), 'overview':overview, 'workflows':workflows, 'services':services, 'archetypes':registry.data['archetypes'],
+    'registry':{'url':'workflow-registry.json', 'version':registry.data['version']},
 }
 
 

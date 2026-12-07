@@ -14,7 +14,7 @@ const context = {
   graphs: Object.fromEntries(model.workflows.map(w => [w.graphKey, {}])),
   esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
   legendMarkup: () => '',
-  $: id => pages[id] ||= {innerHTML: '', querySelectorAll: () => []},
+  $: id => pages[id] ||= {innerHTML: '', querySelectorAll: () => [], setAttribute() {}},
 };
 vm.createContext(context);
 const start = app.indexOf('function buildCatalog()');
@@ -23,8 +23,8 @@ assert.ok(start > 0 && end > start);
 vm.runInContext(app.slice(start, end) + '\nbuildCatalog(); buildUseCases();', context);
 const workflowPage = pages['workflow-page'].innerHTML;
 const useCasePage = pages['use-cases-page'].innerHTML;
-assert.equal((workflowPage.match(/class="workflow-section"/g) || []).length, 4);
-assert.equal((useCasePage.match(/class="service-entry"/g) || []).length, 3);
+assert.equal((workflowPage.match(/class="workflow-section"/g) || []).length, model.workflows.length);
+assert.equal((useCasePage.match(/class="service-entry"/g) || []).length, model.services.length);
 for (const workflow of model.workflows) {
   assert.ok(workflowPage.includes(`id="workflow-${workflow.slug}"`));
   assert.ok(workflowPage.includes(context.esc(workflow.start)));
@@ -54,4 +54,20 @@ assert.ok(useCasePage.includes(`href="${radarDeposit.datasetUrl}"`));
 assert.ok(useCasePage.includes('Open notebook in NFDI4Ing JupyterLab'));
 assert.ok(!workflowPage.includes('undefined'));
 assert.ok(!useCasePage.includes('undefined'));
-console.log('Catalog rendering passed: four workflows, three service use cases and one local use case, actions and evidence labels.');
+for (const [index, archetype] of model.archetypes.entries()) {
+  vm.runInContext(`renderArchetype(${JSON.stringify(archetype.id)})`, context);
+  assert.ok(pages['archetype-slide'].innerHTML.includes(`src="${archetype.image}"`));
+  assert.ok(fs.existsSync(path.join(site, archetype.image)));
+  assert.ok(pages['archetype-slide'].innerHTML.includes(`href="${archetype.url}"`));
+  const matches = model.workflows.filter(w => w.archetype.id === archetype.id);
+  const result = pages['archetype-workflows'].innerHTML;
+  assert.equal((result.match(/class="archetype-workflow-card"/g) || []).length, matches.length);
+  for (const w of model.workflows) assert.equal(result.includes(`#workflow-${w.slug}`), matches.includes(w));
+  if (!matches.length) assert.ok(result.includes('No workflows registered'));
+  assert.equal(pages['archetype-next'].href, '#archetypes/' + model.archetypes[(index + 1) % model.archetypes.length].id);
+  assert.equal(pages['archetype-previous'].href, '#archetypes/' + model.archetypes[(index + model.archetypes.length - 1) % model.archetypes.length].id);
+  assert.ok(!result.includes('undefined'));
+}
+vm.runInContext('renderArchetype("unknown")', context);
+assert.ok(pages['archetype-slide'].innerHTML.includes(model.archetypes[0].name));
+console.log('Catalog and archetype rendering passed: registry membership, filters, empty state, circular navigation, actions and evidence labels.');

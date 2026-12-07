@@ -2,11 +2,12 @@
 
 ## NFDI4ING archetype illustrations
 
-The Betty and Doris badges use unchanged 300 × 300 illustrations from the
+The Alex, Betty and Doris views use unchanged 300 × 300 illustrations from the
 official NFDI4ING website, retrieved on 7 December 2026:
 
 - Betty: https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg
 - Doris: https://nfdi4ing.de/wp-content/uploads/2024/09/Doris_mitHintergrund-300x300.jpg
+- Alex: https://nfdi4ing.de/wp-content/uploads/2024/09/Alex_mitHintergrund-300x300.jpg
 
 Source and definitions: https://nfdi4ing.de/home/25_aboutus/25_workprogramme/
 The illustrations are credited to NFDI4ING and are not relicensed under this

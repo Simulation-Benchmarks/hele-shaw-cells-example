@@ -1,4 +1,33 @@
 {
+  "archetypes": [
+    {
+      "description": "Design and document experiments with custom, changing setups.",
+      "focus": "Bespoke experiments",
+      "id": "alex",
+      "image": "assets/archetypes/alex.jpg",
+      "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Alex_mitHintergrund-300x300.jpg",
+      "name": "Alex",
+      "url": "https://nfdi4ing.de/home/25_services/25_bespokeexperiments/"
+    },
+    {
+      "description": "Develop, use and document engineering research software.",
+      "focus": "Research software engineering",
+      "id": "betty",
+      "image": "assets/archetypes/betty.jpg",
+      "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg",
+      "name": "Betty",
+      "url": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/"
+    },
+    {
+      "description": "Manage data from high-performance measurement and computation.",
+      "focus": "High-performance measurement & computation",
+      "id": "doris",
+      "image": "assets/archetypes/doris.jpg",
+      "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Doris_mitHintergrund-300x300.jpg",
+      "name": "Doris",
+      "url": "https://nfdi4ing.de/home/25_services/25_highperformancecomputing/"
+    }
+  ],
   "edges": [
     {
       "asserted": true,
@@ -4648,6 +4677,24 @@
     }
   ],
   "entities": [
+    {
+      "definition": "Bespoke experiments. Workflow assignment is the project maintainers' classification.",
+      "id": "archetype/alex",
+      "kind": "Concept",
+      "label": "NFDI4ING archetype Alex",
+      "previewUrl": "https://nfdi4ing.de/home/25_services/25_bespokeexperiments/",
+      "sources": [
+        {
+          "label": "Official NFDI4ING archetype",
+          "url": "https://nfdi4ing.de/home/25_services/25_bespokeexperiments/"
+        }
+      ],
+      "status": "Project classification",
+      "types": [
+        "schema:DefinedTerm"
+      ],
+      "uri": "https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex"
+    },
     {
       "definition": "Research software engineering. Workflow assignment is the project maintainers' classification.",
       "id": "archetype/betty",
@@ -12174,7 +12221,7 @@
     ],
     "sourceManifestSha256": "a8f26545781493259650726fb799c009e6f5351dc99266e2412724d1362257da",
     "title": "Hele-Shaw semantic atlas",
-    "triples": 6433,
+    "triples": 6440,
     "variableCount": 34,
     "version": "1.0.0-review"
   },
@@ -12429,6 +12476,10 @@
     ],
     "summary": "Experiment and simulation meet at validation. Conceptual steps and proposed links are labeled."
   },
+  "registry": {
+    "url": "workflow-registry.json",
+    "version": 1
+  },
   "services": [
     {
       "id": "jupyter",
@@ -12481,6 +12532,7 @@
         }
       ],
       "archetype": {
+        "description": "Manage data from high-performance measurement and computation.",
         "focus": "High-performance measurement & computation",
         "id": "doris",
         "image": "assets/archetypes/doris.jpg",
@@ -12712,6 +12764,7 @@
       "previewUrl": "guides/scaling.html",
       "question": "How does the same simulation scale with the number of processes?",
       "semanticId": "workflow/scaling-simulation",
+      "serviceId": null,
       "slug": "scaling-simulation",
       "stages": [
         {
@@ -12797,6 +12850,7 @@
         }
       ],
       "archetype": {
+        "description": "Develop, use and document engineering research software.",
         "focus": "Research software engineering",
         "id": "betty",
         "image": "assets/archetypes/betty.jpg",
@@ -12884,6 +12938,7 @@
       "previewUrl": "notebooks/inspect_results.html",
       "question": "How do mesh refinement and doubled flow rate change the recorded Hele-Shaw results?",
       "semanticId": "workflow/inspect-results",
+      "serviceId": "jupyter",
       "setupUrl": "https://github.com/Simulation-Benchmarks/hele-shaw-cells-example/blob/main/docs/semantic/JUPYTER.md",
       "slug": "inspect-results",
       "stages": [
@@ -12946,6 +13001,7 @@
         }
       ],
       "archetype": {
+        "description": "Develop, use and document engineering research software.",
         "focus": "Research software engineering",
         "id": "betty",
         "image": "assets/archetypes/betty.jpg",
@@ -13053,6 +13109,7 @@
       "previewUrl": "data/lifecycle/guide.html#coscine",
       "question": "Can a colleague identify the exact configuration and files needed to continue the analysis?",
       "semanticId": "workflow/manage-data",
+      "serviceId": "coscine",
       "slug": "manage-data",
       "stages": [
         {
@@ -13119,6 +13176,7 @@
         }
       ],
       "archetype": {
+        "description": "Develop, use and document engineering research software.",
         "focus": "Research software engineering",
         "id": "betty",
         "image": "assets/archetypes/betty.jpg",
@@ -13256,6 +13314,7 @@
       "previewUrl": "data/lifecycle/guide.html#radar",
       "question": "Can another researcher cite the evidence and reproduce the recorded comparisons?",
       "semanticId": "workflow/publish-radar",
+      "serviceId": "radar",
       "slug": "publish-radar",
       "stages": [
         {

@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "archetypes": [
+    {
+      "id": "alex",
+      "name": "Alex",
+      "focus": "Bespoke experiments",
+      "description": "Design and document experiments with custom, changing setups.",
+      "url": "https://nfdi4ing.de/home/25_services/25_bespokeexperiments/",
+      "image": "assets/archetypes/alex.jpg",
+      "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Alex_mitHintergrund-300x300.jpg"
+    },
+    {
+      "focus": "Research software engineering",
+      "id": "betty",
+      "image": "assets/archetypes/betty.jpg",
+      "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Betty_mitHintergrund-300x300.jpg",
+      "name": "Betty",
+      "url": "https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/",
+      "description": "Develop, use and document engineering research software."
+    },
+    {
+      "focus": "High-performance measurement & computation",
+      "id": "doris",
+      "image": "assets/archetypes/doris.jpg",
+      "imageSource": "https://nfdi4ing.de/wp-content/uploads/2024/09/Doris_mitHintergrund-300x300.jpg",
+      "name": "Doris",
+      "url": "https://nfdi4ing.de/home/25_services/25_highperformancecomputing/",
+      "description": "Manage data from high-performance measurement and computation."
+    }
+  ],
+  "workflows": [
+    {
+      "slug": "scaling-simulation",
+      "title": "Measure simulation scaling",
+      "summary": "Compare one fixed Hele-Shaw configuration with 1, 2 and 4 processes over the same simulation interval.",
+      "caveat": "Executable procedure; parallel solver execution remains unverified. Historical notebook results are not evidence of this scaling sweep.",
+      "persona": "Benchmark developer",
+      "question": "How does the same simulation scale with the number of processes?",
+      "start": "A Linux environment with a configured runtime, one parameter configuration and at least four allocated CPU cores.",
+      "outcome": "Per-process result packages, logs and a timing summary with serial-relative speedup.",
+      "handover": "Retain the software commit, image identity, parameters, hardware allocation, logs and summaries.",
+      "useCaseAction": "measure strong scaling for one fixed simulation configuration",
+      "archetypeMapping": "Prepare the HPC runtime; execute and compare parallel simulations.",
+      "archetype": "doris",
+      "serviceId": null
+    },
+    {
+      "slug": "inspect-results",
+      "title": "Evaluate benchmark results in Jupyter",
+      "summary": "Use five Python cells to compare recorded Hele-Shaw outcomes across reference, refined-mesh and doubled-flow configurations.",
+      "caveat": "Sign in to the NFDI4Ing Jupyter Service and follow the first-time clone setup. This inspection reads committed data, recomputes recorded-data checks and compares saved figures; it does not run OpenFOAM or upload a research object. Missing metrics remain missing.",
+      "persona": "V&V engineer or software user",
+      "question": "How do mesh refinement and doubled flow rate change the recorded Hele-Shaw results?",
+      "start": "Committed results for the reference, refined-mesh and doubled-flow configurations.",
+      "outcome": "An evaluation with traceable metrics, missing values and comparison decisions.",
+      "handover": "Download the evaluation report and dataset package, then use Coscine for collaboration or RADAR4ING for publication.",
+      "useCaseAction": "compare saved Hele-Shaw results across mesh and flow-rate configurations",
+      "archetypeMapping": "Prepare & Execute; Visualize & Compare (slide 6, stations 4–5).",
+      "archetype": "betty",
+      "serviceId": "jupyter"
+    },
+    {
+      "slug": "manage-data",
+      "title": "Manage and hand over data in Coscine",
+      "summary": "Describe a benchmark snapshot, store it with its metadata and hand it over to a collaborator.",
+      "caveat": "Upload blocked (29 November 2026): Coscine login and project creation succeeded, but the project has 0 GB of Web storage allocated. JARDS requires a PI with a PhD or equivalent qualification. The PI qualification/title, institute and NFDI4ING participation details remain unconfirmed, so the storage application is saved as a draft and has not been submitted. No dataset was uploaded and no storage resource PID is available.",
+      "persona": "Benchmark developer",
+      "question": "Can a colleague identify the exact configuration and files needed to continue the analysis?",
+      "start": "A selected snapshot of benchmark inputs, results and provenance.",
+      "outcome": "A verified storage resource, recorded PID and checksum manifest for reuse.",
+      "handover": "Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.",
+      "useCaseAction": "manage and hand over a documented Hele-Shaw dataset",
+      "archetypeMapping": "Store & Document (slide 6, station 6).",
+      "archetype": "betty",
+      "serviceId": "coscine"
+    },
+    {
+      "slug": "publish-radar",
+      "title": "Publish a benchmark dataset in RADAR4ING",
+      "summary": "Turn the selected results and evaluation into a reviewed, citable data publication.",
+      "caveat": "Dataset record available (29 November 2026): the user reports importing the prepared XML and supplied the linked RADAR record. Open our RADAR dataset below; login and workspace permissions may be required. File upload, curator approval and publication remain unverified. No dataset DOI has been recorded.",
+      "persona": "Benchmark developer",
+      "question": "Can another researcher cite the evidence and reproduce the recorded comparisons?",
+      "start": "A reviewed dataset snapshot and its evaluation report.",
+      "outcome": "A curator-approved dataset with a real DOI linked to the software and analysis.",
+      "handover": "Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.",
+      "useCaseAction": "publish a citable dataset of recorded Hele-Shaw benchmark results",
+      "archetypeMapping": "Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.",
+      "archetype": "betty",
+      "serviceId": "radar"
+    }
+  ]
+}

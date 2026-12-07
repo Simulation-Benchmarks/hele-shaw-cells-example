@@ -186,7 +186,7 @@ function bindGraph(container, graph, label, owner = '', prefix = 'canvas') {
 function buildCatalog() {
   $('workflow-page').innerHTML = `<div id="workflows" class="workflow-intro"><p class="eyebrow">Repository examples</p>
     <h1 id="workflows-title" tabindex="-1">Workflows</h1>
-    <p>Measure simulation scaling locally, evaluate results in Jupyter, manage a working dataset in Coscine, and publish a selected snapshot through RADAR4ING. <a href="https://nfdi4ing.de/home/25_aboutus/25_workprogramme/" target="_blank" rel="noopener noreferrer">About the NFDI4ING archetypes</a>.</p></div>
+    <p>Explore the registered workflows, their steps and research artifacts. <a href="#archetypes">Browse by archetype</a> or <a href="${esc(m.registry.url)}" target="_blank" rel="noopener noreferrer">view the workflow registry ↗</a>.</p></div>
     <nav class="workflow-contents" aria-label="Workflow contents"><h2>Contents</h2><ol>
     ${m.workflows.map(w => `<li><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a><p>${esc(w.summary)}</p></li>`).join('')}
     </ol></nav><div class="workflow-sections">${m.workflows.map((workflow, index) => `
@@ -218,7 +218,7 @@ function buildCatalog() {
 function buildUseCases() {
   $('use-cases-page').innerHTML = `<div class="workflow-intro"><p class="eyebrow">Services in practice</p>
     <h1 id="use-cases-title" tabindex="-1">NFDI4Ing Use Cases</h1>
-    <p>Three research questions, three services, and a shared dataset: evaluate, collaborate, publish. <a href="data/lifecycle/guide.html#model">Explore the lifecycle and semantic model</a>.</p></div>
+    <p>Research questions and services linked through the workflow registry. <a href="data/lifecycle/guide.html#model">Explore the lifecycle and semantic model</a>.</p></div>
     <div class="local-use-cases">${m.workflows.filter(w => !(m.services || []).some(s => s.workflowSlugs.includes(w.slug))).map(w => `
       <article class="local-use-case"><h2>${esc(w.question)}</h2><p>${esc(w.persona)} · ${esc(w.outcome)}</p><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a></article>`).join('')}</div>
     <div class="service-list">${(m.services || []).map(service => `
@@ -239,6 +239,72 @@ function buildUseCases() {
       </section>`).join('') || '<p>No service use cases are listed yet.</p>'}</div>`;
 }
 
+function buildArchetypes() {
+  $('archetypes-page').innerHTML = `<div class="workflow-intro"><p class="eyebrow">Different approaches. Connected research.</p>
+    <h1 id="archetypes-title" tabindex="-1">Archetypes</h1>
+    <p>Choose an NFDI4ING archetype to explore its workflows in this repository.</p></div>
+    <section class="archetype-carousel" aria-label="NFDI4ING archetypes" aria-roledescription="carousel">
+      <div class="archetype-controls"><nav class="archetype-picker" aria-label="Choose an archetype">
+        ${m.archetypes.map(a => `<a href="#archetypes/${esc(a.id)}" data-archetype="${esc(a.id)}">${esc(a.name)}</a>`).join('')}
+      </nav><div class="carousel-arrows"><a id="archetype-previous" aria-label="Previous archetype">←</a><span id="archetype-position"></span><a id="archetype-next" aria-label="Next archetype">→</a></div></div>
+      <div id="archetype-slide" role="group" aria-roledescription="slide"></div>
+    </section>
+    <section id="archetype-workflows" aria-labelledby="archetype-workflows-title"></section>
+    <p class="registry-note">Workflow assignments are maintained by this project. <a href="${esc(m.registry.url)}" target="_blank" rel="noopener noreferrer">Workflow registry ↗</a> · <a href="WORKFLOWS.md" target="_blank" rel="noopener noreferrer">How to add a workflow ↗</a></p>`;
+  const carousel = $('archetypes-page').querySelector('.archetype-carousel');
+  carousel.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const active = carousel.querySelector('[aria-current="true"]');
+    const index = m.archetypes.findIndex(a => a.id === active.dataset.archetype);
+    const target = event.key === 'Home' ? 0 : event.key === 'End' ? m.archetypes.length - 1 :
+      (index + (event.key === 'ArrowLeft' ? -1 : 1) + m.archetypes.length) % m.archetypes.length;
+    const link = carousel.querySelector(`[data-archetype="${m.archetypes[target].id}"]`);
+    link.focus(); link.click();
+  });
+  let touchStart;
+  carousel.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') touchStart = {x:event.clientX, y:event.clientY};
+  });
+  carousel.addEventListener('pointercancel', () => { touchStart = null; });
+  carousel.addEventListener('pointerup', event => {
+    if (!touchStart) return;
+    const dx = event.clientX - touchStart.x, dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) {
+      $(dx < 0 ? 'archetype-next' : 'archetype-previous').click();
+    }
+  });
+}
+
+function renderArchetype(slug) {
+  const index = Math.max(0, m.archetypes.findIndex(a => a.id === slug));
+  const archetype = m.archetypes[index];
+  const matching = m.workflows.filter(w => w.archetype.id === archetype.id);
+  $('archetype-previous').href = '#archetypes/' + m.archetypes[(index - 1 + m.archetypes.length) % m.archetypes.length].id;
+  $('archetype-next').href = '#archetypes/' + m.archetypes[(index + 1) % m.archetypes.length].id;
+  $('archetype-position').textContent = `${index + 1} / ${m.archetypes.length}`;
+  $('archetypes-page').querySelectorAll('[data-archetype]').forEach(link => {
+    if (link.dataset.archetype === archetype.id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  $('archetype-slide').setAttribute('aria-label', `${archetype.name}, ${index + 1} of ${m.archetypes.length}`);
+  $('archetype-slide').innerHTML = `<div class="archetype-feature archetype-${esc(archetype.id)}">
+    <img src="${esc(archetype.image)}" alt="NFDI4ING archetype ${esc(archetype.name)}" width="300" height="300">
+    <div><p class="eyebrow">NFDI4ING ARCHETYPE</p><h2>${esc(archetype.name)}</h2><p class="archetype-focus">${esc(archetype.focus)}</p>
+    <p>${esc(archetype.description)}</p><a href="${esc(archetype.url)}" target="_blank" rel="noopener noreferrer">About ${esc(archetype.name)} at NFDI4ING ↗</a></div>
+    <span class="archetype-count">${matching.length} ${matching.length === 1 ? 'workflow' : 'workflows'}</span></div>`;
+  $('archetype-workflows').innerHTML = `<div class="archetype-results-heading"><h2 id="archetype-workflows-title">Workflows for ${esc(archetype.name)}</h2><a href="#workflows">View all workflows →</a></div>
+    ${matching.length ? `<div class="archetype-results">${matching.map(w => `<article class="archetype-workflow-card">
+      <p class="eyebrow">${esc(w.persona)} · ${w.stages.length} steps</p><h3><a href="#workflow-${esc(w.slug)}">${esc(w.title)}</a></h3>
+      <p>${esc(w.summary)}</p><p class="archetype-outcome"><strong>Outcome</strong> ${esc(w.outcome)}</p>
+      <details><summary>Evidence status</summary><p>${esc(w.caveat)}</p></details>
+      <div class="workflow-actions"><a class="diagram-link" href="#workflow-${esc(w.slug)}">View workflow →</a><a href="#workflows/${esc(w.graphKey)}">Explore diagram →</a></div>
+    </article>`).join('')}</div>` : `<div class="archetype-empty"><p>No workflows registered for ${esc(archetype.name)} yet.</p><p>When a workflow is assigned to ${esc(archetype.name)} in the registry, it will appear here automatically.</p><a href="WORKFLOWS.md" target="_blank" rel="noopener noreferrer">How to add a workflow ↗</a></div>`}`;
+  $('status').textContent = `${archetype.name}: ${matching.length} ${matching.length === 1 ? 'workflow' : 'workflows'}`;
+  return archetype;
+}
+
 function render() {
   const [rawPath, query = ''] = location.hash.slice(1).split('?');
   let route; try { route = decodeURIComponent(rawPath); } catch { route = 'overview'; }
@@ -249,10 +315,12 @@ function render() {
   }
   const anchor = route.startsWith('workflow-') ? route.slice('workflow-'.length) : '';
   const useCasesView = route === 'nfdi4ing';
+  const archetypesView = route === 'archetypes' || route.startsWith('archetypes/');
+  const stayingInArchetypes = document.body.dataset.view === 'archetypes';
   const relationshipView = route.startsWith('relationship/');
   const workflowView = route === 'workflows' || workflows.has(anchor);
-  documentView = useCasesView || workflowView || relationshipView;
-  section = useCasesView ? 'nfdi4ing' : workflowView || route.startsWith('workflows/') ? 'workflows' : 'overview';
+  documentView = useCasesView || workflowView || relationshipView || archetypesView;
+  section = archetypesView ? 'archetypes' : useCasesView ? 'nfdi4ing' : workflowView || route.startsWith('workflows/') ? 'workflows' : 'overview';
   context = workflows.has(anchor) ? anchor : new URLSearchParams(query).get('from') || '';
   if (!workflows.has(context)) context = '';
   key = route.replace(/^(overview|workflows)\//, '') || 'overview';
@@ -264,15 +332,22 @@ function render() {
   $('workflow-page').hidden = !workflowView;
   $('use-cases-page').hidden = !useCasesView; canvas.hidden = documentView;
   $('relationship-page').hidden = !relationshipView;
+  $('archetypes-page').hidden = !archetypesView;
   document.querySelectorAll('.map-caption,.legend,.zoom').forEach(el => el.hidden = documentView);
   document.querySelectorAll('header nav a').forEach(a => {
     if (a.hash === '#' + section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   $('results').hidden = true; $('search').setAttribute('aria-expanded', 'false'); hide();
   const skip = document.querySelector('.skip-link');
-  skip.href = relationshipView ? '#relationship-title' : useCasesView ? '#use-cases-title' : workflowView ? (anchor ? '#heading-' + anchor : '#workflows-title') : '#drawing';
+  skip.href = archetypesView ? '#archetypes-title' : relationshipView ? '#relationship-title' : useCasesView ? '#use-cases-title' : workflowView ? (anchor ? '#heading-' + anchor : '#workflows-title') : '#drawing';
   skip.textContent = documentView ? 'Skip to page content' : 'Skip to semantic diagram';
   if (relationshipView) { renderRelationship(route.slice('relationship/'.length)); return; }
+  if (archetypesView) {
+    const archetype = renderArchetype(route.split('/')[1]);
+    document.title = archetype.name + ' · Archetypes — ' + siteTitle;
+    if (!stayingInArchetypes) { window.scrollTo(0, 0); $('archetypes-title').focus({preventScroll: true}); }
+    return;
+  }
   if (useCasesView) {
     document.title = 'NFDI4Ing Use Cases — ' + siteTitle;
     window.scrollTo(0, 0); $('use-cases-title').focus({preventScroll: true});
@@ -362,5 +437,5 @@ function end() { drag = null; canvas.classList.remove('dragging'); }
 canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
 document.addEventListener('scroll', e => { if (e.target !== tip) hide(); }, true);
 addEventListener('hashchange', render); addEventListener('resize', fit);
-buildCatalog(); buildUseCases(); render();
+buildCatalog(); buildUseCases(); buildArchetypes(); render();
 })();

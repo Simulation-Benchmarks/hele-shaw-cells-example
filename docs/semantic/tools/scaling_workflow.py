@@ -57,17 +57,10 @@ def integrate(c, workflows):
     artifact = entity('artifact/scaling-summary', 'Scaling summary (JSON and CSV)', 'Dataset',
                       'Expected JSON/CSV summary of process counts, durations and speedup. Linked files are empty templates, not measured results; no completed scaling run is asserted.', [DCAT.Dataset])
     edge(steps[4], HS.hasOutput, artifact, 'expected summary', 'Documented plan')
-    item = workflow('scaling-simulation', 'Measure simulation scaling',
-                    'Compare one fixed Hele-Shaw configuration with 1, 2 and 4 processes over the same simulation interval.',
-                    'Executable procedure; parallel solver execution remains unverified. Historical notebook results are not evidence of this scaling sweep.',
+    item = workflow('scaling-simulation',
                     [stage(slug, label, description, [key]) for (slug, label, description), key in zip(definitions, steps)], '',
                     [{'label': 'Read executable scaling guide', 'url': guide},
                      {'label': 'View runner source', 'url': c['source_url']('openfoam/run_benchmark.py')}], preview=guide)
-    item.update(persona='Benchmark developer', question='How does the same simulation scale with the number of processes?',
-                start='A Linux environment with a configured runtime, one parameter configuration and at least four allocated CPU cores.',
-                outcome='Per-process result packages, logs and a timing summary with serial-relative speedup.',
-                handover='Retain the software commit, image identity, parameters, hardware allocation, logs and summaries.',
-                useCaseAction='measure strong scaling for one fixed simulation configuration')
     plan = entity('workflow/scaling-simulation', item['title'], 'Plan', item['summary'], [HS.WorkflowPlan, PROV.Plan])
     usecase = entity('use-case/scaling-simulation', item['question'], 'Task', item['outcome'], [HS.UseCase])
     edge(usecase, HS.hasPlan, plan, 'addressed by workflow', 'Documented plan')

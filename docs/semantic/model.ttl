@@ -1,3 +1,10 @@
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <http://purl.org/dc/terms/description> "Bespoke experiments. Workflow assignment is the project maintainers' classification." .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <http://purl.org/dc/terms/source> <https://nfdi4ing.de/home/25_services/25_bespokeexperiments/> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/DefinedTerm> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#AtlasEntity> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <http://www.w3.org/2000/01/rdf-schema#label> "NFDI4ING archetype Alex" .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <https://schema.org/url> <https://nfdi4ing.de/home/25_services/25_bespokeexperiments/> .
+<https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/alex> <https://simulation-benchmarks.github.io/hele-shaw-cells-example/vocabulary.ttl#evidenceStatus> "Project classification" .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/betty> <http://purl.org/dc/terms/description> "Research software engineering. Workflow assignment is the project maintainers' classification." .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/betty> <http://purl.org/dc/terms/source> <https://nfdi4ing.de/home/25_services/25_researchsoftwareengineering/> .
 <https://simulation-benchmarks.github.io/hele-shaw-cells-example/#archetype/betty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/DefinedTerm> .

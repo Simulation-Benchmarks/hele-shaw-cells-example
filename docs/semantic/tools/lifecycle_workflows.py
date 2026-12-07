@@ -161,42 +161,16 @@ def integrate(c, inspection, jupyter):
     ]:
         edge(a, pred, b, label, 'Documented plan')
 
-    inspection.update(title='Evaluate benchmark results in Jupyter',
-                      persona='V&V engineer or software user',
-                      start='Committed results for the reference, refined-mesh and doubled-flow configurations.',
-                      outcome='An evaluation with traceable metrics, missing values and comparison decisions.',
-                      betty='Prepare & Execute; Visualize & Compare (slide 6, stations 4–5).',
-                      question='How do mesh refinement and doubled flow rate change the recorded Hele-Shaw results?',
-                      handover='Download the evaluation report and dataset package, then use Coscine for collaboration or RADAR4ING for publication.')
     inspection['actions'].append({'label': 'Read or save evaluation report', 'url': 'data/lifecycle/evaluation-report.html'})
-    inspection['note'] += ' The report packages saved evidence; a fresh notebook execution remains separate from the original simulation run.'
+    inspection['note'] = inspection.get('note', '') + ' The report packages saved evidence; a fresh notebook execution remains separate from the original simulation run.'
     workflows = [inspection]
-    for slug, prefix, title, summary, caveat, action, persona, start, outcome, question, betty in [
-        ('manage-data', 'coscine', 'Manage and hand over data in Coscine',
-         'Describe a benchmark snapshot, store it with its metadata and hand it over to a collaborator.',
-         'Upload blocked (29 November 2026): Coscine login and project creation succeeded, but the project has 0 GB of Web storage allocated. JARDS requires a PI with a PhD or equivalent qualification. The PI qualification/title, institute and NFDI4ING participation details remain unconfirmed, so the storage application is saved as a draft and has not been submitted. No dataset was uploaded and no storage resource PID is available.',
-         'manage and hand over a documented Hele-Shaw dataset', 'Benchmark developer',
-         'A selected snapshot of benchmark inputs, results and provenance.',
-         'A verified storage resource, recorded PID and checksum manifest for reuse.',
-         'Can a colleague identify the exact configuration and files needed to continue the analysis?',
-         'Store & Document (slide 6, station 6).'),
-        ('publish-radar', 'radar', 'Publish a benchmark dataset in RADAR4ING',
-         'Turn the selected results and evaluation into a reviewed, citable data publication.',
-         'Dataset record available (29 November 2026): the user reports importing the prepared XML and supplied the linked RADAR record. Open our RADAR dataset below; login and workspace permissions may be required. File upload, curator approval and publication remain unverified. No dataset DOI has been recorded.',
-         'publish a citable dataset of recorded Hele-Shaw benchmark results', 'Benchmark developer',
-         'A reviewed dataset snapshot and its evaluation report.',
-         'A curator-approved dataset with a real DOI linked to the software and analysis.',
-         'Can another researcher cite the evidence and reproduce the recorded comparisons?',
-         'Store & Document; Publish & Link (slide 6, stations 6–7). RADAR4ING extends the deck’s publication route.'),
-    ]:
+    for slug, prefix in [('manage-data', 'coscine'), ('publish-radar', 'radar')]:
         rows = [(key, label, description) for key, label, description in definitions if key.startswith(prefix)]
         stages = [stage(key, label, description, ['step/' + key]) for key, label, description in rows]
-        item = workflow(slug, title, summary, caveat, stages, '', [
+        item = workflow(slug, stages, '', [
             {'label': 'Read ' + ('Coscine handover' if prefix == 'coscine' else 'RADAR4ING upload') + ' guide', 'url': 'data/lifecycle/guide.html#' + prefix},
             {'label': 'Download dataset package', 'url': 'data/lifecycle/hele-shaw-recorded-results.zip'},
         ], preview='data/lifecycle/guide.html#' + prefix)
-        item.update(useCaseAction=action, persona=persona, start=start, outcome=outcome, question=question,
-                    betty=betty, handover='Keep the resource PID, snapshot checksums and publication DOI as distinct identifiers.')
         if prefix == 'coscine':
             item['evidenceState'] = 'blocked'
         else:
@@ -204,17 +178,16 @@ def integrate(c, inspection, jupyter):
         workflows.append(item)
     services = [jupyter,
         dict(id='coscine', name='Coscine', serviceName='Coscine', url='https://coscine.rwth-aachen.de/',
-             workflowSlugs=['manage-data'], status='Project created; upload blocked by 0 GB storage allocation',
+             status='Project created; upload blocked by 0 GB storage allocation',
              summary='Login and project creation were verified on 29 November 2026. The storage application remains an unsubmitted draft pending PI qualification and affiliation details. See the workflow for the recorded blocker.'),
         dict(id='radar', name='RADAR4ING', serviceName='RADAR4ING', url=radar_url,
-             workflowSlugs=['publish-radar'], status='Dataset link available; XML import reported by user',
+             status='Dataset link available; XML import reported by user',
              summary='Open the Hele-Shaw dataset record in RADAR4ING. Login and workspace permissions may be required. File upload, review and publication are not yet verified; no dataset DOI is recorded.'),
     ]
-    for item, service in zip(workflows, services):
+    for item in workflows:
         slug = item['slug']
         plan = entity('workflow/' + slug, item['title'], 'Plan', item['summary'], [HS.WorkflowPlan, PROV.Plan], navigation='explore', displayType='Workflow plan · prov:Plan')
         usecase = entity('use-case/' + slug, item['question'], 'Task', item['outcome'], [HS.UseCase], navigation='explore')
-        edge(plan, HS.usesService, 'service/' + service['id'], 'uses service', 'Documented plan')
         edge(usecase, HS.hasPlan, plan, 'addressed by workflow', 'Documented plan')
         personas = ['vv-engineer', 'software-user'] if slug == 'inspect-results' else ['benchmark-developer']
         for persona in personas:

@@ -19,13 +19,15 @@ PROV = Namespace('http://www.w3.org/ns/prov#')
 class LifecycleTest(unittest.TestCase):
     def test_archetype_assignments_and_scaling_step_files(self):
         model = json.loads((SITE / 'data/model.json').read_text())
+        registry = json.loads((SITE / 'workflow-registry.json').read_text())
+        assignments = {w['slug']: w['archetype'] for w in registry['workflows']}
         entities = {e['id']: e for e in model['entities']}
         for workflow in model['workflows']:
-            expected = 'doris' if workflow['slug'] == 'scaling-simulation' else 'betty'
+            expected = assignments[workflow['slug']]
             self.assertEqual(workflow['archetype']['id'], expected)
             self.assertTrue((SITE / workflow['archetype']['image']).is_file())
             self.assertTrue(workflow['archetype']['url'].startswith('https://nfdi4ing.de/'))
-        scaling = model['workflows'][0]
+        scaling = next(w for w in model['workflows'] if w['slug'] == 'scaling-simulation')
         self.assertEqual(len(scaling['artifacts']), 7)
         for stage in scaling['stages']:
             step = entities[stage['entities'][0]]
@@ -48,9 +50,11 @@ class LifecycleTest(unittest.TestCase):
     def test_local_and_service_workflows_are_rdf_plans(self):
         model = json.loads((SITE / 'data/model.json').read_text())
         graph = Graph().parse(SITE / 'model.ttl')
+        registry = json.loads((SITE / 'workflow-registry.json').read_text())
         self.assertEqual([w['slug'] for w in model['workflows']],
-                         ['scaling-simulation', 'inspect-results', 'manage-data', 'publish-radar'])
-        self.assertEqual([s['id'] for s in model['services']], ['jupyter', 'coscine', 'radar'])
+                         [w['slug'] for w in registry['workflows']])
+        self.assertEqual({s['id'] for s in model['services']},
+                         {w['serviceId'] for w in registry['workflows'] if w['serviceId']})
         for workflow in model['workflows']:
             plan = URIRef(BASE + '#' + workflow['semanticId'])
             self.assertIn((plan, RDF.type, PROV.Plan), graph)
@@ -74,7 +78,7 @@ class LifecycleTest(unittest.TestCase):
         graph = Graph().parse(SITE / 'model.ttl')
         plan = URIRef(BASE + '#workflow/scaling-simulation')
         self.assertFalse(list(graph.objects(plan, HS.usesService)))
-        scaling = model['workflows'][0]
+        scaling = next(w for w in model['workflows'] if w['slug'] == 'scaling-simulation')
         self.assertNotIn('artifact/saved-run', scaling['entities'])
         for entity in model['entities']:
             if entity['id'].startswith(('step/scaling/', 'variable/scaling/')):
