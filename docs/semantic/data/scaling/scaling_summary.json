@@ -1,7 +1,43 @@
 {
-  "status": "placeholder",
-  "execution_verified": false,
-  "configurations": [],
-  "processes": [],
-  "rows": []
+  "status": "verified",
+  "execution_verified": true,
+  "configurations": [
+    "1",
+    "1",
+    "1"
+  ],
+  "processes": [
+    1,
+    2,
+    4
+  ],
+  "rows": [
+    {
+      "configuration": "1",
+      "n_processes": 1,
+      "endtime": 0.2,
+      "wall_time_seconds_total": 2.828329416923225,
+      "solver_execution_time_seconds": null,
+      "metrics_file": "results/1/scale_p1/solution_metrics.json",
+      "speedup_vs_serial": 1.0
+    },
+    {
+      "configuration": "1",
+      "n_processes": 2,
+      "endtime": 0.2,
+      "wall_time_seconds_total": 4.349905034992844,
+      "solver_execution_time_seconds": null,
+      "metrics_file": "results/1/scale_p2/solution_metrics.json",
+      "speedup_vs_serial": 0.65
+    },
+    {
+      "configuration": "1",
+      "n_processes": 4,
+      "endtime": 0.2,
+      "wall_time_seconds_total": 3.8398415939882398,
+      "solver_execution_time_seconds": null,
+      "metrics_file": "results/1/scale_p4/solution_metrics.json",
+      "speedup_vs_serial": 0.737
+    }
+  ]
 }

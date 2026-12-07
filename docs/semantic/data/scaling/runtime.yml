@@ -1,13 +1,13 @@
-# PLACEHOLDER — fill in the environment actually used before running.
-# Documentation template; not automatically read by the runner.
-status: placeholder
-operating_system: null
-python_version: null
-container_runtime: null
-container_runtime_version: null
-image_reference: null
-image_digest_or_sif_sha256: null
-openfoam_version: null
-mpi_version: null
-cpu_model: null
-allocated_cores: null
+# Environment actually used for the recorded scaling sweep.
+status: verified
+operating_system: Debian GNU/Linux (kernel 6.1.0-57-amd64)
+python_version: 3.11.2
+container_runtime: apptainer
+container_runtime_version: 1.6.0
+image_reference: openfoam/hele-shaw.sif
+image_digest_or_sif_sha256: d7a06e2ef7121d49d2a54c6e08edbb9040f9959e40ad09a38022983c68f3a1f4
+openfoam_version: v2112 (Build _6e1fca0e-20220610, patch 220610) + heleShawFoam
+mpi_version: OpenMPI bundled in the hele-shaw.sif container (mpirun/decomposePar/reconstructPar)
+cpu_model: 12th Gen Intel(R) Core(TM) i7-12700
+allocated_cores: 4
+

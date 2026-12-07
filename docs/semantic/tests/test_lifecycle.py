@@ -43,9 +43,9 @@ class LifecycleTest(unittest.TestCase):
                 self.assertTrue(any(e['source'] == step['id'] and e['target'] == entry['id']
                                     for e in scaling['edges']))
         summary = json.loads((SITE / 'data/scaling/scaling_summary.json').read_text())
-        self.assertFalse(summary['execution_verified'])
-        self.assertEqual(summary['rows'], [])
-        self.assertEqual(len((SITE / 'data/scaling/scaling_summary.csv').read_text().splitlines()), 1)
+        self.assertTrue(summary['execution_verified'])
+        self.assertEqual([r['n_processes'] for r in summary['rows']], [1, 2, 4])
+        self.assertEqual(len(summary['rows']), len((SITE / 'data/scaling/scaling_summary.csv').read_text().splitlines()) - 1)
 
     def test_local_and_service_workflows_are_rdf_plans(self):
         model = json.loads((SITE / 'data/model.json').read_text())
